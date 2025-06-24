@@ -1,5 +1,5 @@
-import { Navigation } from "./_components/temp-navi";
-import { Footer } from "./_components/temp-footer";
+import { Navigation } from "./_components/Navigation";
+import { Footer } from "./_components/Footer";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

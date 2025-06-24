@@ -1,6 +1,6 @@
 "use client";
 
-import Logo from "@/components/global/temp-logo";
+import Logo from "@/components/global/Logo";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { useState } from "react";
