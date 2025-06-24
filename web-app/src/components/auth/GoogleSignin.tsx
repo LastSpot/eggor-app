@@ -33,7 +33,7 @@ export default function GoogleSignin() {
     <Button
       variant="outline"
       type="button"
-      className="w-full hover:bg-black hover:text-white cursor-pointer border-black/30 border-2"
+      className="w-full cursor-pointer"
       onClick={handleGoogleSignin}
     >
       <Image

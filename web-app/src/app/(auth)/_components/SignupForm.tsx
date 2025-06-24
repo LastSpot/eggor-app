@@ -25,7 +25,7 @@ const formSchema = z
     email: z.string().email(),
     password: z
       .string()
-      .min(8)
+      .min(6)
       .regex(
         /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!#%*?&]{8,}$/,
         {
@@ -56,6 +56,7 @@ export default function SignupForm() {
     setIsLoading(true);
     try {
       await signup(values);
+      toast.success("Check your email for verification");
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Signup failed");
     } finally {

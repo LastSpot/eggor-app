@@ -2,11 +2,11 @@ import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer className="border-t border-black/10 px-6 py-16 text-black">
+    <footer className="px-6 py-16">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-center mb-12">
           <div className="text-3xl font-bold tracking-tight mb-6 md:mb-0">
-            App
+            Eggor
           </div>
           <div className="flex gap-8">
             <Link
@@ -41,9 +41,9 @@ export function Footer() {
             </Link>
           </div>
         </div>
-        <div className="border-t border-black/10 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <div className="border-t border-black/10 pt-8 flex text-center items-center justify-center">
           <p className="text-black/60 mb-4 md:mb-0">
-            © 2025 App. All rights reserved.
+            © 2025 Eggor. All rights reserved.
           </p>
         </div>
       </div>

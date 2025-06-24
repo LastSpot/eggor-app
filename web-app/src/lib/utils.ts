@@ -6,10 +6,36 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function getURL() {
-  const url = process.env.NEXT_PUBLIC_APP_URL! || "https://localhost:3000";
-  return url.startsWith("https") ? url : `https://${url}`;
+  const url = process.env.NEXT_PUBLIC_APP_URL! || "localhost:3000";
+  return url === "localhost:3000"
+    ? "localhost:3000"
+    : url.startsWith("https")
+    ? url
+    : `https://${url}`;
 }
 
 export function capitalizeFirst(str: string) {
   return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+}
+
+export function formatCurrency(amount: number) {
+  return amount.toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD",
+  });
+}
+
+export function formatPercentage(amount: number) {
+  // Round to one decimal place
+  const rounded = Math.round(amount * 10) / 10;
+
+  // Decide whether to show a decimal digit or not
+  const hasFraction = rounded % 1 !== 0;
+
+  const formatted = rounded.toLocaleString("en-US", {
+    minimumFractionDigits: hasFraction ? 1 : 0,
+    maximumFractionDigits: hasFraction ? 1 : 0,
+  });
+
+  return `${formatted}%`;
 }

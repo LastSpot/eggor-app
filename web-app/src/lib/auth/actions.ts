@@ -17,9 +17,11 @@ export async function signup(data: { email: string; password: string }) {
   });
 
   if (error) {
+    console.log(error);
     throw new Error(error.message);
   }
   if (userData?.user?.identities?.length === 0) {
+    console.log("Account already exists");
     throw new Error("Account already exists");
   }
 }
@@ -30,6 +32,6 @@ export async function signin(data: { email: string; password: string }) {
   if (error) {
     throw new Error(error.message);
   }
-  revalidatePath("/");
-  redirect("/");
+  revalidatePath("/dashboard");
+  redirect("/dashboard");
 }

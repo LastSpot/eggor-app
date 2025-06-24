@@ -1,7 +1,10 @@
+import Image from "next/image";
+
 export default function Logo() {
   return (
     <div className="flex flex-1 items-center gap-2">
-      <span className="text-2xl font-bold">App</span>
+      <Image src="/icons/eggor.png" alt="Logo" width={48} height={48} />
+      <span className="text-2xl font-bold">Eggor</span>
     </div>
   );
 }

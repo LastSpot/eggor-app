@@ -7,46 +7,50 @@ import { Menu, X } from "lucide-react";
 import Logo from "@/components/global/Logo";
 
 const navigationItems = [
-  { name: "Features", href: "/features" },
   { name: "How It Works", href: "/how-it-works" },
-  { name: "Pricing", href: "/pricing" },
-  { name: "About Us", href: "/about" },
+  { name: "Brands", href: "/brands" },
+  { name: "Blog", href: "/blog" },
 ];
 
 export function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <nav className="border-b border-black/10 px-6 py-4 bg-white/95 backdrop-blur-sm sticky top-0 z-50">
+    <nav className="px-6 py-4 backdrop-blur-sm sticky top-0 z-50">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="text-2xl font-bold tracking-tight text-black">
           <Logo />
         </Link>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center space-x-8">
-          {navigationItems.map((item) => (
-            <Link
-              key={item.name}
-              href={item.href}
-              className="text-sm font-medium text-black/80 hover:text-black transition-colors"
-            >
-              {item.name}
-            </Link>
-          ))}
-        </div>
+        <div className="flex flex-row gap-8">
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-8">
+            {navigationItems.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                className="text-sm font-medium text-black/80 hover:text-black transition-colors"
+              >
+                {item.name}
+              </Link>
+            ))}
+          </div>
 
-        {/* Desktop Auth Buttons */}
-        <div className="hidden md:flex items-center gap-4">
-          <Link href="/signin">
-            <Button className="cursor-pointer">Sign In</Button>
-          </Link>
-          <Link href="/signup">
-            <Button className="w-full border-2 rounded-md border-black bg-white hover:bg-black hover:text-white cursor-pointer text-black">
-              Sign Up
-            </Button>
-          </Link>
+          {/* Desktop Auth Buttons */}
+          <div className="hidden md:flex items-center gap-4">
+            <Link href="/signup">
+              <Button className="cursor-pointer rounded-2xl">Sign Up</Button>
+            </Link>
+            <Link href="/signin">
+              <Button
+                variant="ghost"
+                className="cursor-pointer rounded-2xl bg-muted hover:bg-muted"
+              >
+                Sign In
+              </Button>
+            </Link>
+          </div>
         </div>
 
         {/* Mobile Menu Button */}

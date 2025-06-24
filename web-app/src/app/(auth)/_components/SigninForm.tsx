@@ -43,6 +43,9 @@ export default function SigninForm() {
     try {
       await signin(values);
     } catch (error) {
+      if (error instanceof Error && error.message === "NEXT_REDIRECT") {
+        return;
+      }
       toast.error(error instanceof Error ? error.message : "Signin failed");
     } finally {
       setIsLoading(false);
