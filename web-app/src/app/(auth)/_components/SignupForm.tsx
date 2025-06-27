@@ -22,7 +22,7 @@ import { toast } from "sonner";
 
 const formSchema = z
   .object({
-    email: z.string().email(),
+    email: z.string().email("Invalid email address"),
     password: z
       .string()
       .min(6)
@@ -36,7 +36,7 @@ const formSchema = z
     confirmPassword: z.string().min(8),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: "Must match password",
+    message: "Passwords do not match",
     path: ["confirmPassword"],
   });
 

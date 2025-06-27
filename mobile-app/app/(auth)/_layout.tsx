@@ -1,6 +1,6 @@
-import { Redirect, Stack } from "expo-router";
+import { Stack } from "expo-router";
 import useAuth from "@/hooks/useAuth";
-import { View, Text } from "react-native";
+import { View, Text, SafeAreaView } from "react-native";
 
 export default function AuthLayout() {
   const { user, initializing } = useAuth();
@@ -13,14 +13,12 @@ export default function AuthLayout() {
     );
   }
 
-  if (user) {
-    return <Redirect href="/home" />;
-  }
-
   return (
-    <Stack>
-      <Stack.Screen name="login" options={{ headerShown: false }} />
-      <Stack.Screen name="signup" options={{ headerShown: false }} />
-    </Stack>
+    <SafeAreaView className="flex-1">
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="login" />
+        <Stack.Screen name="signup" />
+      </Stack>
+    </SafeAreaView>
   );
 }
