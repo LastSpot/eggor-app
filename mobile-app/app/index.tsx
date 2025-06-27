@@ -49,7 +49,7 @@ export default function IntroScreen() {
           </Button>
           <Button className="bg-[#F5F2E8] text-black rounded-full">
             <Link href="/login">
-              <Text className="font-semibold text-xl">Login</Text>
+              <Text className="font-semibold text-xl">Log in</Text>
             </Link>
           </Button>
         </View>

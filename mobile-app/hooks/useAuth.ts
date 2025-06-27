@@ -36,7 +36,7 @@ export default function useAuth() {
     };
   }, []);
 
-  const signOut = () => supabase.auth.signOut();
+  const signOut = async () => await supabase.auth.signOut();
 
   return {
     user: session?.user ?? null,

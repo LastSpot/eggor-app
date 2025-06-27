@@ -87,6 +87,21 @@ export default function ProtectedAppLayout() {
             ),
           }}
         />
+        {/* For hidden routes in the tab router */}
+        <Tabs.Screen
+          name="(hidden)/settings"
+          options={{
+            title: "Settings",
+            href: null,
+          }}
+        />
+        <Tabs.Screen
+          name="(hidden)/notification"
+          options={{
+            title: "Notification",
+            href: null,
+          }}
+        />
       </Tabs>
     </SafeAreaView>
   );
