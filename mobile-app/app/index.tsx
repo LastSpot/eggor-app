@@ -1,17 +1,57 @@
-import { View, Text, Dimensions } from "react-native";
-
-import IntroImage from "@/assets/images/intro_img.svg";
+import {
+  View,
+  Text,
+  Dimensions,
+  SafeAreaView,
+  ScrollView,
+} from 'react-native';
+import IntroImage from '@/assets/images/intro_img.svg';
+import { Button } from '~/components/ui/button';
+import { Link } from 'expo-router';
 
 const { width } = Dimensions.get('window');
 
-export default function Index() {
+export default function IntroScreen() {
   return (
-    <View className="flex flex-col justify-center gap-2">
-      <IntroImage width={width} height={undefined} preserveAspectRatio="xMidYMid meet" />
-      <View className="flex flex-col items-center justify-center gap-3">
-        <Text className="text-3xl font-bold">Crack Fast - Cash Faster</Text>
-        <Text className="text-gray-500 font-medium text-center p-2">Instant cashback on every dine-in—no waits, no minimums. Your rewards, ready when you are.</Text>
-      </View>
-    </View>
+    <SafeAreaView className="flex-1 bg-white">
+      <ScrollView
+        className="flex-1"
+        contentContainerStyle={{
+          flexGrow: 1,
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          padding: 16,
+        }}
+      >
+        {/* Main content */}
+        <View className="items-center gap-4">
+          <IntroImage width={width * 1} preserveAspectRatio="xMidYMid meet" />
+          <View className="items-center gap-3">
+            <Text className="text-3xl font-bold text-center">
+              Crack Fast - Cash Faster
+            </Text>
+            <Text className="text-gray-500 font-medium text-center p-2">
+              Instant cashback on every dine-in—no waits, no minimums. Your
+              rewards, ready when you are.
+            </Text>
+            <Button className="bg-[#F2CC24] text-black rounded-full">
+              <Link href="/signup">
+                <Text className="font-semibold text-xl">Sign up</Text>
+              </Link>
+            </Button>
+            <Button className="bg-[#F5F2E8] text-black rounded-full">
+              <Link href="/login">
+                <Text className="font-semibold text-xl">Login</Text>
+              </Link>
+            </Button>
+          </View>
+        </View>
+
+        {/* Footer */}
+        <Text className="text-center text-gray-500 text-sm w-3/4">
+          By continuing, you agree to our Terms of Service and Privacy Policy.
+        </Text>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
