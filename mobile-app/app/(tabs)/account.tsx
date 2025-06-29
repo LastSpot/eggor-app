@@ -1,7 +1,7 @@
 import { View, Text, ScrollView } from "react-native";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import useAuth from "@/hooks/useAuth";
-import Menu from "@/components/account/menu";
+import Menu from "@/components/account/Menu";
 
 export default function Account() {
   const { user } = useAuth();
@@ -20,10 +20,13 @@ export default function Account() {
           <Avatar alt="User Avatar" className="w-32 h-32 m-4">
             <AvatarImage source={{ uri: userData.avatar }} />
             <AvatarFallback className="bg-gray-100">
-              <Text className="text-4xl font-bold">ML</Text>
+              <Text className="text-4xl font-bold">
+                {userData.name.split(" ")[0]?.charAt(0) || ""}
+                {userData.name.split(" ")[1]?.charAt(0) || ""}
+              </Text>
             </AvatarFallback>
           </Avatar>
-          <Text className="text-3xl font-bold">Michael</Text>
+          <Text className="text-3xl font-bold">{userData.name}</Text>
         </View>
         <Menu user={userData} />
       </View>

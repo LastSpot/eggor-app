@@ -6,6 +6,7 @@ import { Input } from "~/components/ui/input";
 import { signUp } from "@/services/auth";
 
 export default function SignupForm() {
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -44,7 +45,7 @@ export default function SignupForm() {
 
     setLoading(true);
     try {
-      await signUp(email, password);
+      await signUp(name, email, password);
       Alert.alert(
         "Account created!",
         "Please check your email to verify your account and log in."
@@ -61,7 +62,7 @@ export default function SignupForm() {
   }
 
   return (
-    <View className="flex-1 justify-center p-8 gap-y-4 bg-white">
+    <View className="flex-1 justify-center p-8 gap-y-4 bg-white w-full text-black">
       <View className="items-center">
         <Text className="text-4xl font-bold tracking-tighter">
           Create Account
@@ -72,6 +73,14 @@ export default function SignupForm() {
       </View>
 
       <View className="gap-y-4">
+        <Input
+          placeholder="Enter your name"
+          value={name}
+          onChangeText={setName}
+          autoCapitalize="none"
+          keyboardType="default"
+          className="bg-white border-2 border-gray-300 rounded-2xl text-black overflow-hidden"
+        />
         <Input
           placeholder="Enter your email"
           value={email}

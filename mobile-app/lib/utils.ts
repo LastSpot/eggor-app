@@ -16,3 +16,18 @@ export function getURL() {
   }
   return Linking.createURL("/home");
 }
+
+export function capitalizeFirstLetter(str: string) {
+  const str_split = str.split(" ");
+  const capitalized = str_split.map((word) => {
+    return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+  });
+  return capitalized.join(" ");
+}
+
+export function formatCurrency(amount: number) {
+  return amount.toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD",
+  });
+}

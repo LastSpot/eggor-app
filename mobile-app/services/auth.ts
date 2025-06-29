@@ -1,9 +1,16 @@
 import { supabase } from "@/lib/supabase";
+import { capitalizeFirstLetter } from "@/lib/utils";
 
-export async function signUp(email: string, password: string) {
+export async function signUp(name: string, email: string, password: string) {
   const { error } = await supabase.auth.signUp({
     email,
     password,
+    options: {
+      data: {
+        display_name: capitalizeFirstLetter(name),
+      },
+      emailRedirectTo: "exp://192.168.0.181:8081/login",
+    },
   });
   if (error) {
     throw error;
