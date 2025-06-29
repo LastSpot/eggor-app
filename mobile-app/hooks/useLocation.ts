@@ -1,12 +1,10 @@
 import { useState, useCallback, useEffect } from "react";
 import * as Location from "expo-location";
-import { Linking, Platform, AppState } from "react-native";
-import { useFocusEffect } from "@react-navigation/native";
+import { Linking, Platform } from "react-native";
 
 export function useLocation() {
-  const [permissionStatus, setPermissionStatus] = useState<
-    "granted" | "denied" | "undetermined" | null
-  >(null);
+  const [foregroundPermission, requestForegroundPermission] =
+    Location.useForegroundPermissions();
   const [servicesEnabled, setServicesEnabled] = useState<boolean | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -18,81 +16,45 @@ export function useLocation() {
     }
   }, []);
 
-  const checkStatus = useCallback(async () => {
+  const checkLocationServices = useCallback(async () => {
     try {
-      setLoading(true);
-
-      const { status } = await Location.getForegroundPermissionsAsync();
       const enabled = await Location.hasServicesEnabledAsync();
-
-      console.log("🔍 Location status check:", { status, enabled });
-
-      setPermissionStatus(status);
       setServicesEnabled(enabled);
-      setLoading(false);
-
-      return { status, enabled };
+      return enabled;
     } catch (error) {
-      console.error("❌ Error checking location status:", error);
-      setLoading(false);
-      return { status: "denied", enabled: false };
+      console.error("Error checking location services:", error);
+      setServicesEnabled(false);
+      return false;
     }
   }, []);
 
   const requestPermission = useCallback(async () => {
-    try {
-      setLoading(true);
-      const { status } = await Location.requestForegroundPermissionsAsync();
-      const enabled = await Location.hasServicesEnabledAsync();
-
-      console.log("📱 Permission requested:", { status, enabled });
-
-      setPermissionStatus(status);
-      setServicesEnabled(enabled);
-      setLoading(false);
-      return status;
-    } catch (error) {
-      console.error("❌ Error requesting permission:", error);
-      setLoading(false);
-      return "denied";
-    }
-  }, []);
-
-  // Initial check on mount
-  useEffect(() => {
-    checkStatus();
-  }, []);
-
-  // Use focus effect to re-check status whenever the screen comes into focus
-  useFocusEffect(
-    useCallback(() => {
-      checkStatus();
-    }, [checkStatus])
-  );
-
-  // Re-check permission when the app returns to the foreground (e.g., after opening Settings)
-  useEffect(() => {
-    const subscription = AppState.addEventListener("change", (state) => {
-      console.log("📱 AppState changed to:", state);
-      if (state === "active") {
-        // Small delay to ensure the system has updated permissions/services
-        setTimeout(() => {
-          checkStatus();
-        }, 500);
+    if (!foregroundPermission?.canAskAgain) {
+      // If we can't ask again, try to refresh the permission state first
+      const result = await requestForegroundPermission();
+      if (!result.granted) {
+        openAppSettings();
       }
-    });
+      return result.status;
+    }
 
-    return () => {
-      subscription.remove();
-    };
-  }, [checkStatus]);
+    const result = await requestForegroundPermission();
+    return result.status;
+  }, [foregroundPermission, requestForegroundPermission, openAppSettings]);
+
+  // Check location services on mount and when permission changes
+  useEffect(() => {
+    checkLocationServices().finally(() => setLoading(false));
+  }, [checkLocationServices, foregroundPermission?.status]);
 
   return {
-    permissionStatus,
+    permissionStatus: foregroundPermission?.status || null,
     servicesEnabled,
     loading,
+    granted: foregroundPermission?.granted || false,
+    canAskAgain: foregroundPermission?.canAskAgain || false,
     openAppSettings,
-    checkStatus,
     requestPermission,
+    checkLocationServices,
   };
 }

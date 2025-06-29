@@ -11,60 +11,106 @@ export default function LocationGate({ children }: LocationGateProps) {
     permissionStatus,
     servicesEnabled,
     loading,
+    granted,
+    canAskAgain,
     requestPermission,
     openAppSettings,
   } = useLocation();
 
   const [alertShown, setAlertShown] = useState(false);
 
-  // Fire OS permission sheet automatically on first launch
+  // TESTING: 2-second delay (remove this line for production)
+  const ALERT_DELAY = 0;
+
+  // Auto-request permission on first launch
   useEffect(() => {
     if (!loading && permissionStatus === "undetermined") {
       requestPermission();
     }
   }, [loading, permissionStatus, requestPermission]);
 
-  // Show alert when location is needed
+  // Show alert when location access is needed
   useEffect(() => {
-    const needPermission = permissionStatus === "denied";
-    const needServices =
-      permissionStatus === "granted" && servicesEnabled === false;
+    const needPermission = !granted;
+    const needServices = granted && servicesEnabled === false;
 
     if (!loading && (needPermission || needServices) && !alertShown) {
-      setAlertShown(true);
+      // TESTING: Add delay before showing alert (remove setTimeout for production)
+      const timer = setTimeout(() => {
+        setAlertShown(true);
 
-      const title = needPermission
-        ? "Enable Location"
-        : "Turn On Location Services";
-      const message = needPermission
-        ? "Location access is required. Please enable it in Settings."
-        : "Location services are disabled. Please turn them on in Settings.";
+        if (needPermission) {
+          Alert.alert(
+            "Location Permission Required",
+            "This app needs location access to find nearby deals and offers.",
+            [
+              ...(canAskAgain
+                ? [
+                    {
+                      text: "Grant Permission",
+                      onPress: async () => {
+                        setAlertShown(false);
+                        await requestPermission();
+                      },
+                    },
+                  ]
+                : [
+                    {
+                      text: "Open Settings",
+                      onPress: () => {
+                        setAlertShown(false);
+                        openAppSettings();
+                      },
+                    },
+                  ]),
+              {
+                text: "Skip",
+                onPress: () => setAlertShown(false),
+                style: "cancel",
+              },
+            ],
+            { cancelable: true }
+          );
+        } else if (needServices) {
+          Alert.alert(
+            "Location Services Disabled",
+            "Please enable Location Services in your device settings to continue.",
+            [
+              {
+                text: "Open Settings",
+                onPress: () => {
+                  setAlertShown(false);
+                  openAppSettings();
+                },
+              },
+              {
+                text: "Skip",
+                onPress: () => setAlertShown(false),
+                style: "cancel",
+              },
+            ],
+            { cancelable: true }
+          );
+        }
+      }, ALERT_DELAY);
 
-      Alert.alert(
-        title,
-        message,
-        [
-          {
-            text: "Open Settings",
-            onPress: () => {
-              openAppSettings();
-            },
-          },
-        ],
-        { cancelable: false }
-      );
+      // Cleanup timer if component unmounts or dependencies change
+      return () => clearTimeout(timer);
     }
 
     // Reset alert flag when location is properly enabled
-    if (
-      !loading &&
-      permissionStatus === "granted" &&
-      servicesEnabled === true &&
-      alertShown
-    ) {
+    if (!loading && granted && servicesEnabled === true && alertShown) {
       setAlertShown(false);
     }
-  }, [loading, permissionStatus, servicesEnabled]);
+  }, [
+    loading,
+    granted,
+    servicesEnabled,
+    canAskAgain,
+    alertShown,
+    requestPermission,
+    openAppSettings,
+  ]);
 
   return <>{children}</>;
 }

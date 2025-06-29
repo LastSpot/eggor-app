@@ -108,6 +108,13 @@ export default function ProtectedAppLayout() {
               href: null,
             }}
           />
+          <Tabs.Screen
+            name="location/[locationId]"
+            options={{
+              title: "Location",
+              href: null,
+            }}
+          />
         </Tabs>
       </LocationGate>
     </SafeAreaView>
