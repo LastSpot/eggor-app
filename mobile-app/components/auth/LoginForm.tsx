@@ -43,6 +43,7 @@ export default function LoginForm() {
           value={email}
           onChangeText={setEmail}
           autoCapitalize="none"
+          autoComplete="email"
           keyboardType="email-address"
           className="bg-white border-2 border-gray-300 rounded-2xl text-black overflow-hidden"
         />
@@ -50,6 +51,7 @@ export default function LoginForm() {
           placeholder="Enter your password"
           value={password}
           onChangeText={setPassword}
+          autoComplete="password"
           secureTextEntry
           className="bg-white border-2 border-gray-300 rounded-2xl text-black overflow-hidden"
         />

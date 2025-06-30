@@ -86,6 +86,7 @@ export default function SignupForm() {
           value={email}
           onChangeText={setEmail}
           autoCapitalize="none"
+          autoComplete="email"
           keyboardType="email-address"
           className="bg-white border-2 border-gray-300 rounded-2xl text-black overflow-hidden"
         />

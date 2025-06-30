@@ -44,6 +44,8 @@ export async function getLocationById(
       id: data.id.toString(),
       name: data.name,
       address: data.address,
+      location_type: data.type,
+      location_tags: data.tags,
       logo_url: data.logo_url,
       cashback_rate: data.cashback_rate,
     };
@@ -56,12 +58,14 @@ export async function getLocationById(
 export async function getNearbyLocations(): Promise<DisplayLocation[]> {
   try {
     const { latitude, longitude } = await getUserLocation();
+    const locationTypes = ["restaurant", "bakery", "cafe"];
 
     const { data, error } = await supabase.rpc("get_nearby_locations", {
       p_user_lat: latitude,
       p_user_lon: longitude,
       p_limit: 25,
       p_max_distance_meters: 1000, // Adjust for max distance, 1000m = 1km
+      p_types: locationTypes,
     });
 
     if (error) {
@@ -78,6 +82,8 @@ export async function getNearbyLocations(): Promise<DisplayLocation[]> {
       id: location.id.toString(), // Convert BIGINT to string
       name: location.name,
       address: location.address,
+      location_type: location.type,
+      location_tags: location.tags,
       logo_url: location.logo_url,
       cashback_rate: location.cashback_rate,
     }));
@@ -87,4 +93,15 @@ export async function getNearbyLocations(): Promise<DisplayLocation[]> {
     console.error("Error in getNearbyLocations:", error);
     throw error;
   }
+}
+
+export async function searchLocations(query: string) {
+  const { data, error } = await supabase.rpc("search_locations", {
+    p_name_search_term: query,
+  });
+  if (error) {
+    console.error("Database RPC error:", error);
+    throw error;
+  }
+  return data;
 }

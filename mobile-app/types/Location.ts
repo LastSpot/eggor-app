@@ -4,6 +4,8 @@ export type Location = {
   name: string;
   logo_url: string;
   address: string;
+  location_type: string;
+  location_tags: string[];
   cashback_rate: number;
   commission_rate: number;
   status: "active" | "inactive";

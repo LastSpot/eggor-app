@@ -1,7 +1,7 @@
 import { View, Text, ScrollView } from "react-native";
 import { PiggyBank, CircleQuestionMark } from "lucide-react-native";
 import useAuth from "@/hooks/useAuth";
-import NearbyTable from "@/components/home/NearbyTable";
+import NearbyLocationsTable from "@/components/locations/NearbyLocationsTable";
 import { formatCurrency } from "@/lib/utils";
 import { useCash } from "@/hooks/useCash";
 
@@ -21,7 +21,7 @@ export default function Home() {
         <CircleQuestionMark size={36} color="black" />
       </View>
       <Text className="text-5xl font-bold mt-8">Hey, {name}</Text>
-      <NearbyTable />
+      <NearbyLocationsTable />
     </ScrollView>
   );
 }
