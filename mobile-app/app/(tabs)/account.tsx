@@ -1,7 +1,7 @@
 import { View, Text, ScrollView } from "react-native";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import useAuth from "@/hooks/useAuth";
-import Menu from "@/components/account/Menu";
+import Menu from "@/components/account/temp_menu";
 
 export default function Account() {
   const { user } = useAuth();
