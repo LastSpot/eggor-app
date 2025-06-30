@@ -9,6 +9,7 @@ import { Link } from "expo-router";
 
 export default function SearchPage() {
   const [searchInput, setSearchInput] = useState("");
+  const [debouncedSearchInput, setDebouncedSearchInput] = useState("");
   const [allLocations, setAllLocations] = useState<DisplayLocation[]>([]);
 
   // Fetch all locations on mount
@@ -24,19 +25,28 @@ export default function SearchPage() {
     fetchLocations();
   }, []);
 
-  // Filter locations based on search input
+  // Debounce search input with 300ms delay
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearchInput(searchInput);
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [searchInput]);
+
+  // Filter locations based on debounced search input
   const filteredLocations = useMemo(() => {
-    if (!searchInput.trim()) {
+    if (!debouncedSearchInput.trim()) {
       return allLocations; // Show all locations when no search
     }
 
-    const query = searchInput.toLowerCase();
+    const query = debouncedSearchInput.toLowerCase();
     return allLocations.filter(
       (location) =>
         location.name.toLowerCase().includes(query) ||
         location.address.toLowerCase().includes(query)
     );
-  }, [allLocations, searchInput]);
+  }, [allLocations, debouncedSearchInput]);
 
   // Memoize the expensive grouping calculation
   const groupedLocations = useMemo(() => {
@@ -48,7 +58,7 @@ export default function SearchPage() {
   }, [filteredLocations]);
 
   const getHeaderText = () => {
-    if (searchInput.trim()) {
+    if (debouncedSearchInput.trim()) {
       return `Search Results (${filteredLocations.length})`;
     }
   };
@@ -70,14 +80,16 @@ export default function SearchPage() {
 
         {/* Results */}
         <View>
-          <Text className="text-lg font-semibold text-gray-900 mb-4">
-            {getHeaderText()}
-          </Text>
+          {debouncedSearchInput.trim() && (
+            <Text className="text-lg font-semibold text-gray-900 mb-4">
+              {getHeaderText()}
+            </Text>
+          )}
 
           {filteredLocations.length === 0 ? (
             <Text className="text-gray-500 italic text-center mt-8">
-              {searchInput.trim()
-                ? `No locations found for "${searchInput}"`
+              {debouncedSearchInput.trim()
+                ? `No locations found for "${debouncedSearchInput}"`
                 : "No locations available"}
             </Text>
           ) : (
