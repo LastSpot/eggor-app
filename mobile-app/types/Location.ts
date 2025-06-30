@@ -15,3 +15,8 @@ export type DisplayLocation = Omit<
   Location,
   "created_at" | "commission_rate" | "status"
 >;
+
+export type CheckInLocation = Omit<
+  DisplayLocation,
+  "id" | "logo_url" | "location_type" | "location_tags" | "cashback_rate"
+>;

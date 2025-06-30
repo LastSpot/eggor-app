@@ -64,7 +64,7 @@ export async function getNearbyLocations(): Promise<DisplayLocation[]> {
       p_user_lat: latitude,
       p_user_lon: longitude,
       p_limit: 25,
-      p_max_distance_meters: 1000, // Adjust for max distance, 1000m = 1km
+      p_max_distance_meters: 500, // Adjust for max distance, 1000m = 1km
       p_types: locationTypes,
     });
 
@@ -104,4 +104,25 @@ export async function searchLocations(query: string) {
     throw error;
   }
   return data;
+}
+
+export async function checkIn() {
+  const { latitude, longitude } = await getUserLocation();
+  const { data, error } = await supabase.functions.invoke(
+    "google-places-nearby",
+    {
+      body: {
+        latitude: latitude,
+        longitude: longitude,
+        radius: 50,
+        types: ["restaurant"],
+      },
+    }
+  );
+  if (error) {
+    console.error("Error in checkIn:", error);
+    throw error;
+  }
+  console.log(data.results);
+  return data.results;
 }
