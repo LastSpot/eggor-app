@@ -14,6 +14,7 @@ export default function LocationScreen() {
   const [location, setLocation] = useState<DisplayLocation | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [imageError, setImageError] = useState(false);
 
   useEffect(() => {
     const fetchLocation = async () => {
@@ -82,16 +83,26 @@ export default function LocationScreen() {
       <View className="items-center py-8 px-4">
         {/* Logo */}
         <View className="w-32 h-32 bg-white rounded-2xl overflow-hidden shadow-sm mb-4">
-          {location.logo_url ? (
+          {location.logo_url && !imageError ? (
             <Image
               source={{ uri: location.logo_url }}
               style={{ width: "100%", height: "100%" }}
               contentFit="contain"
               transition={200}
+              onError={(error) => {
+                console.log(
+                  `Image failed to load for ${location.name}:`,
+                  error
+                );
+                setImageError(true);
+              }}
             />
           ) : (
             <View className="w-full h-full bg-gray-100 justify-center items-center">
-              <UtensilsCrossed size={48} color="black" />
+              <UtensilsCrossed size={48} color="#6B7280" />
+              <Text className="text-xs text-gray-400 mt-2 text-center">
+                No image available
+              </Text>
             </View>
           )}
         </View>
