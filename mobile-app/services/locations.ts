@@ -107,22 +107,45 @@ export async function searchLocations(query: string) {
 }
 
 export async function checkIn() {
+  const diningTypes = [
+    "restaurant", // General restaurants
+    "cafe", // Cafes, coffee shops
+    "bakery", // Bakeries
+  ];
+
+  const locationTypes = diningTypes;
+
   const { latitude, longitude } = await getUserLocation();
   const { data, error } = await supabase.functions.invoke(
     "google-places-nearby",
     {
-      body: {
+      body: JSON.stringify({
         latitude: latitude,
         longitude: longitude,
         radius: 50,
-        types: ["restaurant"],
-      },
+        types: locationTypes,
+      }),
     }
   );
   if (error) {
     console.error("Error in checkIn:", error);
     throw error;
   }
-  console.log(data.results);
   return data.results;
+}
+
+export async function reverseGeocode() {
+  const { latitude, longitude } = await getUserLocation();
+  const { data, error } = await supabase.functions.invoke("reverse-geocode", {
+    method: "POST",
+    body: JSON.stringify({
+      latitude: latitude,
+      longitude: longitude,
+    }),
+  });
+  if (error) {
+    console.error("Error in reverseGeocode:", error);
+    throw error;
+  }
+  return data.address;
 }
