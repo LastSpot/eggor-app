@@ -5,14 +5,14 @@ import { useState } from "react";
 
 interface LocationLogoProps {
   logo_url?: string;
-  name: string;
+  // name: string;
   size?: "small" | "large";
   className?: string;
 }
 
 export default function LocationLogo({
   logo_url,
-  name,
+  // name,
   size = "small",
   className = "",
 }: LocationLogoProps) {
@@ -34,8 +34,7 @@ export default function LocationLogo({
           style={{ width: "100%", height: "100%" }}
           contentFit="contain"
           transition={200}
-          onError={(error) => {
-            console.log(`Image failed to load for ${name}:`, error);
+          onError={() => {
             setImageError(true);
           }}
         />

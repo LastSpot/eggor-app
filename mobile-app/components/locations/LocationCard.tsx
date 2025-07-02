@@ -13,7 +13,7 @@ export default function LocationCard({
       <View className="mb-3">
         <LocationLogo
           logo_url={location.logo_url}
-          name={location.name}
+          // name={location.name}
           size="small"
         />
       </View>

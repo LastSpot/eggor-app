@@ -1,8 +1,10 @@
-import { View, ScrollView, Pressable } from "react-native";
+import { View, ScrollView } from "react-native";
 import { useEffect, useState } from "react";
 import { checkIn, reverseGeocode } from "@/services/locations";
 import { CheckInLocation } from "@/types/Location";
 import { capitalizeFirstLetter } from "@/lib/utils";
+import useAuth from "@/hooks/useAuth";
+import { insertCheckin } from "@/services/checkins";
 
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
@@ -15,9 +17,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
-import { MapPinned } from "lucide-react-native";
+import { MapPinned, TriangleAlert } from "lucide-react-native";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 export default function CheckIn() {
+  const { user } = useAuth();
   const insets = useSafeAreaInsets();
   const contentInsets = {
     top: insets.top,
@@ -29,11 +33,38 @@ export default function CheckIn() {
   const [location, setLocation] = useState<CheckInLocation[] | []>([]);
   const [selectedLocation, setSelectedLocation] = useState<string | null>(null);
   const [selectedAddress, setSelectedAddress] = useState<string | null>(null);
+  const [actualLocation, setActualLocation] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   const handleCheckIn = async () => {
-    console.log(selectedLocation);
-    console.log(selectedAddress);
+    const checkinSplit = selectedAddress?.split(":");
+    try {
+      setIsLoading(true);
+      if (checkinSplit && checkinSplit.length > 1) {
+        await insertCheckin({
+          user_id: user?.id || "",
+          checkin_location:
+            "Coordinates based - " + checkinSplit[1].trim() || "",
+          actual_estimate_location: actualLocation || "",
+        });
+      } else {
+        await insertCheckin({
+          user_id: user?.id || "",
+          checkin_location: selectedLocation || "",
+          actual_estimate_location: actualLocation || "",
+        });
+      }
+    } catch (error) {
+      console.log(error);
+      <Alert icon={TriangleAlert} variant="destructive" className="max-w-xl">
+        <AlertTitle>Error</AlertTitle>
+        <AlertDescription>
+          {error instanceof Error ? error.message : "Check-in failed"}
+        </AlertDescription>
+      </Alert>;
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   {
@@ -41,7 +72,6 @@ export default function CheckIn() {
   }
   useEffect(() => {
     const checkInLocation = async () => {
-      console.log("Checking in...");
       try {
         setIsLoading(true);
         const [locations, address] = await Promise.all([
@@ -52,16 +82,21 @@ export default function CheckIn() {
         // Structure the address as a proper CheckInLocation object
         const userLocationItem = {
           name: "Current Coordinates",
-          address: address, // address is just a string from reverseGeocode
+          address: "Estimate location: " + address, // address is just a string from reverseGeocode
         };
 
+        setActualLocation(address);
         // Add user's current location at the bottom
         setLocation([...locations, userLocationItem]);
 
         // Set default selection to first location if available
         if (locations && locations.length > 0) {
           setSelectedAddress(locations[0].address);
-          setSelectedLocation(capitalizeFirstLetter(locations[0].name));
+          setSelectedLocation(
+            capitalizeFirstLetter(locations[0].name) +
+              " - " +
+              locations[0].address
+          );
         } else {
           setSelectedAddress(userLocationItem.address);
           setSelectedLocation(userLocationItem.name);
