@@ -9,7 +9,10 @@ import { capitalizeFirstLetter } from "@/lib/utils";
 import LocationLogo from "@/components/LocationLogo";
 
 export default function LocationScreen() {
-  const { locationId } = useLocalSearchParams<{ locationId: string }>();
+  const { locationId, from } = useLocalSearchParams<{
+    locationId: string;
+    from?: string;
+  }>();
   const router = useRouter();
   const [location, setLocation] = useState<DisplayLocation | null>(null);
   const [loading, setLoading] = useState(true);
@@ -71,7 +74,11 @@ export default function LocationScreen() {
       {/* Back Button */}
       <View className="absolute left-4 z-10 mt-4 ml-2">
         <Pressable
-          onPress={() => router.back()}
+          onPress={() => {
+            if (from === "search") router.replace("/search");
+            else if (from === "home") router.replace("/home");
+            else router.back();
+          }}
           className="w-10 h-10 bg-white rounded-full shadow-sm items-center justify-center border border-gray-200"
         >
           <ArrowLeft size={20} color="black" />

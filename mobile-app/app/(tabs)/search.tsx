@@ -1,65 +1,48 @@
 import { View, Text, ScrollView, Pressable } from "react-native";
 import { useState, useEffect, useMemo } from "react";
 import { DisplayLocation } from "@/types/Location";
-import { getLocations } from "@/services/locations";
+import { searchLocations, getLocations } from "@/services/locations";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react-native";
 import LocationCard from "@/components/locations/LocationCard";
 import { Link } from "expo-router";
+import { useDebouncedCallback } from "use-debounce";
 
 export default function SearchPage() {
   const [searchInput, setSearchInput] = useState("");
-  const [debouncedSearchInput, setDebouncedSearchInput] = useState("");
-  const [allLocations, setAllLocations] = useState<DisplayLocation[]>([]);
+  const [locations, setLocations] = useState<DisplayLocation[]>([]);
+  const [filtering, setFiltering] = useState(false);
 
-  // Fetch all locations on mount
   useEffect(() => {
     const fetchLocations = async () => {
-      try {
-        const locations = await getLocations();
-        setAllLocations(locations || []);
-      } catch (error) {
-        console.error("Error fetching locations:", error);
-      }
+      const locations = await getLocations();
+      setLocations(locations);
     };
     fetchLocations();
   }, []);
 
-  // Debounce search input with 300ms delay
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setDebouncedSearchInput(searchInput);
-    }, 300);
-
-    return () => clearTimeout(timer);
-  }, [searchInput]);
-
-  // Filter locations based on debounced search input
-  const filteredLocations = useMemo(() => {
-    if (!debouncedSearchInput.trim()) {
-      return allLocations; // Show all locations when no search
+  const handleSearch = useDebouncedCallback(async (query: string) => {
+    if (query.trim()) {
+      setFiltering(true);
+    } else {
+      setFiltering(false);
     }
-
-    const query = debouncedSearchInput.toLowerCase();
-    return allLocations.filter(
-      (location) =>
-        location.name.toLowerCase().includes(query) ||
-        location.address.toLowerCase().includes(query)
-    );
-  }, [allLocations, debouncedSearchInput]);
+    const results = await searchLocations(query);
+    setLocations(results);
+  }, 300);
 
   // Memoize the expensive grouping calculation
   const groupedLocations = useMemo(() => {
     const groups = [];
-    for (let i = 0; i < filteredLocations.length; i += 2) {
-      groups.push(filteredLocations.slice(i, i + 2));
+    for (let i = 0; i < locations.length; i += 2) {
+      groups.push(locations.slice(i, i + 2));
     }
     return groups;
-  }, [filteredLocations]);
+  }, [locations]);
 
   const getHeaderText = () => {
-    if (debouncedSearchInput.trim()) {
-      return `Search Results (${filteredLocations.length})`;
+    if (filtering) {
+      return `Search Results (${locations.length})`;
     }
   };
 
@@ -72,7 +55,10 @@ export default function SearchPage() {
           <Input
             placeholder="Search for a location..."
             value={searchInput}
-            onChangeText={setSearchInput}
+            onChangeText={(text) => {
+              setSearchInput(text);
+              handleSearch(text);
+            }}
             autoCapitalize="none"
             className="flex-1 bg-transparent border-0 p-0 text-gray-900"
           />
@@ -80,27 +66,27 @@ export default function SearchPage() {
 
         {/* Results */}
         <View>
-          {debouncedSearchInput.trim() && (
+          {searchInput.trim() && (
             <Text className="text-lg font-semibold text-gray-900 mb-4">
               {getHeaderText()}
             </Text>
           )}
 
-          {filteredLocations.length === 0 ? (
+          {locations.length === 0 ? (
             <Text className="text-gray-500 italic text-center mt-8">
-              {debouncedSearchInput.trim()
-                ? `No locations found for "${debouncedSearchInput}"`
+              {searchInput.trim()
+                ? `No locations found for "${searchInput}"`
                 : "No locations available"}
             </Text>
           ) : (
             <View className="justify-center items-center">
               {groupedLocations.map((row, rowIndex) => (
                 <View key={rowIndex} className="flex-row">
-                  {row.map((location) => (
+                  {row.map((location: any) => (
                     <Link
                       href={{
                         pathname: "/location/[locationId]",
-                        params: { locationId: location.id },
+                        params: { locationId: location.id, from: "search" },
                       }}
                       key={location.id}
                       asChild
@@ -110,7 +96,6 @@ export default function SearchPage() {
                       </Pressable>
                     </Link>
                   ))}
-                  {/* Fill empty space if odd number of items in last row */}
                   {row.length === 1 && <View className="flex-1" />}
                 </View>
               ))}

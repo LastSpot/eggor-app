@@ -4,8 +4,9 @@ import { DisplayLocation } from "@/types/Location";
 
 async function getUserLocation() {
   const userLocation = await Location.getCurrentPositionAsync({
-    accuracy: Location.Accuracy.High,
+    accuracy: Location.Accuracy.Balanced,
   });
+  // console.log("User location:", userLocation);
   return {
     latitude: userLocation.coords.latitude,
     longitude: userLocation.coords.longitude,
@@ -55,21 +56,26 @@ export async function getLocationById(
   }
 }
 
+// Time taken: about 10169.21 ms
 export async function getNearbyLocations(): Promise<DisplayLocation[]> {
+  // const start = performance.now();
   try {
     const { latitude, longitude } = await getUserLocation();
+    // console.log("Time to get user location:", performance.now() - start);
+
     const locationTypes = ["restaurant", "bakery", "cafe"];
 
-    const { data, error } = await supabase.rpc("get_nearby_locations", {
+    const { data, error } = await supabase.rpc("get_nearby_locations_v2", {
       p_user_lat: latitude,
       p_user_lon: longitude,
       p_limit: 25,
-      p_max_distance_meters: 500, // Adjust for max distance, 1000m = 1km
+      p_max_distance_meters: 1000, // Adjust for max distance, 1000m = 1km
       p_types: locationTypes,
     });
+    // console.log("Time to get nearby locations:", performance.now() - start);
 
     if (error) {
-      console.error("Database RPC error:", error);
+      console.error("Nearby locations error:", error);
       throw error;
     }
 
@@ -88,6 +94,8 @@ export async function getNearbyLocations(): Promise<DisplayLocation[]> {
       cashback_rate: location.cashback_rate,
     }));
 
+    // console.log("Time to map nearby locations:", performance.now() - start);
+
     return mappedLocations;
   } catch (error) {
     console.error("Error in getNearbyLocations:", error);
@@ -96,14 +104,29 @@ export async function getNearbyLocations(): Promise<DisplayLocation[]> {
 }
 
 export async function searchLocations(query: string) {
+  // const start = performance.now();
+
   const { data, error } = await supabase.rpc("search_locations", {
-    p_name_search_term: query,
+    p_search_term: query,
+    p_similarity_threshold: 0.3,
   });
   if (error) {
-    console.error("Database RPC error:", error);
+    console.error("Search locations error:", error);
     throw error;
   }
-  return data;
+
+  // Map database response to DisplayLocation type (only id, name, address)
+  const mappedLocations: DisplayLocation[] = data.map((location: any) => ({
+    id: location.id.toString(),
+    name: location.name,
+    address: location.address,
+    location_type: location.type,
+    location_tags: location.tags,
+    logo_url: location.logo_url,
+    cashback_rate: location.cashback_rate,
+  }));
+
+  return mappedLocations;
 }
 
 export async function checkIn() {

@@ -32,7 +32,8 @@ export default function CheckIn() {
   const [isLoading, setIsLoading] = useState(true);
 
   const handleCheckIn = async () => {
-    console.log("Check user in");
+    console.log(selectedLocation);
+    console.log(selectedAddress);
   };
 
   {
@@ -150,6 +151,7 @@ export default function CheckIn() {
           size="lg"
           className="bg-blue-500 rounded-full"
           onPress={handleCheckIn}
+          disabled={isLoading}
         >
           <MapPinned />
         </Button>

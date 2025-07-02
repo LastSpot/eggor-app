@@ -57,7 +57,7 @@ export default function NearbyLocationsTable() {
                 <Link
                   href={{
                     pathname: "/location/[locationId]",
-                    params: { locationId: location.id },
+                    params: { locationId: location.id, from: "home" },
                   }}
                   key={location.id}
                   asChild
