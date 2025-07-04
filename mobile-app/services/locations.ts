@@ -56,7 +56,6 @@ export async function getLocationById(
   }
 }
 
-// Time taken: about 10169.21 ms
 export async function getNearbyLocations(): Promise<DisplayLocation[]> {
   // const start = performance.now();
   try {
@@ -69,7 +68,7 @@ export async function getNearbyLocations(): Promise<DisplayLocation[]> {
       p_user_lat: latitude,
       p_user_lon: longitude,
       p_limit: 25,
-      p_max_distance_meters: 1000, // Adjust for max distance, 1000m = 1km
+      p_max_distance_meters: 1600, // Adjust for max distance, 1000m = 1km
       p_types: locationTypes,
     });
     // console.log("Time to get nearby locations:", performance.now() - start);

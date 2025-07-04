@@ -1,29 +1,39 @@
 import { View, Text, Pressable } from "react-native";
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useCallback } from "react";
 import { getNearbyLocations } from "@/services/locations";
 import { DisplayLocation } from "@/types/Location";
 import LocationCard from "./LocationCard";
 import Loading from "../loading";
 import { Link } from "expo-router";
+import { useFocusEffect } from "expo-router";
 
 export default function NearbyLocationsTable() {
   const [nearbyLocations, setNearbyLocations] = useState<DisplayLocation[]>([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const fetchNearbyLocations = async () => {
-      try {
-        setLoading(true);
-        const data = await getNearbyLocations();
-        setNearbyLocations(data || []);
-      } catch (err) {
-        console.error("Error fetching nearby locations:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchNearbyLocations();
+  const fetchNearbyLocations = useCallback(async () => {
+    try {
+      setLoading(true);
+      const data = await getNearbyLocations();
+      setNearbyLocations(data || []);
+    } catch (err) {
+      console.error("Error fetching nearby locations:", err);
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  // Initial fetch on mount
+  useEffect(() => {
+    fetchNearbyLocations();
+  }, [fetchNearbyLocations]);
+
+  // Refetch whenever the screen gains focus
+  useFocusEffect(
+    useCallback(() => {
+      fetchNearbyLocations();
+    }, [fetchNearbyLocations])
+  );
 
   // Memoize the expensive grouping calculation
   const groupedLocations = useMemo(() => {
