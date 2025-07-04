@@ -20,18 +20,12 @@ export default function LocationGate({ children }: LocationGateProps) {
   const [alertShown, setAlertShown] = useState(false);
 
   // TESTING: 2-second delay (remove this line for production)
-  const ALERT_DELAY = 0;
+  const ALERT_DELAY = 2000;
 
-  const PERMISSION_DELAY_MS = 1000; // 1-second delay before requesting permission
-
-  // Auto-request permission on first launch with delay
+  // Auto-request permission on first launch
   useEffect(() => {
     if (!loading && permissionStatus === "undetermined") {
-      const timer = setTimeout(() => {
-        requestPermission();
-      }, PERMISSION_DELAY_MS);
-
-      return () => clearTimeout(timer);
+      requestPermission();
     }
   }, [loading, permissionStatus, requestPermission]);
 
@@ -48,17 +42,15 @@ export default function LocationGate({ children }: LocationGateProps) {
         if (needPermission) {
           Alert.alert(
             "Location Permission Required",
-            "This app needs location access to find nearby restaurants and offers.",
+            "This app needs location access to find nearby deals and offers.",
             [
               ...(canAskAgain
                 ? [
                     {
                       text: "Grant Permission",
-                      onPress: () => {
+                      onPress: async () => {
                         setAlertShown(false);
-                        setTimeout(() => {
-                          requestPermission();
-                        }, PERMISSION_DELAY_MS);
+                        await requestPermission();
                       },
                     },
                   ]
