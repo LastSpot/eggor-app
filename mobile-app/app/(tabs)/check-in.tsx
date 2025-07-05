@@ -1,5 +1,5 @@
 import { View, ScrollView } from "react-native";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { checkIn, reverseGeocode } from "@/services/locations";
 import { CheckInLocation } from "@/types/Location";
 import { capitalizeFirstLetter } from "@/lib/utils";
@@ -7,6 +7,7 @@ import useAuth from "@/hooks/useAuth";
 import { insertCheckin } from "@/services/checkins";
 
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useFocusEffect } from "expo-router";
 import {
   Select,
   SelectContent,
@@ -67,48 +68,54 @@ export default function CheckIn() {
     }
   };
 
-  {
-    /* Get the locations and the user's current location */
-  }
-  useEffect(() => {
-    const checkInLocation = async () => {
-      try {
-        setIsLoading(true);
-        const [locations, address] = await Promise.all([
-          checkIn(),
-          reverseGeocode(),
-        ]);
+  const checkInLocation = useCallback(async () => {
+    try {
+      setIsLoading(true);
+      const [locations, address] = await Promise.all([
+        checkIn(),
+        reverseGeocode(),
+      ]);
 
-        // Structure the address as a proper CheckInLocation object
-        const userLocationItem = {
-          name: "Current Coordinates",
-          address: "Estimate location: " + address, // address is just a string from reverseGeocode
-        };
+      // Structure the address as a proper CheckInLocation object
+      const userLocationItem = {
+        name: "Current Coordinates",
+        address: "Estimate location: " + address, // address is just a string from reverseGeocode
+      };
 
-        setActualLocation(address);
-        // Add user's current location at the bottom
-        setLocation([...locations, userLocationItem]);
+      setActualLocation(address);
+      // Add user's current location at the bottom
+      setLocation([...locations, userLocationItem]);
 
-        // Set default selection to first location if available
-        if (locations && locations.length > 0) {
-          setSelectedAddress(locations[0].address);
-          setSelectedLocation(
-            capitalizeFirstLetter(locations[0].name) +
-              " - " +
-              locations[0].address
-          );
-        } else {
-          setSelectedAddress(userLocationItem.address);
-          setSelectedLocation(userLocationItem.name);
-        }
-      } catch (error) {
-        console.error("Error checking in:", error);
-      } finally {
-        setIsLoading(false);
+      // Set default selection to first location if available
+      if (locations && locations.length > 0) {
+        setSelectedAddress(locations[0].address);
+        setSelectedLocation(
+          capitalizeFirstLetter(locations[0].name) +
+            " - " +
+            locations[0].address
+        );
+      } else {
+        setSelectedAddress(userLocationItem.address);
+        setSelectedLocation(userLocationItem.name);
       }
-    };
-    checkInLocation();
+    } catch (error) {
+      console.error("Error checking in:", error);
+    } finally {
+      setIsLoading(false);
+    }
   }, []);
+
+  // Initial fetch on mount
+  useEffect(() => {
+    checkInLocation();
+  }, [checkInLocation]);
+
+  // Refetch whenever the screen gains focus
+  useFocusEffect(
+    useCallback(() => {
+      checkInLocation();
+    }, [checkInLocation])
+  );
 
   return (
     <View className="flex flex-col flex-1 bg-white p-6">

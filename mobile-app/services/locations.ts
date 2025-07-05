@@ -3,14 +3,19 @@ import * as Location from "expo-location";
 import { DisplayLocation } from "@/types/Location";
 
 async function getUserLocation() {
-  const userLocation = await Location.getCurrentPositionAsync({
-    accuracy: Location.Accuracy.Balanced,
-  });
-  // console.log("User location:", userLocation);
-  return {
-    latitude: userLocation.coords.latitude,
-    longitude: userLocation.coords.longitude,
-  };
+  try {
+    const userLocation = await Location.getCurrentPositionAsync({
+      accuracy: Location.Accuracy.Balanced,
+    });
+    return {
+      latitude: userLocation.coords.latitude,
+      longitude: userLocation.coords.longitude,
+    };
+    console.log("User location:", userLocation);
+  } catch (error) {
+    console.error("❌ Error getting user location:", error);
+    throw error;
+  }
 }
 
 export async function getLocations() {
@@ -60,7 +65,6 @@ export async function getNearbyLocations(): Promise<DisplayLocation[]> {
   // const start = performance.now();
   try {
     const { latitude, longitude } = await getUserLocation();
-    // console.log("Time to get user location:", performance.now() - start);
 
     const locationTypes = ["restaurant", "bakery", "cafe"];
 
@@ -71,7 +75,6 @@ export async function getNearbyLocations(): Promise<DisplayLocation[]> {
       p_max_distance_meters: 1600, // Adjust for max distance, 1000m = 1km
       p_types: locationTypes,
     });
-    // console.log("Time to get nearby locations:", performance.now() - start);
 
     if (error) {
       console.error("Nearby locations error:", error);
@@ -138,6 +141,7 @@ export async function checkIn() {
   const locationTypes = diningTypes;
 
   const { latitude, longitude } = await getUserLocation();
+
   const { data, error } = await supabase.functions.invoke(
     "google-places-nearby",
     {

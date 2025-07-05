@@ -48,6 +48,21 @@
           "locationAlwaysAndWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location.",
           "locationWhenInUsePermission": "Allow $(PRODUCT_NAME) to access your location only while you are using the app."
         }
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./assets/fonts/SpaceMono-Regular.ttf",
+            "./assets/fonts/Fredoka-VariableFont_wdth,wght.ttf"
+          ],
+          "ios": {
+            "fonts": [
+              "./assets/fonts/SpaceMono-Regular.ttf",
+              "./assets/fonts/Fredoka-VariableFont_wdth,wght.ttf"
+            ]
+          }
+        }
       ]
     ],
     "experiments": {

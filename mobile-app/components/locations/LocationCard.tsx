@@ -8,7 +8,7 @@ export default function LocationCard({
   location: DisplayLocation;
 }) {
   return (
-    <View className="flex-1 p-2 rounded-lg justify-center items-center">
+    <View className="flex-1 p-2 rounded-3xl justify-center items-center">
       {/* Logo */}
       <View className="mb-3">
         <LocationLogo

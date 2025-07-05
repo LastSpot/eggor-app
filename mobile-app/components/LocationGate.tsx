@@ -18,9 +18,10 @@ export default function LocationGate({ children }: LocationGateProps) {
   } = useLocation();
 
   const [alertShown, setAlertShown] = useState(false);
+  const [userRejected, setUserRejected] = useState(false);
 
-  // TESTING: 2-second delay (remove this line for production)
-  const ALERT_DELAY = 2000;
+  // TESTING: Configurable delay - set to 0 for production, 2000 for development
+  const ALERT_DELAY = 2000; // Change to 0 for production
 
   // Auto-request permission on first launch
   useEffect(() => {
@@ -34,47 +35,20 @@ export default function LocationGate({ children }: LocationGateProps) {
     const needPermission = !granted;
     const needServices = granted && servicesEnabled === false;
 
-    if (!loading && (needPermission || needServices) && !alertShown) {
-      // TESTING: Add delay before showing alert (remove setTimeout for production)
+    if (
+      !loading &&
+      (needPermission || needServices) &&
+      !alertShown &&
+      !userRejected
+    ) {
+      // Add delay before showing alert
       const timer = setTimeout(() => {
         setAlertShown(true);
 
         if (needPermission) {
           Alert.alert(
             "Location Permission Required",
-            "This app needs location access to find nearby deals and offers.",
-            [
-              ...(canAskAgain
-                ? [
-                    {
-                      text: "Grant Permission",
-                      onPress: async () => {
-                        setAlertShown(false);
-                        await requestPermission();
-                      },
-                    },
-                  ]
-                : [
-                    {
-                      text: "Open Settings",
-                      onPress: () => {
-                        setAlertShown(false);
-                        openAppSettings();
-                      },
-                    },
-                  ]),
-              {
-                text: "Skip",
-                onPress: () => setAlertShown(false),
-                style: "cancel",
-              },
-            ],
-            { cancelable: true }
-          );
-        } else if (needServices) {
-          Alert.alert(
-            "Location Services Disabled",
-            "Please enable Location Services in your device settings to continue.",
+            "Location is needed to get nearby locations.",
             [
               {
                 text: "Open Settings",
@@ -84,12 +58,46 @@ export default function LocationGate({ children }: LocationGateProps) {
                 },
               },
               {
-                text: "Skip",
-                onPress: () => setAlertShown(false),
+                text: "No",
+                onPress: () => {
+                  setAlertShown(false);
+                  setUserRejected(true);
+                  // Allow alert to show again after a delay
+                  setTimeout(() => {
+                    setUserRejected(false);
+                  }, ALERT_DELAY);
+                },
                 style: "cancel",
               },
             ],
-            { cancelable: true }
+            { cancelable: false }
+          );
+        } else if (needServices) {
+          Alert.alert(
+            "Location Services Disabled",
+            "Location is needed to get nearby locations. Please enable Location Services in your device settings.",
+            [
+              {
+                text: "Open Settings",
+                onPress: () => {
+                  setAlertShown(false);
+                  openAppSettings();
+                },
+              },
+              {
+                text: "No",
+                onPress: () => {
+                  setAlertShown(false);
+                  setUserRejected(true);
+                  // Allow alert to show again after a delay
+                  setTimeout(() => {
+                    setUserRejected(false);
+                  }, ALERT_DELAY);
+                },
+                style: "cancel",
+              },
+            ],
+            { cancelable: false }
           );
         }
       }, ALERT_DELAY);
@@ -101,6 +109,7 @@ export default function LocationGate({ children }: LocationGateProps) {
     // Reset alert flag when location is properly enabled
     if (!loading && granted && servicesEnabled === true && alertShown) {
       setAlertShown(false);
+      setUserRejected(false);
     }
   }, [
     loading,
@@ -108,6 +117,7 @@ export default function LocationGate({ children }: LocationGateProps) {
     servicesEnabled,
     canAskAgain,
     alertShown,
+    userRejected,
     requestPermission,
     openAppSettings,
   ]);
