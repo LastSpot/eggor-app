@@ -7,11 +7,11 @@ async function getUserLocation() {
     const userLocation = await Location.getCurrentPositionAsync({
       accuracy: Location.Accuracy.Balanced,
     });
+    // console.log("User location:", userLocation);
     return {
       latitude: userLocation.coords.latitude,
       longitude: userLocation.coords.longitude,
     };
-    console.log("User location:", userLocation);
   } catch (error) {
     console.error("❌ Error getting user location:", error);
     throw error;
@@ -42,7 +42,7 @@ export async function getLocationById(
     }
 
     if (!data) {
-      return null;
+      throw new Error("Location not found");
     }
 
     // Map to DisplayLocation type
@@ -77,7 +77,12 @@ export async function getNearbyLocations(): Promise<DisplayLocation[]> {
     });
 
     if (error) {
-      console.error("Nearby locations error:", error);
+      console.error("getNearbyLocations error:", error);
+      console.error("Network error details:", {
+        message: error.message,
+        stack: error.stack,
+        name: error.name,
+      });
       throw error;
     }
 

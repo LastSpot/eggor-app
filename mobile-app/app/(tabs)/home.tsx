@@ -1,14 +1,30 @@
-import { View, Text, ScrollView } from "react-native";
+import { View, Text, ScrollView, Alert } from "react-native";
 import { PiggyBank, CircleQuestionMark } from "lucide-react-native";
 import useAuth from "@/hooks/useAuth";
 import NearbyLocationsTable from "@/components/locations/NearbyLocationsTable";
 import { formatCurrency } from "@/lib/utils";
 import { useCash } from "@/hooks/useCash";
+import { useEffect } from "react";
 
 export default function Home() {
   const { user } = useAuth();
   const name = user?.user_metadata.display_name.split(" ")[0];
   const cash = useCash();
+
+  // useEffect(() => {
+  //   const testNetworkConnectivity = async () => {
+  //     try {
+  //       const response = await fetch("https://httpbin.org/get");
+  //       const data = await response.json();
+  //       console.log("Network test successful:", data);
+  //       Alert.alert("Success", "Network is working");
+  //     } catch (error) {
+  //       console.error("Network test failed:", error);
+  //       Alert.alert("Error", `Network test failed: ${error.message}`);
+  //     }
+  //   };
+  //   testNetworkConnectivity();
+  // }, []);
 
   return (
     <ScrollView className="flex flex-col flex-1 bg-white p-2 gap-10">

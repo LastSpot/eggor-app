@@ -18,3 +18,18 @@ export const getPlaidLinkToken = async (userId: string) => {
     expiration: data.expiration,
   };
 };
+
+export const exchangePublicToken = async (publicToken: string) => {
+  const { data, error } = await supabase.functions.invoke(
+    "plaid-token-exchange",
+    {
+      method: "POST",
+      body: JSON.stringify({ public_token: publicToken }),
+    }
+  );
+  if (error) {
+    throw error;
+  }
+  console.log("Plaid token exchange:", data);
+  return data;
+};

@@ -4,8 +4,7 @@ import { getNearbyLocations } from "@/services/locations";
 import { DisplayLocation } from "@/types/Location";
 import LocationCard from "./LocationCard";
 import Loading from "../loading";
-import { Link } from "expo-router";
-import { useFocusEffect } from "expo-router";
+import { useFocusEffect, Link } from "expo-router";
 
 export default function NearbyLocationsTable() {
   const [nearbyLocations, setNearbyLocations] = useState<DisplayLocation[]>([]);
@@ -15,6 +14,7 @@ export default function NearbyLocationsTable() {
     try {
       setLoading(true);
       const data = await getNearbyLocations();
+      console.log("Nearby locations:", data);
       setNearbyLocations(data || []);
     } catch (err) {
       console.error("Error fetching nearby locations:", err);
