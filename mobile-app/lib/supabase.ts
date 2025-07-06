@@ -16,9 +16,3 @@ export const supabase = createClient(
     },
   }
 );
-
-if (!supabase) {
-  console.error("Supabase not initialized");
-} else {
-  console.log("Supabase initialized");
-}
