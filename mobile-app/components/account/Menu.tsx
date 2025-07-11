@@ -3,11 +3,10 @@ import {
   Mail,
   Settings,
   LogOut,
-  Phone,
+  // Phone,
   Bell,
   FileText,
   ShieldCheck,
-  Megaphone,
   PenTool,
   HelpCircle,
 } from "lucide-react-native";
@@ -37,7 +36,7 @@ export default function Menu({ user }: { user: User }) {
         </View>
       </View>
       {/* Phone */}
-      <View className="flex flex-row gap-4 items-center">
+      {/* <View className="flex flex-row gap-4 items-center">
         <View className="bg-gray-50 p-2 rounded-md">
           <Phone size={32} color="black" />
         </View>
@@ -45,7 +44,7 @@ export default function Menu({ user }: { user: User }) {
           <Text className="font-bold">Phone</Text>
           <Text>+1 (555) 555-5555</Text>
         </View>
-      </View>
+      </View> */}
       {/* Settings */}
       <View className="flex flex-row gap-4 items-center">
         <View className="bg-gray-50 p-2 rounded-md">
