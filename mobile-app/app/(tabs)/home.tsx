@@ -1,10 +1,10 @@
-import { View, Text, ScrollView, Alert } from "react-native";
+import { View, Text, ScrollView } from "react-native";
 import { PiggyBank, CircleQuestionMark } from "lucide-react-native";
 import useAuth from "@/hooks/useAuth";
 import NearbyLocationsTable from "@/components/locations/NearbyLocationsTable";
 import { formatCurrency } from "@/lib/utils";
 import { useCash } from "@/hooks/useCash";
-import { useEffect } from "react";
+// import { useEffect } from "react";
 
 export default function Home() {
   const { user } = useAuth();

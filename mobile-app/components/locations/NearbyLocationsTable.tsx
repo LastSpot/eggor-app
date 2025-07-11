@@ -14,7 +14,7 @@ export default function NearbyLocationsTable() {
     try {
       setLoading(true);
       const data = await getNearbyLocations();
-      console.log("Nearby locations:", data);
+      // console.log("Nearby locations:", data);
       setNearbyLocations(data || []);
     } catch (err) {
       console.error("Error fetching nearby locations:", err);
