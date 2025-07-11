@@ -59,6 +59,5 @@ export async function getPlaidAccounts() {
   if (error) {
     throw error;
   }
-  // console.log("Plaid accounts:", JSON.stringify(data.accounts));
   return data;
 }

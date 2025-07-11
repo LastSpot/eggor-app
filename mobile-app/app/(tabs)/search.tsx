@@ -16,7 +16,6 @@ export default function SearchPage() {
   useEffect(() => {
     const fetchLocations = async () => {
       const locations = await getLocations();
-      console.log("All locations", locations);
       setLocations(locations);
     };
     fetchLocations();

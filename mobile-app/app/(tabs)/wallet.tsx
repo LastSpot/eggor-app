@@ -95,7 +95,7 @@ export default function Wallet() {
     } finally {
       setIsLoading(false);
     }
-  }, [user]);
+  }, [user, handlePlaidSuccess, handlePlaidExit]);
 
   return (
     <ScrollView className="flex flex-col flex-1 bg-white p-2">
