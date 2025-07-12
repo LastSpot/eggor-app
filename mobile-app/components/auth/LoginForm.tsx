@@ -69,10 +69,10 @@ export default function LoginForm() {
         </Button>
 
         <View className="flex-row justify-center mt-2">
-          <Text className="text-gray-500">Don't have an account? </Text>
-          <Link href="/signup" asChild>
+          <Text className="text-gray-500">Don&apos;t have an account? </Text>
+          <Link href="/register" asChild>
             <Pressable>
-              <Text className="font-semibold text-yellow-500">Sign up</Text>
+              <Text className="font-semibold text-yellow-500">Register</Text>
             </Pressable>
           </Link>
         </View>

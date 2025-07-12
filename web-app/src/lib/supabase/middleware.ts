@@ -29,29 +29,48 @@ export async function updateSession(request: NextRequest) {
     }
   );
 
-  // Do not run code between createServerClient and
-  // supabase.auth.getUser(). A simple mistake could make it very hard to debug
-  // issues with users being randomly logged out.
+  const authRoutes: (string | RegExp)[] = [
+    "/login",
+    "/register",
+    "/forgot-password",
+  ];
 
-  // IMPORTANT: DO NOT REMOVE auth.getUser()
+  const legalRoutes: (string | RegExp)[] = ["/privacy", "/terms"];
 
-  const authPath = ["/signin", "/signup"];
-  const homePath = ["/"];
-  const legalPath = ["/privacy", "/terms"];
+  const authenticatedRoutes: (string | RegExp)[] = [
+    "/dashboard",
+    "/account",
+    "/search",
+    "/wallet",
+    /^\/location(\/.*)?$/, // matches /location and any sub-path e.g. /location/123
+  ];
+
+  const matchesRoute = (pathname: string, patterns: (string | RegExp)[]) =>
+    patterns.some((pattern) =>
+      pattern instanceof RegExp ? pattern.test(pathname) : pattern === pathname
+    );
 
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
+  const pathname = request.nextUrl.pathname;
+
   if (
-    !user &&
-    !authPath.includes(request.nextUrl.pathname) &&
-    !homePath.includes(request.nextUrl.pathname) &&
-    !legalPath.includes(request.nextUrl.pathname)
+    user &&
+    !matchesRoute(pathname, legalRoutes) &&
+    !matchesRoute(pathname, authenticatedRoutes)
   ) {
-    // no user, potentially respond by redirecting the user to the login page
     const url = request.nextUrl.clone();
-    url.pathname = "/signin";
+    url.pathname = "/dashboard";
+    return NextResponse.redirect(url);
+  } else if (
+    !user &&
+    !matchesRoute(pathname, authRoutes) &&
+    !matchesRoute(pathname, legalRoutes)
+  ) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/login";
     return NextResponse.redirect(url);
   }
 

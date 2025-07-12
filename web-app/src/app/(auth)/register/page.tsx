@@ -1,8 +1,8 @@
 import Link from "next/link";
-import SignupForm from "../_components/SignupForm";
 import ProviderAuth from "../_components/ProviderAuth";
+import RegisterForm from "../_components/RegisterForm";
 
-export default function SignupPage() {
+export default function Register() {
   return (
     <div className="min-h-screen bg-background">
       <div className="px-6 py-16 text-foreground">
@@ -11,17 +11,17 @@ export default function SignupPage() {
             <h1 className="text-4xl font-bold mb-4">Create an account</h1>
           </div>
 
-          <SignupForm />
+          <RegisterForm />
           <ProviderAuth />
 
           <div className="mt-8 text-center flex flex-col gap-2 items-center justify-center">
             <div className="text-sm text-muted-foreground gap-1">
               Already have an account?{" "}
               <Link
-                href="/signin"
+                href="/login"
                 className="font-medium text-foreground hover:underline"
               >
-                Sign in
+                Log in
               </Link>
             </div>
           </div>

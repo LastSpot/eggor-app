@@ -5,7 +5,7 @@ import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { signUp } from "@/services/auth";
 
-export default function SignupForm() {
+export default function RegisterForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -68,7 +68,7 @@ export default function SignupForm() {
           Create Account
         </Text>
         <Text className="text-base text-gray-500 mt-2">
-          Let's get you started on your cashback journey.
+          Let&apos;s get you started on your cashback journey.
         </Text>
       </View>
 
@@ -121,7 +121,7 @@ export default function SignupForm() {
           <Text className="text-gray-500">Already have an account? </Text>
           <Link href="/login" asChild>
             <Pressable>
-              <Text className="font-semibold text-yellow-500">Login</Text>
+              <Text className="font-semibold text-yellow-500">Log in</Text>
             </Pressable>
           </Link>
         </View>

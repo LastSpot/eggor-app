@@ -8,9 +8,10 @@ import { Menu, X } from "lucide-react";
 
 const navigationItems = [
   { name: "Dashboard", href: "/dashboard" },
-  { name: "Deals", href: "/deals" },
+  { name: "Search", href: "/search" },
   { name: "Wallet", href: "/wallet" },
-  { name: "Profile", href: "/profile" },
+  { name: "Account", href: "/account" },
+  { name: "Settings", href: "/settings" },
 ];
 
 export default function Navigation() {
@@ -37,9 +38,9 @@ export default function Navigation() {
               </Link>
             </Button>
           ))}
-          <Button className="cursor-pointer rounded-2xl" asChild>
+          {/* <Button className="cursor-pointer rounded-2xl" asChild>
             <Link href="/">Refer a friend</Link>
-          </Button>
+          </Button> */}
         </div>
 
         {/* Mobile Menu Button */}
@@ -71,9 +72,9 @@ export default function Navigation() {
               </Link>
             ))}
           </div>
-          <Button className="cursor-pointer rounded-2xl mt-4" asChild>
+          {/* <Button className="cursor-pointer rounded-2xl mt-4" asChild>
             <Link href="/">Refer a friend</Link>
-          </Button>
+          </Button> */}
         </div>
       )}
     </nav>

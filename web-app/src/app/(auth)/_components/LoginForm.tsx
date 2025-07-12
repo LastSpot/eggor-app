@@ -18,7 +18,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import Link from "next/link";
 
-import { signin } from "@/lib/auth/actions";
+import { login } from "@/lib/auth/actions";
 import { toast } from "sonner";
 
 const formSchema = z.object({
@@ -26,7 +26,7 @@ const formSchema = z.object({
   password: z.string().min(8),
 });
 
-export default function SigninForm() {
+export default function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -41,7 +41,7 @@ export default function SigninForm() {
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     setIsLoading(true);
     try {
-      await signin(values);
+      await login(values);
     } catch (error) {
       if (error instanceof Error && error.message === "NEXT_REDIRECT") {
         return;
@@ -124,10 +124,10 @@ export default function SigninForm() {
             {isLoading ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                Signing in...
+                Logging in...
               </>
             ) : (
-              "Sign In"
+              "Log In"
             )}
           </Button>
         </form>
