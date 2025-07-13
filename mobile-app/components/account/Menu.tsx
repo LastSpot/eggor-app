@@ -27,28 +27,18 @@ export default function Menu({ user }: { user: User }) {
     <View className="flex flex-col gap-8 p-4 text-lg">
       {/* Email */}
       <View className="flex flex-row gap-4 items-center">
-        <View className="bg-gray-50 p-2 rounded-md">
-          <Mail size={32} color="black" />
+        <View className="p-2 rounded-md">
+          <Mail size={32} color="#D2042D" />
         </View>
         <View className="flex-1 gap-1">
           <Text className="font-bold">Email</Text>
           <Text>{user.email}</Text>
         </View>
       </View>
-      {/* Phone */}
-      {/* <View className="flex flex-row gap-4 items-center">
-        <View className="bg-gray-50 p-2 rounded-md">
-          <Phone size={32} color="black" />
-        </View>
-        <View className="flex-1 gap-1">
-          <Text className="font-bold">Phone</Text>
-          <Text>+1 (555) 555-5555</Text>
-        </View>
-      </View> */}
       {/* Settings */}
       <View className="flex flex-row gap-4 items-center">
-        <View className="bg-gray-50 p-2 rounded-md">
-          <Settings size={32} color="black" />
+        <View className="p-2 rounded-md">
+          <Settings size={32} color="#D2042D" />
         </View>
         <View className="flex-1 gap-1">
           <Link href="/settings">
@@ -58,8 +48,8 @@ export default function Menu({ user }: { user: User }) {
       </View>
       {/* Notification */}
       <View className="flex flex-row gap-4 items-center">
-        <View className="bg-gray-50 p-2 rounded-md">
-          <Bell size={32} color="black" />
+        <View className="p-2 rounded-md">
+          <Bell size={32} color="#D2042D" />
         </View>
         <View className="flex-1 gap-1">
           <Link href="/notification">
@@ -69,11 +59,11 @@ export default function Menu({ user }: { user: User }) {
       </View>
       {/* Terms of Service */}
       <View className="flex flex-row gap-4 items-center">
-        <View className="bg-gray-50 p-2 rounded-md">
-          <FileText size={32} color="black" />
+        <View className="p-2 rounded-md">
+          <FileText size={32} color="#D2042D" />
         </View>
         <View className="flex-1 gap-1">
-          {/* eslint-disable-next-line @typescript-eslint/ban-ts-comment */}
+          {}
           {/* @ts-ignore – route not yet implemented */}
           <Link href="/terms-of-service">
             <Text className="font-bold">Terms of Service</Text>
@@ -82,11 +72,11 @@ export default function Menu({ user }: { user: User }) {
       </View>
       {/* Privacy Policy */}
       <View className="flex flex-row gap-4 items-center">
-        <View className="bg-gray-50 p-2 rounded-md">
-          <ShieldCheck size={32} color="black" />
+        <View className="p-2 rounded-md">
+          <ShieldCheck size={32} color="#D2042D" />
         </View>
         <View className="flex-1 gap-1">
-          {/* eslint-disable-next-line @typescript-eslint/ban-ts-comment */}
+          {}
           {/* @ts-ignore */}
           <Link href="/privacy-policy">
             <Text className="font-bold">Privacy Policy</Text>
@@ -95,11 +85,11 @@ export default function Menu({ user }: { user: User }) {
       </View>
       {/* Feedback */}
       <View className="flex flex-row gap-4 items-center">
-        <View className="bg-gray-50 p-2 rounded-md">
-          <PenTool size={32} color="black" />
+        <View className="p-2 rounded-md">
+          <PenTool size={32} color="#D2042D" />
         </View>
         <View className="flex-1 gap-1">
-          {/* eslint-disable-next-line @typescript-eslint/ban-ts-comment */}
+          {}
           {/* @ts-ignore */}
           <Link href="/feedback">
             <Text className="font-bold">Feedback</Text>
@@ -108,11 +98,11 @@ export default function Menu({ user }: { user: User }) {
       </View>
       {/* Help */}
       <View className="flex flex-row gap-4 items-center">
-        <View className="bg-gray-50 p-2 rounded-md">
-          <HelpCircle size={32} color="black" />
+        <View className="p-2 rounded-md">
+          <HelpCircle size={32} color="#D2042D" />
         </View>
         <View className="flex-1 gap-1">
-          {/* eslint-disable-next-line @typescript-eslint/ban-ts-comment */}
+          {}
           {/* @ts-ignore */}
           <Link href="/help">
             <Text className="font-bold">Help</Text>
@@ -123,7 +113,7 @@ export default function Menu({ user }: { user: User }) {
       <View className="w-full">
         <Button
           variant="destructive"
-          className="flex-row items-center justify-center gap-2 py-3 w-full"
+          className="flex-row items-center justify-center gap-2 py-3 w-full bg-red-500"
           onPress={handleSignOut}
         >
           <LogOut size={20} color="white" />

@@ -28,7 +28,7 @@ export default function Navigation() {
           {navigationItems.map((item) => (
             <Button
               variant="link"
-              className="text-black"
+              className="text-black hover:text-[#D2042D]"
               asChild
               key={item.name}
             >
@@ -64,7 +64,7 @@ export default function Navigation() {
               <Link
                 key={item.name}
                 href={item.href}
-                className="text-sm font-medium text-black/80 hover:text-black transition-colors px-2 py-1"
+                className="text-sm font-medium text-black/80 px-2 py-1"
                 onClick={() => setIsMenuOpen(false)}
               >
                 {item.name}

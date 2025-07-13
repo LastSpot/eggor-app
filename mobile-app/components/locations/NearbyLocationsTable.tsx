@@ -58,7 +58,7 @@ export default function NearbyLocationsTable() {
       <Text className="text-4xl font-bold mb-4">Nearby Locations</Text>
 
       {nearbyLocations.length === 0 ? (
-        <Text className="text-gray-500 italic">No nearby locations found</Text>
+        <Text className="italic text-[#E63946]">No nearby locations found</Text>
       ) : (
         <View className="justify-center items-center">
           {groupedLocations.map((row, rowIndex) => (

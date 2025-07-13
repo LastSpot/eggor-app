@@ -32,7 +32,7 @@ export default function ProtectedAppLayout() {
       <LocationGate>
         <Tabs
           screenOptions={{
-            tabBarActiveTintColor: "blue",
+            tabBarActiveTintColor: "#e11d48",
             headerShown: false,
             tabBarStyle: {
               borderTopWidth: 0.2,
@@ -69,7 +69,7 @@ export default function ProtectedAppLayout() {
                 //   <EvilIcons size={28} name="location" color="white" />
                 // </View>
                 // <EvilIcons size={28} name="location" color={color} />
-                <View className="w-16 h-16 items-center justify-center bg-blue-500 rounded-full absolute -top-8 border-4 border-white">
+                <View className="w-16 h-16 items-center justify-center bg-[#e11d48] rounded-full absolute -top-8 border-4 border-white">
                   <EvilIcons size={28} name="location" color="white" />
                 </View>
               ),

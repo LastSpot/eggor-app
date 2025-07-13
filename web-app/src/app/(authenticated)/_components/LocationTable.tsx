@@ -11,9 +11,11 @@ export default function LocationTable({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-row justify-between">
-        <h1 className="text-2xl font-bold">Locations</h1>
+        <h1 className="text-2xl font-bold text-[#D2042D]">Locations</h1>
         <Button variant="link" className="text-sm text-black">
-          <Link href="/locations">View All</Link>
+          <Link href="/locations" className="hover:text-[#D2042D]">
+            View All
+          </Link>
         </Button>
       </div>
       <div className="grid grid-cols-2 md:grid-cols-5 lg:grid-cols-7 gap-2">

@@ -89,11 +89,7 @@ export default function LocationScreen() {
       <View className="items-center py-8 px-4">
         {/* Logo */}
         <View className="mb-4">
-          <LocationLogo
-            logo_url={location.logo_url}
-            name={location.name}
-            size="large"
-          />
+          <LocationLogo logo_url={location.logo_url} size="large" />
         </View>
 
         {/* Name */}
@@ -111,9 +107,9 @@ export default function LocationScreen() {
           {location.address}
         </Text>
 
-        {/* Cashback Badge */}
-        <View className="rounded-full">
-          <Text className="text-green-500 font-semibold text-lg">
+        {/* Cashback Badge with theme colors */}
+        <View className="bg-[#F1AEB5] rounded-full px-4 py-1">
+          <Text className="text-[#E63946] font-semibold text-lg">
             Up to {location.cashback_rate}% cashback
           </Text>
         </View>

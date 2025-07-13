@@ -16,10 +16,10 @@ export default function Account() {
     <ScrollView className="bg-white">
       <View className="flex flex-col flex-1 bg-white p-2 gap-2">
         <View className="items-center mb-12 gap-3">
-          <Text className="text-2xl font-bold">Account</Text>
+          <Text className="text-2xl font-bold text-[#D2042D]">Account</Text>
           <Avatar alt="User Avatar" className="w-32 h-32 m-4">
             <AvatarImage source={{ uri: userData.avatar }} />
-            <AvatarFallback className="bg-gray-100">
+            <AvatarFallback className="border-2 bg-gray-100">
               <Text className="text-4xl font-bold">
                 {userData.name.split(" ")[0]?.charAt(0) || ""}
                 {userData.name.split(" ")[1]?.charAt(0) || ""}
