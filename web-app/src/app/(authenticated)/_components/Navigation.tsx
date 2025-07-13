@@ -11,7 +11,6 @@ const navigationItems = [
   { name: "Search", href: "/search" },
   { name: "Wallet", href: "/wallet" },
   { name: "Account", href: "/account" },
-  { name: "Settings", href: "/settings" },
 ];
 
 export default function Navigation() {

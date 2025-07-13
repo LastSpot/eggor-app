@@ -59,7 +59,7 @@ export default function LoginForm() {
 
       <View className="mt-4 gap-y-4">
         <Button
-          className="bg-[#F2CC24] rounded-full py-3"
+          className="rounded-full py-3"
           onPress={handleLogin}
           disabled={loading}
         >

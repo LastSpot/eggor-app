@@ -3,13 +3,18 @@
 import { createClient } from "@/lib/supabase/server";
 import { Location, DisplayLocation } from "@/types/Location";
 
-export async function getLocations(locationLimit: number = 10) {
+export async function getLocations(locationLimit?: number) {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("locations")
-    .select("*")
-    .order("cashback_rate", { ascending: false })
-    .limit(locationLimit);
+  const { data, error } = locationLimit
+    ? await supabase
+        .from("locations")
+        .select("*")
+        .order("cashback_rate", { ascending: false })
+        .limit(locationLimit)
+    : await supabase
+        .from("locations")
+        .select("*")
+        .order("cashback_rate", { ascending: false });
   if (error) {
     console.error(error);
     return [];

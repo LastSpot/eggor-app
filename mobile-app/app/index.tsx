@@ -42,12 +42,12 @@ export default function IntroScreen() {
             Instant cashback on every dine-in—no waits, no minimums. Your
             rewards, ready when you are.
           </Text>
-          <Button className="bg-[#F2CC24] text-black rounded-full">
-            <Link href="/signup">
-              <Text className="font-semibold text-xl">Sign up</Text>
+          <Button className="rounded-full">
+            <Link href="/register">
+              <Text className="font-semibold text-xl">Register</Text>
             </Link>
           </Button>
-          <Button className="bg-[#F5F2E8] text-black rounded-full">
+          <Button variant="secondary" className="rounded-full">
             <Link href="/login">
               <Text className="font-semibold text-xl">Log in</Text>
             </Link>

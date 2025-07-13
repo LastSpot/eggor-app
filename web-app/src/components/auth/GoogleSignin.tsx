@@ -14,7 +14,7 @@ export default function GoogleSignin() {
       await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: `${getURL()}/api/auth/callback?next=/`,
+          redirectTo: `${getURL()}/api/auth/callback?next=/dashboard`,
           scopes: "", // Optional scopes
           queryParams: {
             access_type: "offline",

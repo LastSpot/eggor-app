@@ -42,6 +42,7 @@ export async function updateSession(request: NextRequest) {
     "/account",
     "/search",
     "/wallet",
+    "/settings",
     /^\/location(\/.*)?$/, // matches /location and any sub-path e.g. /location/123
   ];
 
