@@ -46,11 +46,7 @@ export default function RegisterForm() {
     setLoading(true);
     try {
       await signUp(name, email, password);
-      Alert.alert(
-        "Account created!",
-        "Please check your email to verify your account and log in."
-      );
-      router.replace("/login");
+      router.replace("/home");
     } catch (error) {
       Alert.alert(
         "Sign up failed",
