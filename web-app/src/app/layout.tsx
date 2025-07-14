@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 
 import { Toaster } from "sonner";
 
@@ -31,6 +32,7 @@ export default function RootLayout({
       >
         {children}
         <Toaster position="top-center" expand={true} />
+        <Analytics />
       </body>
     </html>
   );
