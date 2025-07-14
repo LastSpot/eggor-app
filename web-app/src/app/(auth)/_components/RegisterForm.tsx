@@ -82,7 +82,7 @@ export default function RegisterForm() {
                 <FormControl>
                   <Input
                     id="name"
-                    type="email"
+                    type="text"
                     placeholder="Enter your name"
                     required
                     {...field}
