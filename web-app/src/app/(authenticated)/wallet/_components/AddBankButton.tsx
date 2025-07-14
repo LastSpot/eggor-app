@@ -29,7 +29,7 @@ export default function AddBankButton() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [supabase]);
 
   const onSuccess = useCallback(
     async (public_token: string) => {

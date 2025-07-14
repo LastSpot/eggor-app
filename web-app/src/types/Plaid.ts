@@ -21,7 +21,7 @@ export interface PlaidAccountsResponse {
     item_id: string;
     institution_id: string;
     webhook: string;
-    error: any;
+    error: unknown;
     available_products: string[];
     billed_products: string[];
     consent_expiration_time: string | null;
