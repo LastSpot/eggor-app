@@ -5,14 +5,21 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getURL } from "@/lib/utils";
 
-export async function register(data: { email: string; password: string }) {
-  const { email, password } = data;
+export async function register(data: {
+  email: string;
+  password: string;
+  name: string;
+}) {
+  const { email, password, name } = data;
   const supabase = await createClient();
   const { data: userData, error } = await supabase.auth.signUp({
     email: email,
     password: password,
     options: {
       emailRedirectTo: `${getURL()}/signin`,
+      data: {
+        display_name: name,
+      },
     },
   });
 

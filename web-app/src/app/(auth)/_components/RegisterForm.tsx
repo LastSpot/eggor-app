@@ -22,6 +22,7 @@ import { toast } from "sonner";
 
 const formSchema = z
   .object({
+    name: z.string().min(1, "Name is required"),
     email: z.string().email("Invalid email address"),
     password: z
       .string()
@@ -47,6 +48,7 @@ export default function RegisterForm() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      name: "",
       email: "",
       password: "",
       confirmPassword: "",
@@ -71,6 +73,25 @@ export default function RegisterForm() {
     <div>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+          <FormField
+            control={form.control}
+            name="name"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Name</FormLabel>
+                <FormControl>
+                  <Input
+                    id="name"
+                    type="email"
+                    placeholder="Enter your name"
+                    required
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
           <FormField
             control={form.control}
             name="email"
