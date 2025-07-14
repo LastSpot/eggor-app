@@ -8,9 +8,10 @@ import { notFound } from "next/navigation";
 export default async function LocationPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
-  const locationId = parseInt(params.id);
+  const { id } = await params;
+  const locationId = parseInt(id);
 
   if (isNaN(locationId)) {
     notFound();
