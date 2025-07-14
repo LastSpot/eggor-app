@@ -36,7 +36,7 @@ export default function Menu({ user }: { user: User }) {
         </View>
       </View>
       {/* Settings */}
-      <View className="flex flex-row gap-4 items-center">
+      {/* <View className="flex flex-row gap-4 items-center">
         <View className="p-2 rounded-md">
           <Settings size={32} color="#D2042D" />
         </View>
@@ -45,9 +45,9 @@ export default function Menu({ user }: { user: User }) {
             <Text className="font-bold">Settings</Text>
           </Link>
         </View>
-      </View>
+      </View> */}
       {/* Notification */}
-      <View className="flex flex-row gap-4 items-center">
+      {/* <View className="flex flex-row gap-4 items-center">
         <View className="p-2 rounded-md">
           <Bell size={32} color="#D2042D" />
         </View>
@@ -56,7 +56,7 @@ export default function Menu({ user }: { user: User }) {
             <Text className="font-bold">Notification</Text>
           </Link>
         </View>
-      </View>
+      </View> */}
       {/* Terms of Service */}
       <View className="flex flex-row gap-4 items-center">
         <View className="p-2 rounded-md">
@@ -117,7 +117,7 @@ export default function Menu({ user }: { user: User }) {
           onPress={handleSignOut}
         >
           <LogOut size={20} color="white" />
-          <Text className="font-bold text-white">Sign out</Text>
+          <Text className="font-bold text-white">Log out</Text>
         </Button>
       </View>
     </View>

@@ -1,4 +1,4 @@
-import Navigation from "./_components/Navigation";
+import Navigation from "./_shared_components/Navigation";
 
 export default function Layout({
   children,

@@ -99,7 +99,9 @@ export default function Wallet() {
 
   return (
     <ScrollView className="flex flex-col flex-1 bg-white p-2">
-      <Text className="text-2xl font-bold text-center">Wallet</Text>
+      <Text className="text-2xl font-bold text-center text-[#E63946]">
+        Wallet
+      </Text>
       <View className="flex flex-col mt-10 gap-4">
         {accounts.length > 0 ? (
           accounts.map((account) => (
@@ -110,11 +112,13 @@ export default function Wallet() {
         )}
       </View>
       <Button
-        className="mt-10"
+        className="mt-10 bg-[#E63946]"
         onPress={handleAddWallet}
         disabled={isLoading || !user}
       >
-        <UIText>{isLoading ? "Loading..." : "Add card"}</UIText>
+        <UIText className="text-white">
+          {isLoading ? "Loading..." : "Add bank account"}
+        </UIText>
       </Button>
     </ScrollView>
   );

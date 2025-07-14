@@ -4,12 +4,14 @@ import { Link, useRouter } from "expo-router";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { signUp } from "@/services/auth";
+import { Eye, EyeOff } from "lucide-react-native";
 
 export default function RegisterForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
@@ -60,7 +62,7 @@ export default function RegisterForm() {
   return (
     <View className="flex-1 justify-center p-8 gap-y-4 bg-white w-full text-black">
       <View className="items-center">
-        <Text className="text-4xl font-bold tracking-tighter">
+        <Text className="text-4xl font-bold tracking-tighter text-[#E63946]">
           Create Account
         </Text>
         <Text className="text-base text-gray-500 mt-2">
@@ -86,13 +88,25 @@ export default function RegisterForm() {
           keyboardType="email-address"
           className="bg-white border-2 border-gray-300 rounded-2xl text-black overflow-hidden"
         />
-        <Input
-          placeholder="Enter your password"
-          value={password}
-          onChangeText={setPassword}
-          secureTextEntry
-          className="bg-white border-2 border-gray-300 rounded-2xl text-black overflow-hidden"
-        />
+        <View className="relative">
+          <Input
+            placeholder="Enter your password"
+            value={password}
+            onChangeText={setPassword}
+            secureTextEntry={!showPassword}
+            className="bg-white border-2 border-gray-300 rounded-2xl text-black overflow-hidden"
+          />
+          <Pressable
+            className="absolute right-4 top-1/2 -translate-y-1/2"
+            onPress={() => setShowPassword(!showPassword)}
+          >
+            {showPassword ? (
+              <EyeOff size={24} color="#E63946" />
+            ) : (
+              <Eye size={24} color="#E63946" />
+            )}
+          </Pressable>
+        </View>
         <Input
           placeholder="Re-enter your password"
           value={confirmPassword}
@@ -104,7 +118,7 @@ export default function RegisterForm() {
 
       <View className="mt-4 gap-y-4">
         <Button
-          className="bg-[#F2CC24] rounded-full py-3"
+          className="bg-[#E63946] rounded-full py-3"
           onPress={handleSignUp}
           disabled={loading}
         >
@@ -117,7 +131,7 @@ export default function RegisterForm() {
           <Text className="text-gray-500">Already have an account? </Text>
           <Link href="/login" asChild>
             <Pressable>
-              <Text className="font-semibold text-yellow-500">Log in</Text>
+              <Text className="font-semibold text-[#E63946]">Log in</Text>
             </Pressable>
           </Link>
         </View>

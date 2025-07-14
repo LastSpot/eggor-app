@@ -47,7 +47,9 @@ export default function NearbyLocationsTable() {
   if (loading) {
     return (
       <View className="mt-8 gap-10">
-        <Text className="text-4xl font-bold mb-4">Nearby Locations</Text>
+        <Text className="text-3xl font-bold mb-4 text-[#E63946]">
+          Nearby Locations
+        </Text>
         <Loading />
       </View>
     );
@@ -55,10 +57,12 @@ export default function NearbyLocationsTable() {
 
   return (
     <View className="mt-8">
-      <Text className="text-4xl font-bold mb-4">Nearby Locations</Text>
+      <Text className="text-3xl font-bold mb-4 text-[#E63946]">
+        Nearby Locations
+      </Text>
 
       {nearbyLocations.length === 0 ? (
-        <Text className="italic text-[#E63946]">No nearby locations found</Text>
+        <Text className="italic text-black/80">No nearby locations found</Text>
       ) : (
         <View className="justify-center items-center">
           {groupedLocations.map((row, rowIndex) => (

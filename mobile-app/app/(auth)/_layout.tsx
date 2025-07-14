@@ -3,7 +3,7 @@ import useAuth from "@/hooks/useAuth";
 import { View, Text, SafeAreaView } from "react-native";
 
 export default function AuthLayout() {
-  const { user, initializing } = useAuth();
+  const { initializing } = useAuth();
 
   if (initializing) {
     return (
@@ -17,7 +17,7 @@ export default function AuthLayout() {
     <SafeAreaView className="flex-1">
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="login" />
-        <Stack.Screen name="signup" />
+        <Stack.Screen name="register" />
       </Stack>
     </SafeAreaView>
   );

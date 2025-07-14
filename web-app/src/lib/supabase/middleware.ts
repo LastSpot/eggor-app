@@ -33,6 +33,7 @@ export async function updateSession(request: NextRequest) {
     "/login",
     "/register",
     "/forgot-password",
+    "/auth/callback",
   ];
 
   const legalRoutes: (string | RegExp)[] = ["/privacy", "/terms"];
@@ -43,7 +44,8 @@ export async function updateSession(request: NextRequest) {
     "/search",
     "/wallet",
     "/settings",
-    /^\/location(\/.*)?$/, // matches /location and any sub-path e.g. /location/123
+    /^\/location(\/.*)?$/,
+    /^\/payout(\/.*)?$/,
   ];
 
   const matchesRoute = (pathname: string, patterns: (string | RegExp)[]) =>

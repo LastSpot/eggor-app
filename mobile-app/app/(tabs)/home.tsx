@@ -30,7 +30,7 @@ export default function Home() {
     <ScrollView className="flex flex-col flex-1 bg-white p-2 gap-10">
       <View className="flex-row items-center w-full p-2 gap-4">
         <PiggyBank size={36} color="#e11d48" />
-        <Text className="text-xl font-bold border-2 border-[#E63946] text-[#E63946] rounded-3xl gap-2 p-2">
+        <Text className="text-xl font-bold border-2 border-[#D2042D] text-[#D2042D] rounded-3xl gap-2 p-2">
           {formatCurrency(cash || 0)}
         </Text>
         <View className="flex-1" />

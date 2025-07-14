@@ -1,5 +1,5 @@
-import SearchTable from "../_components/SearchTable";
-import Search from "../_components/Search";
+import SearchTable from "./_components/SearchTable";
+import Search from "./_components/Search";
 
 export default async function SearchPage(props: {
   searchParams?: Promise<{

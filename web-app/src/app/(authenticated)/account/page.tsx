@@ -42,7 +42,7 @@ export default async function AccountPage() {
             rel="noopener noreferrer"
             className="flex flex-row gap-6 items-center border-b shadow-sm p-4"
           >
-            <Mail className="w-8 h-8" />
+            <Mail className="w-8 h-8" color="#E63946" />
             <div className="flex flex-col gap-1">
               <p className="text-sm font-medium">Email</p>
               <p className="text-sm">{user.email}</p>
@@ -50,7 +50,7 @@ export default async function AccountPage() {
           </Link>
         ) : (
           <div className="flex flex-row gap-6 items-center border-b shadow-sm p-4">
-            <Mail className="w-8 h-8" />
+            <Mail className="w-8 h-8" color="#E63946" />
             <div className="flex flex-col gap-1">
               <p className="text-sm font-medium">Email</p>
               <p className="text-sm">{user.email}</p>
@@ -62,7 +62,7 @@ export default async function AccountPage() {
           href="/settings"
           className="flex flex-row gap-6 items-center border-b shadow-sm p-4"
         >
-          <Settings className="w-8 h-8" />
+          <Settings className="w-8 h-8" color="#E63946" />
           <div className="flex flex-col gap-1">
             <p className="text-sm font-medium">Settings</p>
           </div>
@@ -72,7 +72,7 @@ export default async function AccountPage() {
           href="#"
           className="flex flex-row gap-6 items-center border-b shadow-sm p-4"
         >
-          <FileText className="w-8 h-8" />
+          <FileText className="w-8 h-8" color="#E63946" />
           <div className="flex flex-col gap-1">
             <p className="text-sm font-medium">Terms of Service</p>
           </div>
@@ -82,7 +82,7 @@ export default async function AccountPage() {
           href="https://eggor.framer.website/legal/privacy-policy"
           className="flex flex-row gap-6 items-center border-b shadow-sm p-4"
         >
-          <ShieldCheck className="w-8 h-8" />
+          <ShieldCheck className="w-8 h-8" color="#E63946" />
           <div className="flex flex-col gap-1">
             <p className="text-sm font-medium">Privacy Policy</p>
           </div>
@@ -92,7 +92,7 @@ export default async function AccountPage() {
           href="#"
           className="flex flex-row gap-6 items-center border-b shadow-sm p-4"
         >
-          <MessageCircle className="w-8 h-8" />
+          <MessageCircle className="w-8 h-8" color="#E63946" />
           <div className="flex flex-col gap-1">
             <p className="text-sm font-medium">Feedback</p>
           </div>

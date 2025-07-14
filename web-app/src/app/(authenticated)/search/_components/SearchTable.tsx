@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { searchLocations } from "../_actions/locations";
-import LocationCard from "./LocationCard";
+import { searchLocations } from "../../_actions/locations";
+import LocationCard from "../../_shared_components/LocationCard";
 
 export default async function SearchTable({ query }: { query: string }) {
   const locations = await searchLocations(query);

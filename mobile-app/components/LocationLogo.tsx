@@ -14,7 +14,6 @@ export default function LocationLogo({
   logo_url,
   // name,
   size = "small",
-  className = "",
 }: LocationLogoProps) {
   const [imageError, setImageError] = useState(false);
 
@@ -26,20 +25,20 @@ export default function LocationLogo({
 
   return (
     <View
-      className={`bg-white overflow-hidden shadow-sm ${containerClass} ${className}`}
+      className={`bg-white flex justify-center items-center overflow-hidden shadow-sm ${containerClass}`}
     >
       {logo_url && !imageError ? (
         <Image
           source={{ uri: logo_url }}
           style={{ width: "100%", height: "100%" }}
-          contentFit="contain"
+          contentFit="cover"
           transition={200}
           onError={() => {
             setImageError(true);
           }}
         />
       ) : (
-        <View className="w-full h-full bg-gray-100 justify-center items-center">
+        <View className="w-full h-full bg-gray-100 flex flex-col justify-center items-center">
           <UtensilsCrossed size={iconSize} color="#6B7280" />
           <Text className="text-xs text-gray-400 mt-2 text-center">
             No image available

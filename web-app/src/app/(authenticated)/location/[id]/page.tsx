@@ -1,5 +1,5 @@
 import { getLocationById } from "@/app/(authenticated)/_actions/locations";
-import LocationImage from "@/app/(authenticated)/_components/LocationImage";
+import LocationImage from "@/app/(authenticated)/_shared_components/LocationImage";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
@@ -40,7 +40,7 @@ export default async function LocationPage({
           <Button
             variant="outline"
             size="icon"
-            className="rounded-full shadow-sm"
+            className="rounded-full shadow-sm hover:bg-[#D2042D] hover:text-white cursor-pointer"
           >
             <ArrowLeft size={20} />
           </Button>
@@ -70,8 +70,8 @@ export default async function LocationPage({
         </p>
 
         {/* Cashback Badge */}
-        <div className="rounded-full bg-green-50 px-4 py-2">
-          <span className="text-green-600 font-semibold text-lg">
+        <div className="rounded-full bg-[#F1AEB5] px-4 py-2">
+          <span className="text-[#E63946] font-semibold text-lg">
             Up to {location.cashback_rate}% cashback
           </span>
         </div>

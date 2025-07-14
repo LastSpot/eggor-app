@@ -3,7 +3,7 @@ import { useState, useEffect, useMemo } from "react";
 import { DisplayLocation } from "@/types/Location";
 import { searchLocations, getLocations } from "@/services/locations";
 import { Input } from "@/components/ui/input";
-import { Search } from "lucide-react-native";
+import { EggFried } from "lucide-react-native";
 import LocationCard from "@/components/locations/LocationCard";
 import { Link } from "expo-router";
 import { useDebouncedCallback } from "use-debounce";
@@ -51,7 +51,7 @@ export default function SearchPage() {
       <View className="p-4">
         {/* Search Bar */}
         <View className="flex-row items-center bg-gray-50 border border-gray-100 rounded-full px-4 py-1 mb-2 gap-2">
-          <Search size={20} color="#6B7280" />
+          <EggFried size={20} color="#E63946" />
           <Input
             placeholder="Search for a location..."
             value={searchInput}

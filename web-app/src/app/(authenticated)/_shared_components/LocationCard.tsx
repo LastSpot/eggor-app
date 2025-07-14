@@ -1,6 +1,6 @@
 import { DisplayLocation } from "@/types/Location";
 import { formatPercentage } from "@/lib/utils";
-import LocationImage from "@/app/(authenticated)/_components/LocationImage";
+import LocationImage from "@/app/(authenticated)/_shared_components/LocationImage";
 
 export default function LocationCard({
   location,

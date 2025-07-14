@@ -23,7 +23,10 @@ export default function Search() {
   return (
     <div className="relative flex flex-1 flex-shrink-0 items-center justify-center">
       <div className="relative w-2/3">
-        <EggFried className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground h-4 w-4" />
+        <EggFried
+          className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground h-4 w-4"
+          color="#D2042D"
+        />
         <Input
           type="text"
           placeholder="Search locations..."

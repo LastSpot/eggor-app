@@ -1,5 +1,5 @@
 import { DisplayLocation } from "@/types/Location";
-import LocationCard from "./LocationCard";
+import LocationCard from "../../_shared_components/LocationCard";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 

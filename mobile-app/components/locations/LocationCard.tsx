@@ -19,12 +19,12 @@ export default function LocationCard({
       </View>
 
       {/* Name */}
-      <Text className="text-lg font-semibold" numberOfLines={2}>
+      <Text className="text-lg font-semibold" numberOfLines={1}>
         {location.name}
       </Text>
 
       {/* Cashback Rate */}
-      <Text className="text-sm text-[#E63946]" numberOfLines={2}>
+      <Text className="text-sm text-[#E63946]" numberOfLines={1}>
         Up to {location.cashback_rate}% cashback
       </Text>
     </View>
