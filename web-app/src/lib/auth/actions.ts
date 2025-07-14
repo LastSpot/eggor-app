@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getURL } from "@/lib/utils";
+import { capitalizeFirst } from "@/lib/utils";
 
 export async function register(data: {
   email: string;
@@ -18,7 +19,7 @@ export async function register(data: {
     options: {
       emailRedirectTo: `${getURL()}/signin`,
       data: {
-        display_name: name,
+        display_name: capitalizeFirst(name),
       },
     },
   });
