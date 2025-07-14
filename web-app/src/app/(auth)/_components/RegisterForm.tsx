@@ -58,6 +58,9 @@ export default function RegisterForm() {
     try {
       await register(values);
     } catch (error) {
+      if (error instanceof Error && error.message === "NEXT_REDIRECT") {
+        return;
+      }
       toast.error(error instanceof Error ? error.message : "Signup failed");
     } finally {
       setIsLoading(false);
