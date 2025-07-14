@@ -28,7 +28,6 @@ export async function register(data: {
     throw new Error(error.message);
   }
   if (userData?.user?.identities?.length === 0) {
-    console.log("Account already exists");
     throw new Error("Account already exists");
   }
   revalidatePath("/dashboard");
