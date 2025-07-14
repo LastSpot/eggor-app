@@ -9,7 +9,7 @@ export async function register(data: {
   email: string;
   password: string;
   name: string;
-}) {
+}): Promise<{ success: boolean; error?: string }> {
   const { email, password, name } = data;
   const supabase = await createClient();
   const { data: userData, error } = await supabase.auth.signUp({
@@ -24,11 +24,10 @@ export async function register(data: {
   });
 
   if (error) {
-    console.log(error);
-    throw new Error(error.message);
+    return { success: false, error: error.message };
   }
   if (userData?.user?.identities?.length === 0) {
-    throw new Error("Account already exists");
+    return { success: false, error: "Account already exists" };
   }
   revalidatePath("/dashboard");
   redirect("/dashboard");

@@ -58,12 +58,16 @@ export default function RegisterForm() {
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     setIsLoading(true);
     try {
-      await register(values);
+      const result = await register(values);
+      if (!result.success) {
+        toast.error(result.error || "Registration failed");
+      }
+      // If successful, the redirect will happen automatically
     } catch (error) {
       if (error instanceof Error && error.message === "NEXT_REDIRECT") {
         return;
       }
-      toast.error(error instanceof Error ? error.message : "Signup failed");
+      toast.error("An unexpected error occurred");
     } finally {
       setIsLoading(false);
     }
