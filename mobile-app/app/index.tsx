@@ -32,7 +32,7 @@ export default function IntroScreen() {
     >
       {/* Main content */}
       <View className="items-center gap-6">
-        <Image source={EggorLogo} />
+        <Image source={EggorLogo} className="mt-10 animate-bounce" />
         <View className="items-center gap-4">
           <Text className="text-3xl font-bold text-center">
             Crack Fast - Cash Faster

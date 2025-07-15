@@ -3,7 +3,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { getLocationById } from "@/services/locations";
 import { DisplayLocation } from "@/types/Location";
-import Loading from "@/components/new_loading";
+import Loading from "@/components/Loading";
 import { ArrowLeft } from "lucide-react-native";
 import { capitalizeFirstLetter } from "@/lib/utils";
 import LocationLogo from "@/components/LocationLogo";
@@ -75,7 +75,7 @@ export default function LocationScreen() {
       <View className="absolute left-4 z-10 mt-4 ml-2">
         <Pressable
           onPress={() => {
-            if (from === "search") router.replace("/search");
+            if (from === "search") router.replace("/location");
             else if (from === "home") router.replace("/home");
             else router.back();
           }}

@@ -1,15 +1,12 @@
 import { View, Text } from "react-native";
 import {
   Mail,
-  Settings,
   LogOut,
-  // Phone,
-  Bell,
   FileText,
   ShieldCheck,
   PenTool,
   HelpCircle,
-  Banknote,
+  HandCoins,
 } from "lucide-react-native";
 import { User } from "@/types/User";
 import { Link, router } from "expo-router";
@@ -39,7 +36,7 @@ export default function Menu({ user }: { user: User }) {
       {/* Account Payouts */}
       <View className="flex flex-row gap-4 items-center">
         <View className="p-2 rounded-md">
-          <Banknote size={32} color="#D2042D" />
+          <HandCoins size={32} color="#D2042D" />
         </View>
         <View className="flex-1 gap-1">
           <Link href="/payouts?from=account">

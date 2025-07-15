@@ -4,7 +4,7 @@ import { Payout } from "@/types/Payout";
 import { useState, useEffect } from "react";
 import { getPayout } from "@/services/payouts";
 import { formatCurrency, capitalizeFirstLetter } from "@/lib/utils";
-import Loading from "@/components/new_loading";
+import Loading from "@/components/Loading";
 import { ArrowLeft } from "lucide-react-native";
 
 export default function PayoutDetails() {

@@ -3,22 +3,17 @@ import { useEffect, useState, useMemo, useCallback } from "react";
 import { getNearbyLocations } from "@/services/locations";
 import { DisplayLocation } from "@/types/Location";
 import LocationCard from "./LocationCard";
-import Loading from "@/components/tempLoading";
 import { useFocusEffect, Link } from "expo-router";
 
 export default function NearbyLocationsTable() {
   const [nearbyLocations, setNearbyLocations] = useState<DisplayLocation[]>([]);
-  const [loading, setLoading] = useState(true);
 
   const fetchNearbyLocations = useCallback(async () => {
     try {
-      setLoading(true);
       const data = await getNearbyLocations();
       setNearbyLocations(data || []);
     } catch (err) {
       console.error("Error fetching nearby locations:", err);
-    } finally {
-      setLoading(false);
     }
   }, []);
 
@@ -42,17 +37,6 @@ export default function NearbyLocationsTable() {
     }
     return groups;
   }, [nearbyLocations]);
-
-  if (loading) {
-    return (
-      <View className="mt-8 gap-10">
-        <Text className="text-3xl font-bold mb-4 text-[#E63946]">
-          Nearby Locations
-        </Text>
-        <Loading />
-      </View>
-    );
-  }
 
   return (
     <View className="mt-8">

@@ -57,12 +57,6 @@ export default function CheckIn() {
       }
     } catch (error) {
       console.log(error);
-      <Alert icon={TriangleAlert} variant="destructive" className="max-w-xl">
-        <AlertTitle>Error</AlertTitle>
-        <AlertDescription>
-          {error instanceof Error ? error.message : "Check-in failed"}
-        </AlertDescription>
-      </Alert>;
     } finally {
       setIsLoading(false);
     }
@@ -191,11 +185,12 @@ export default function CheckIn() {
       <View className="flex-1 justify-between items-center mt-80">
         <Button
           size="lg"
-          className="bg-blue-500 rounded-full"
+          className="bg-[#D2042D] rounded-full w-32 h-32 p-10 items-center justify-center"
+          style={{ borderRadius: 64 }}
           onPress={handleCheckIn}
           disabled={isLoading}
         >
-          <MapPinned />
+          <MapPinned color="white" size={48} />
         </Button>
       </View>
     </View>
