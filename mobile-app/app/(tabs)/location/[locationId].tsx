@@ -3,7 +3,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { getLocationById } from "@/services/locations";
 import { DisplayLocation } from "@/types/Location";
-import Loading from "@/components/loading";
+import Loading from "@/components/new_loading";
 import { ArrowLeft } from "lucide-react-native";
 import { capitalizeFirstLetter } from "@/lib/utils";
 import LocationLogo from "@/components/LocationLogo";

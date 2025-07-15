@@ -1,10 +1,9 @@
-import { View, Text, Dimensions, ScrollView } from "react-native";
-import IntroImage from "@/assets/images/intro_img.svg";
+import { View, Text, ScrollView, Image } from "react-native";
 import { Button } from "~/components/ui/button";
 import { Link, Redirect } from "expo-router";
 import useAuth from "@/hooks/useAuth";
 
-const { width } = Dimensions.get("window");
+const EggorLogo = require("@/assets/images/eggor-logo.png");
 
 export default function IntroScreen() {
   const { user, initializing } = useAuth();
@@ -32,9 +31,9 @@ export default function IntroScreen() {
       }}
     >
       {/* Main content */}
-      <View className="items-center gap-4">
-        <IntroImage width={width * 1} preserveAspectRatio="xMidYMid meet" />
-        <View className="items-center gap-3">
+      <View className="items-center gap-6">
+        <Image source={EggorLogo} />
+        <View className="items-center gap-4">
           <Text className="text-3xl font-bold text-center">
             Crack Fast - Cash Faster
           </Text>

@@ -4,7 +4,7 @@
     "slug": "eggor",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/eggor-logo.png",
     "scheme": "eggor",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
@@ -36,7 +36,7 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/splash-icon.png",
+          "image": "./assets/images/eggor-logo.png",
           "imageWidth": 200,
           "resizeMode": "contain",
           "backgroundColor": "#fef2f2"

@@ -3,7 +3,7 @@ import { useEffect, useState, useMemo, useCallback } from "react";
 import { getNearbyLocations } from "@/services/locations";
 import { DisplayLocation } from "@/types/Location";
 import LocationCard from "./LocationCard";
-import Loading from "../loading";
+import Loading from "@/components/tempLoading";
 import { useFocusEffect, Link } from "expo-router";
 
 export default function NearbyLocationsTable() {

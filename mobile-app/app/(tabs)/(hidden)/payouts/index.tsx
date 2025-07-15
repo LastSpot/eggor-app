@@ -3,7 +3,7 @@ import { getPayouts } from "@/services/payouts";
 import { Payout } from "@/types/Payout";
 import { useState, useEffect, useCallback } from "react";
 import { capitalizeFirstLetter, formatCurrency } from "@/lib/utils";
-import Loading from "@/components/loading";
+import Loading from "@/components/new_loading";
 import { useFocusEffect, useRouter, useLocalSearchParams } from "expo-router";
 import { ArrowLeft, Calendar, DollarSign } from "lucide-react-native";
 
