@@ -8,7 +8,7 @@ import LocationCard from "@/components/locations/LocationCard";
 import { Link } from "expo-router";
 import { useDebouncedCallback } from "use-debounce";
 
-export default function SearchPage() {
+export default function LocationsPage() {
   const [searchInput, setSearchInput] = useState("");
   const [locations, setLocations] = useState<DisplayLocation[]>([]);
   const [filtering, setFiltering] = useState(false);

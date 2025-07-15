@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   PenTool,
   HelpCircle,
+  Banknote,
 } from "lucide-react-native";
 import { User } from "@/types/User";
 import { Link, router } from "expo-router";
@@ -33,6 +34,17 @@ export default function Menu({ user }: { user: User }) {
         <View className="flex-1 gap-1">
           <Text className="font-bold">Email</Text>
           <Text>{user.email}</Text>
+        </View>
+      </View>
+      {/* Account Payouts */}
+      <View className="flex flex-row gap-4 items-center">
+        <View className="p-2 rounded-md">
+          <Banknote size={32} color="#D2042D" />
+        </View>
+        <View className="flex-1 gap-1">
+          <Link href="/payouts?from=account">
+            <Text className="font-bold">Payouts</Text>
+          </Link>
         </View>
       </View>
       {/* Settings */}

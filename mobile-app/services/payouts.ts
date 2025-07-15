@@ -1,40 +1,33 @@
 import { supabase } from "@/lib/supabase";
-import { Payout } from "@/types/Payout";
+import { PayoutWithLocation } from "@/types/Payout";
 
-export async function getPayouts() {
-  const { data, error } = await supabase.from("payouts").select("*");
+export async function getPayouts(payoutLimit?: number) {
+  const { data, error } = payoutLimit
+    ? await supabase
+        .from("payouts")
+        .select("*, locations(name, logo_url)")
+        .order("payout_date", { ascending: false })
+        .limit(payoutLimit)
+    : await supabase
+        .from("payouts")
+        .select("*, locations(name, logo_url)")
+        .order("payout_date", { ascending: false });
   if (error) {
-    throw error;
+    console.error(error);
+    return [];
   }
-  return data;
+  return data as PayoutWithLocation[];
 }
 
-export async function getPayoutById(id: string) {
+export async function getPayout(id: string) {
   const { data, error } = await supabase
     .from("payouts")
     .select("*")
-    .eq("id", id);
+    .eq("id", id)
+    .single();
   if (error) {
-    throw error;
-  }
-  return data;
-}
-
-export async function insertPayout(payout: Payout) {
-  const { data, error } = await supabase.from("payouts").insert(payout);
-  if (error) {
-    throw error;
-  }
-  return data;
-}
-
-export async function updatePayout(id: string, payout: Payout) {
-  const { data, error } = await supabase
-    .from("payouts")
-    .update(payout)
-    .eq("id", id);
-  if (error) {
-    throw error;
+    console.error(error);
+    return null;
   }
   return data;
 }

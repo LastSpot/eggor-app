@@ -52,7 +52,7 @@ export default function ProtectedAppLayout() {
             }}
           />
           <Tabs.Screen
-            name="search"
+            name="location/index"
             options={{
               title: "Search",
               tabBarIcon: ({ color }) => (
@@ -65,10 +65,6 @@ export default function ProtectedAppLayout() {
             options={{
               title: "Check in",
               tabBarIcon: () => (
-                // <View className="w-16 h-16 items-center justify-center bg-blue-500 rounded-full absolute -top-8 border-4 border-white">
-                //   <EvilIcons size={28} name="location" color="white" />
-                // </View>
-                // <EvilIcons size={28} name="location" color={color} />
                 <View className="w-16 h-16 items-center justify-center bg-[#e11d48] rounded-full absolute -top-8 border-4 border-white">
                   <EvilIcons size={28} name="location" color="white" />
                 </View>
@@ -109,9 +105,23 @@ export default function ProtectedAppLayout() {
             }}
           />
           <Tabs.Screen
+            name="(hidden)/payouts/index"
+            options={{
+              title: "Payouts",
+              href: null,
+            }}
+          />
+          <Tabs.Screen
+            name="(hidden)/payouts/[payoutId]"
+            options={{
+              title: "Payout Details",
+              href: null,
+            }}
+          />
+          <Tabs.Screen
             name="location/[locationId]"
             options={{
-              title: "Location",
+              title: "Location Details",
               href: null,
             }}
           />
