@@ -16,6 +16,8 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
+import { forgotPassword } from "@/lib/auth/actions";
+
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 import Image from "next/image";
@@ -38,11 +40,12 @@ export default function ForgotPasswordForm() {
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     setIsLoading(true);
     try {
-      console.log(values);
+      await forgotPassword(values.email);
       setSubmitted(true);
-      toast.success("Check your email for a link to reset your password");
     } catch (error) {
-      toast.error("Failed to reset password");
+      toast.error(
+        "Failed to send reset password email. Please try again in a moment."
+      );
     } finally {
       setIsLoading(false);
     }

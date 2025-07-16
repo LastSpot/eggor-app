@@ -47,7 +47,17 @@ export async function login(data: { email: string; password: string }) {
 export async function forgotPassword(email: string) {
   const supabase = await createClient();
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${getURL()}/reset-password`,
+    redirectTo: `${getURL()}/api/auth/callback?next=/reset-password`,
+  });
+  if (error) {
+    throw new Error(error.message);
+  }
+}
+
+export async function resetPassword(newPassword: string) {
+  const supabase = await createClient();
+  const { error } = await supabase.auth.updateUser({
+    password: newPassword,
   });
   if (error) {
     throw new Error(error.message);

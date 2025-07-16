@@ -34,7 +34,7 @@ export async function updateSession(request: NextRequest) {
     "/register",
     "/forgot-password",
     "/reset-password",
-    "/auth/callback",
+    "/api/auth",
   ];
 
   const legalRoutes: (string | RegExp)[] = ["/privacy", "/terms"];
@@ -45,13 +45,16 @@ export async function updateSession(request: NextRequest) {
     "/search",
     "/wallet",
     "/settings",
-    /^\/location(\/.*)?$/,
-    /^\/payout(\/.*)?$/,
+    "/location",
+    "/payout",
+    "/reset-password",
   ];
 
   const matchesRoute = (pathname: string, patterns: (string | RegExp)[]) =>
     patterns.some((pattern) =>
-      pattern instanceof RegExp ? pattern.test(pathname) : pattern === pathname
+      pattern instanceof RegExp
+        ? pattern.test(pathname)
+        : pathname.startsWith(pattern)
     );
 
   const {
@@ -61,14 +64,6 @@ export async function updateSession(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
   if (
-    user &&
-    !matchesRoute(pathname, legalRoutes) &&
-    !matchesRoute(pathname, authenticatedRoutes)
-  ) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/dashboard";
-    return NextResponse.redirect(url);
-  } else if (
     !user &&
     !matchesRoute(pathname, authRoutes) &&
     !matchesRoute(pathname, legalRoutes)

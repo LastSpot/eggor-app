@@ -8,7 +8,7 @@ export function cn(...inputs: ClassValue[]) {
 export function getURL() {
   const url = process.env.NEXT_PUBLIC_APP_URL! || "localhost:3000";
   return url === "localhost:3000"
-    ? "localhost:3000"
+    ? "http://localhost:3000"
     : url.startsWith("https")
     ? url
     : `https://${url}`;
