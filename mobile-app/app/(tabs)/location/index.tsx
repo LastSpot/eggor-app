@@ -60,7 +60,7 @@ export default function LocationsPage() {
               handleSearch(text);
             }}
             autoCapitalize="none"
-            className="flex-1 bg-transparent border-0 p-0 text-gray-900"
+            className="flex-1 border-0 p-0 text-gray-900"
           />
         </View>
 

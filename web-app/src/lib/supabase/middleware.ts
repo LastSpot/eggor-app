@@ -33,6 +33,7 @@ export async function updateSession(request: NextRequest) {
     "/login",
     "/register",
     "/forgot-password",
+    "/reset-password",
     "/auth/callback",
   ];
 

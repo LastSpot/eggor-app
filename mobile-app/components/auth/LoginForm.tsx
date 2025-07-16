@@ -90,6 +90,16 @@ export default function LoginForm() {
             </Pressable>
           </Link>
         </View>
+        <View className="flex-row justify-center mt-2">
+          <Text className="text-gray-500">Forgot your password? </Text>
+          <Link href="/forgot-password" asChild>
+            <Pressable>
+              <Text className="font-semibold text-[#E63946]">
+                Reset Password
+              </Text>
+            </Pressable>
+          </Link>
+        </View>
       </View>
     </View>
   );

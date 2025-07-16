@@ -19,7 +19,7 @@ export default function Register() {
               Already have an account?{" "}
               <Link
                 href="/login"
-                className="font-medium text-foreground hover:underline"
+                className="font-medium text-foreground hover:text-[#E63946]"
               >
                 Log in
               </Link>

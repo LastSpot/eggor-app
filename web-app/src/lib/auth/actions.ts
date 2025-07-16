@@ -43,3 +43,13 @@ export async function login(data: { email: string; password: string }) {
   revalidatePath("/dashboard");
   redirect("/dashboard");
 }
+
+export async function forgotPassword(email: string) {
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${getURL()}/reset-password`,
+  });
+  if (error) {
+    throw new Error(error.message);
+  }
+}

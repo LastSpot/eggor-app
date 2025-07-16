@@ -190,7 +190,7 @@ export default function CheckIn() {
           onPress={handleCheckIn}
           disabled={isLoading}
         >
-          <MapPinned color="white" size={48} />
+          <MapPinned color="white" size={36} />
         </Button>
       </View>
     </View>
