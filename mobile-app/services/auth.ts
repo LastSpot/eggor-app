@@ -36,7 +36,7 @@ export async function signOut() {
 
 export async function forgotPassword(email: string) {
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: "exp://192.168.0.181:8081/login",
+    redirectTo: "https://web.eggor.app/api/auth/callback?next=/reset-password",
   });
   if (error) {
     throw error;

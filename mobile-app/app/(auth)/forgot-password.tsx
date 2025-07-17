@@ -1,9 +1,5 @@
-import { View, Text } from "react-native";
+import ForgotPasswordForm from "~/components/auth/ForgotPasswordForm";
 
 export default function ForgotPassword() {
-  return (
-    <View>
-      <Text>Forgot Password</Text>
-    </View>
-  );
+  return <ForgotPasswordForm />;
 }
