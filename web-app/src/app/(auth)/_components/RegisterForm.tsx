@@ -26,7 +26,7 @@ const formSchema = z
     email: z.string().email("Invalid email address"),
     password: z
       .string()
-      .min(6)
+      .min(8)
       .regex(
         /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!#%*?&]{8,}$/,
         {

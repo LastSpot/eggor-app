@@ -39,3 +39,24 @@ export function formatPercentage(amount: number) {
 
   return `${formatted}%`;
 }
+
+export function formatDate(date: string) {
+  return new Date(date).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+export function getStatusColor(status: string) {
+  switch (status) {
+    case "pending":
+      return "bg-yellow-300 text-yellow-600";
+    case "completed":
+      return "bg-green-200 text-green-600";
+    case "failed":
+      return "bg-red-200 text-red-600";
+    default:
+      return "bg-gray-300 text-gray-600";
+  }
+}

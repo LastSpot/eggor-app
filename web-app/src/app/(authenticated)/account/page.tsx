@@ -1,14 +1,10 @@
 import { getUser } from "../_actions/user";
 import Image from "next/image";
-import {
-  Mail,
-  FileText,
-  ShieldCheck,
-  Settings,
-  MessageCircle,
-} from "lucide-react";
+import { FileText, ShieldCheck, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import Logout from "@/components/auth/Logout";
+import EmailUpdateDialog from "./_components/EmailUpdateDialog";
+import PasswordUpdateDialog from "./_components/PasswordUpdateDialog";
 
 export default async function AccountPage() {
   const user = await getUser();
@@ -35,30 +31,11 @@ export default async function AccountPage() {
       </div>
       <div className="flex flex-col gap-4 ml-50 mr-50">
         {/* Email */}
-        {user.provider === "google" ? (
-          <Link
-            href="https://myaccount.google.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex flex-row gap-6 items-center border-b shadow-sm p-4"
-          >
-            <Mail className="w-8 h-8" color="#E63946" />
-            <div className="flex flex-col gap-1">
-              <p className="text-sm font-medium">Email</p>
-              <p className="text-sm">{user.email}</p>
-            </div>
-          </Link>
-        ) : (
-          <div className="flex flex-row gap-6 items-center border-b shadow-sm p-4">
-            <Mail className="w-8 h-8" color="#E63946" />
-            <div className="flex flex-col gap-1">
-              <p className="text-sm font-medium">Email</p>
-              <p className="text-sm">{user.email}</p>
-            </div>
-          </div>
-        )}
+        <EmailUpdateDialog currentEmail={user.email || ""} />
+        {/* Password */}
+        <PasswordUpdateDialog />
         {/* Settings */}
-        <Link
+        {/* <Link
           href="/settings"
           className="flex flex-row gap-6 items-center border-b shadow-sm p-4"
         >
@@ -66,7 +43,7 @@ export default async function AccountPage() {
           <div className="flex flex-col gap-1">
             <p className="text-sm font-medium">Settings</p>
           </div>
-        </Link>
+        </Link> */}
         {/* Terms of Service */}
         <Link
           href="#"
@@ -89,7 +66,7 @@ export default async function AccountPage() {
         </Link>
         {/* Feedback */}
         <Link
-          href="#"
+          href="https://eggor.framer.website/contact"
           className="flex flex-row gap-6 items-center border-b shadow-sm p-4"
         >
           <MessageCircle className="w-8 h-8" color="#E63946" />

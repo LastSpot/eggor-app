@@ -9,9 +9,10 @@ import Link from "next/link";
 export default async function PayoutPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
-  const payout = await getPayout(params.id);
+  const { id } = await params;
+  const payout = await getPayout(id);
 
   if (!payout) {
     notFound();

@@ -44,6 +44,16 @@ export async function login(data: { email: string; password: string }) {
   redirect("/dashboard");
 }
 
+export async function updateEmail(newEmail: string) {
+  const supabase = await createClient();
+  const { error } = await supabase.auth.updateUser({
+    email: newEmail,
+  });
+  if (error) {
+    throw new Error(error.message);
+  }
+}
+
 export async function forgotPassword(email: string) {
   const supabase = await createClient();
   const { error } = await supabase.auth.resetPasswordForEmail(email, {

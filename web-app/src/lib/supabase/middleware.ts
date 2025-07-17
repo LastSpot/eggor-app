@@ -39,16 +39,16 @@ export async function updateSession(request: NextRequest) {
 
   const legalRoutes: (string | RegExp)[] = ["/privacy", "/terms"];
 
-  const authenticatedRoutes: (string | RegExp)[] = [
-    "/dashboard",
-    "/account",
-    "/search",
-    "/wallet",
-    "/settings",
-    "/location",
-    "/payout",
-    "/reset-password",
-  ];
+  // const authenticatedRoutes: (string | RegExp)[] = [
+  //   "/dashboard",
+  //   "/account",
+  //   "/search",
+  //   "/wallet",
+  //   "/settings",
+  //   "/location",
+  //   "/payout",
+  //   "/reset-password",
+  // ];
 
   const matchesRoute = (pathname: string, patterns: (string | RegExp)[]) =>
     patterns.some((pattern) =>
@@ -63,7 +63,11 @@ export async function updateSession(request: NextRequest) {
 
   const pathname = request.nextUrl.pathname;
 
-  if (
+  if (user && matchesRoute(pathname, authRoutes)) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/dashboard";
+    return NextResponse.redirect(url);
+  } else if (
     !user &&
     !matchesRoute(pathname, authRoutes) &&
     !matchesRoute(pathname, legalRoutes)

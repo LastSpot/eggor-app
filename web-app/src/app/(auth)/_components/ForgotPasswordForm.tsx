@@ -43,6 +43,7 @@ export default function ForgotPasswordForm() {
       await forgotPassword(values.email);
       setSubmitted(true);
     } catch (error) {
+      console.error(error);
       toast.error(
         "Failed to send reset password email. Please try again in a moment."
       );
@@ -66,7 +67,7 @@ export default function ForgotPasswordForm() {
             />
           </div>
           <p className="text-sm text-muted-foreground">
-            We've sent you an email to reset your password
+            We&apos;ve sent you an email to reset your password
           </p>
         </div>
       ) : (

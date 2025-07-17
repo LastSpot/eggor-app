@@ -65,6 +65,7 @@ export default function ResetPasswordForm() {
         router.push("/login");
       }, 3000);
     } catch (error) {
+      console.error(error);
       toast.error("Failed to reset password");
     } finally {
       setIsLoading(false);
