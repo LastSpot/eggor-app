@@ -1,23 +1,19 @@
 import { useFocusEffect, Link } from "expo-router";
 import { getPayouts } from "@/services/payouts";
 import { PayoutWithLocation } from "@/types/Payout";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { View, Text, ScrollView } from "react-native";
 import PayoutCard from "./PayoutCard";
 
 export default function PayoutTable() {
   const [payouts, setPayouts] = useState<PayoutWithLocation[]>([]);
-  const [loading, setLoading] = useState(true);
 
   const fetchPayouts = useCallback(async () => {
     try {
-      setLoading(true);
       const data = await getPayouts(5);
       setPayouts(data || []);
     } catch (err) {
       console.error("Error fetching payouts:", err);
-    } finally {
-      setLoading(false);
     }
   }, []);
 

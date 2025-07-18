@@ -18,8 +18,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
-import { MapPinned, TriangleAlert } from "lucide-react-native";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { MapPinned } from "lucide-react-native";
 
 export default function CheckIn() {
   const { user } = useAuth();
