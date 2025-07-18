@@ -1,28 +1,16 @@
-import { View, Text, Pressable } from "react-native";
+import { View, Text } from "react-native";
 import {
-  Mail,
   LogOut,
   FileText,
   ShieldCheck,
   PenTool,
   HelpCircle,
   HandCoins,
-  Lock,
 } from "lucide-react-native";
 import { User } from "@/types/User";
 import { Link, router } from "expo-router";
 import { Button } from "@/components/ui/button";
 import useAuth from "@/hooks/useAuth";
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
 import EmailUpdateDialog from "./EmailUpdateDialog";
 import PasswordUpdateDialog from "./PasswordUpdateDialog";
 
