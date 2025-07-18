@@ -34,9 +34,27 @@ export async function signOut() {
   }
 }
 
+export async function updateEmail(email: string) {
+  const { error } = await supabase.auth.updateUser({
+    email,
+  });
+  if (error) {
+    throw error;
+  }
+}
+
 export async function forgotPassword(email: string) {
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
     redirectTo: "https://web.eggor.app/api/auth/callback?next=/reset-password",
+  });
+  if (error) {
+    throw error;
+  }
+}
+
+export async function updatePassword(password: string) {
+  const { error } = await supabase.auth.updateUser({
+    password,
   });
   if (error) {
     throw error;

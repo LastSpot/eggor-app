@@ -50,7 +50,7 @@ export default function LocationsPage() {
     <ScrollView className="flex-1 bg-white pt-2">
       <View className="p-4">
         {/* Search Bar */}
-        <View className="flex-row items-center bg-gray-50 border border-gray-100 rounded-full px-4 py-1 mb-2 gap-2">
+        <View className="flex-row items-center bg-white border border-gray-100 rounded-full px-4 py-1 mb-2 gap-2">
           <EggFried size={20} color="#E63946" />
           <Input
             placeholder="Search for a location..."
@@ -60,7 +60,7 @@ export default function LocationsPage() {
               handleSearch(text);
             }}
             autoCapitalize="none"
-            className="flex-1 border-0 p-0 text-gray-900"
+            className="flex-1 border-0 p-0 text-gray-900 bg-white"
           />
         </View>
 
