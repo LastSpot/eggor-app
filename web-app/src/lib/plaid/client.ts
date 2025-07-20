@@ -5,9 +5,10 @@ const environment = getEnviroment();
 
 const configuration = new Configuration({
   basePath:
-    environment === "prod"
-      ? PlaidEnvironments.production
-      : PlaidEnvironments.sandbox,
+    // environment === "prod"
+    //   ? PlaidEnvironments.production
+    //   : PlaidEnvironments.sandbox,
+    PlaidEnvironments.sandbox,
   baseOptions: {
     headers: {
       "PLAID-CLIENT-ID": process.env.PLAID_CLIENT_ID!,
