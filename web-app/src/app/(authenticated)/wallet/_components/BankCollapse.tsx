@@ -51,7 +51,11 @@ export default function BankCollapse({ items }: { items: PlaidItem }) {
       </div>
       <CollapsibleContent className="flex flex-col gap-2">
         {items.accounts.map((account: PlaidAccount) => (
-          <BankAccountCard key={account.account_id} account={account} />
+          <BankAccountCard
+            key={account.account_id}
+            account={account}
+            color={items.institution_color}
+          />
         ))}
       </CollapsibleContent>
     </Collapsible>
