@@ -1,7 +1,7 @@
 import { Configuration, PlaidApi, PlaidEnvironments } from "plaid";
-import { getEnviroment } from "@/lib/utils";
+// import { getEnviroment } from "@/lib/utils";
 
-const environment = getEnviroment();
+// const environment = getEnviroment();
 
 const configuration = new Configuration({
   basePath:
@@ -13,9 +13,10 @@ const configuration = new Configuration({
     headers: {
       "PLAID-CLIENT-ID": process.env.PLAID_CLIENT_ID!,
       "PLAID-SECRET":
-        environment === "prod"
-          ? process.env.PLAID_PROD_SECRET!
-          : process.env.PLAID_SANDBOX_SECRET!,
+        // environment === "prod"
+        //   ? process.env.PLAID_PROD_SECRET!
+        //   : process.env.PLAID_SANDBOX_SECRET!,
+        process.env.PLAID_SANDBOX_SECRET!,
     },
   },
 });
