@@ -139,10 +139,6 @@ export const getPlaidAccounts = async () => {
         (logo) => logo.institution_id === response.data.item.institution_id
       )?.institution_color,
     }));
-    console.log("--------------------------------");
-    console.log("accounts");
-    console.log(accounts.map((account) => account.accounts));
-    console.log("--------------------------------");
     return accounts;
   } catch (error) {
     throw error;
