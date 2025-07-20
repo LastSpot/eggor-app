@@ -5,13 +5,16 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+export function getEnviroment() {
+  return process.env.NODE_ENV === "production" ? "prod" : "dev";
+}
+
 export function getURL() {
-  const url = process.env.NEXT_PUBLIC_SITE_URL! || "localhost:3000";
-  return url === "localhost:3000"
-    ? "http://localhost:3000"
-    : url.startsWith("https")
-    ? url
-    : `https://${url}`;
+  const env = getEnviroment();
+  if (env === "prod") {
+    return `https://${process.env.NEXT_PUBLIC_SITE_URL}`;
+  }
+  return "http://localhost:3000";
 }
 
 export function capitalizeFirst(str: string) {
