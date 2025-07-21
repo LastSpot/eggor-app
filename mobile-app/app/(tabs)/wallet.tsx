@@ -52,7 +52,6 @@ export default function Wallet() {
           getPlaidLinkToken(),
           getPlaidAccounts(),
         ]);
-
         create({ token: token });
         setLinkReady(true);
         setAccounts(fetchedAccounts);

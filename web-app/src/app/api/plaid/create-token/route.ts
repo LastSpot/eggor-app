@@ -22,7 +22,10 @@ export async function POST(request: Request) {
       },
     }),
     ...(mobile && {
-      redirect_uri: `${getURL()}/api/plaid/callback`,
+      redirect_uri: `${getURL()}/api/plaid/callback`, // Required for mobile OAuth
+      // For iOS, you MUST provide your app's bundle identifier.
+      ios_bundle_id: "com.eggorapp.eggor",
+      // The android package name is for Android devices.
       android_package_name: "com.eggorapp.eggor",
     }),
   };
