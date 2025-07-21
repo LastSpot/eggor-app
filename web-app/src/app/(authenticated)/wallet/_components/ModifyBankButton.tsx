@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { SquarePen } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
-import { PlaidLinkOnSuccess, usePlaidLink } from "react-plaid-link";
+import { usePlaidLink } from "react-plaid-link";
 import { getPlaidLinkToken, getPlaidAccessToken } from "../../_actions/plaid";
 import {
   Tooltip,
@@ -38,16 +38,9 @@ export default function ModifyBankButton({
     fetchLinkToken();
   }, [institution_id]);
 
-  const onSuccess = useCallback<PlaidLinkOnSuccess>(async () => {
-    setLoading(true);
-    try {
-      router.refresh();
-    } catch (error) {
-      console.error("Error checking link session", error);
-    } finally {
-      setLoading(false);
-    }
-  }, [router]);
+  const onSuccess = () => {
+    router.refresh();
+  };
 
   const { open, ready } = usePlaidLink({
     token: linkToken,
@@ -59,6 +52,7 @@ export default function ModifyBankButton({
       <TooltipTrigger asChild>
         <Button
           variant="link"
+          size="icon"
           onClick={() => open()}
           disabled={loading || (linkToken ? !ready : false)}
           className="text-black cursor-pointer hover:no-underline"

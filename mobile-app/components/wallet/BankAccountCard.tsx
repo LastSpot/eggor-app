@@ -1,14 +1,19 @@
 import React from "react";
 import { View, Text } from "react-native";
-import type { PlaidAccount } from "@/types/Plaid";
+import { PlaidAccount } from "@/types/Plaid";
 
-interface PlaidAccountCardProps {
+export default function BankAccountCard({
+  account,
+  color,
+}: {
   account: PlaidAccount;
-}
-
-export default function PlaidAccountCard({ account }: PlaidAccountCardProps) {
+  color: string;
+}) {
   return (
-    <View className="flex flex-col gap-2 p-4 bg-white rounded-lg shadow-sm">
+    <View
+      className="flex flex-col gap-2 p-4 bg-white rounded-3xl border-2"
+      style={{ borderColor: color }}
+    >
       <Text className="text-lg font-semibold">{account.name}</Text>
       <Text className="text-sm">**** **** **** **** {account.mask}</Text>
     </View>

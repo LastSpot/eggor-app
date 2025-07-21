@@ -1,120 +1,93 @@
-import { Text, ScrollView, Alert, View } from "react-native";
+import { Text, ScrollView, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { Text as UIText } from "@/components/ui/text";
 import {
   getPlaidLinkToken,
-  exchangePublicToken,
   getPlaidAccounts,
+  checkLinkSession,
 } from "@/services/plaid";
-import type { PlaidAccount } from "@/types/Plaid";
-import useAuth from "@/hooks/useAuth";
-import { useState, useCallback, useEffect } from "react";
-import PlaidAccountCard from "@/components/wallet/PlaidAccountCard";
+import { useState, useEffect } from "react";
+import BankCollapse from "@/components/wallet/BankCollapse";
 
-import {
-  LinkExit,
-  LinkLogLevel,
-  LinkSuccess,
-  LinkOpenProps,
-  LinkTokenConfiguration,
-  create,
-  open,
-} from "react-native-plaid-link-sdk";
+import { LinkSuccess, create, open } from "react-native-plaid-link-sdk";
+import { useRouter } from "expo-router";
+import { PlaidItem } from "@/types/Plaid";
 
 export default function Wallet() {
-  const { user } = useAuth();
-  const [isLoading, setIsLoading] = useState(false);
-  const [accounts, setAccounts] = useState<PlaidAccount[]>([]);
+  const [isLoading, setLoading] = useState(false);
+  const router = useRouter();
+  const [linkReady, setLinkReady] = useState(false);
+  const [accounts, setAccounts] = useState<PlaidItem[]>([]);
 
-  const fetchAccounts = useCallback(async () => {
+  const onSuccess = async (success: LinkSuccess) => {
     try {
-      const accounts = await getPlaidAccounts();
-      setAccounts(accounts.accounts);
+      setLoading(true);
+      await checkLinkSession(success.metadata, success.publicToken);
+      // Refresh data / navigate if needed
+      router.reload();
     } catch (error) {
-      console.error("Error fetching accounts:", error);
-    }
-  }, []);
-
-  useEffect(() => {
-    fetchAccounts();
-  }, [fetchAccounts]);
-
-  // Handle successful bank connection
-  const handlePlaidSuccess = useCallback(
-    async (success: LinkSuccess) => {
-      try {
-        // Exchange the public token for an access token
-        await exchangePublicToken(success.publicToken);
-        Alert.alert(
-          "Success!",
-          "Your bank account has been connected successfully."
-        );
-        // Refresh accounts after successful connection
-        await fetchAccounts();
-      } catch (error) {
-        console.error("Error exchanging token:", error);
-        Alert.alert("Error", "Failed to complete bank connection");
-      }
-    },
-    [fetchAccounts]
-  );
-
-  // Handle Link exit/cancellation
-  const handlePlaidExit = useCallback((exitInfo: LinkExit) => {
-    if (exitInfo.error) {
-      console.error("Plaid Link Error:", exitInfo.error);
-      Alert.alert("Connection Error", "Failed to connect your bank account");
-    } else {
-      console.log("User exited Link flow");
-    }
-  }, []);
-
-  // Main handler for "Add card" button
-  const handleAddWallet = useCallback(async () => {
-    setIsLoading(true);
-    try {
-      // Step 1: Fetch link token
-      const response = await getPlaidLinkToken(user?.id || "");
-      const linkToken = response.link_token;
-
-      const tokenConfig: LinkTokenConfiguration = {
-        token: linkToken,
-        logLevel: LinkLogLevel.ERROR,
-      };
-      await create(tokenConfig);
-
-      // Step 3: Open Link flow
-      const openProps: LinkOpenProps = {
-        onSuccess: handlePlaidSuccess,
-        onExit: handlePlaidExit,
-      };
-      open(openProps);
-    } catch (error) {
-      console.error("Error in Link flow:", error);
-      Alert.alert("Error", "Failed to initialize bank connection");
+      console.error("Plaid link success handling failed", error);
     } finally {
-      setIsLoading(false);
+      setLoading(false);
     }
-  }, [user, handlePlaidSuccess, handlePlaidExit]);
+  };
+
+  const handleAddWallet = () => {
+    if (!linkReady) return;
+
+    try {
+      open({ onSuccess });
+    } catch (error) {
+      console.error("Error opening Plaid link", error);
+    }
+  };
+
+  // Fetch link token and accounts when screen mounts
+  useEffect(() => {
+    const init = async () => {
+      setLoading(true);
+      try {
+        // run both requests in parallel, wait for both to finish
+        const [token, fetchedAccounts] = await Promise.all([
+          getPlaidLinkToken(),
+          getPlaidAccounts(),
+        ]);
+
+        create({ token: token });
+        setLinkReady(true);
+        setAccounts(fetchedAccounts);
+      } catch (error) {
+        console.error("Initialization error", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    init();
+  }, []);
 
   return (
     <ScrollView className="flex flex-col flex-1 bg-white p-2">
       <Text className="text-2xl font-bold text-center text-[#E63946]">
         Wallet
       </Text>
-      <View className="flex flex-col mt-10 gap-4">
-        {accounts.length > 0 ? (
+      <View className="flex flex-col mt-10 gap-4 px-2">
+        {isLoading ? (
+          <Text className="font-semibold">Getting your accounts...</Text>
+        ) : accounts.length > 0 ? (
           accounts.map((account) => (
-            <PlaidAccountCard key={account.account_id} account={account} />
+            <BankCollapse key={account.item_id} item={account} />
           ))
         ) : (
-          <Text>No accounts found</Text>
+          <Text className="font-semibold">
+            Add a bank account to get started
+          </Text>
         )}
       </View>
       <Button
-        className="mt-10 bg-[#E63946]"
+        className="mt-10 bg-[#E63946] rounded-3xl"
         onPress={handleAddWallet}
-        disabled={isLoading || !user}
+        disabled={isLoading || !linkReady}
       >
         <UIText className="text-white">
           {isLoading ? "Loading..." : "Add bank account"}

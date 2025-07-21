@@ -37,6 +37,7 @@ export default function UnlinkButton({
           <TooltipTrigger asChild>
             <Button
               variant="link"
+              size="icon"
               className="text-black cursor-pointer hover:no-underline"
             >
               <Link2Off className="size-4" color="red" />

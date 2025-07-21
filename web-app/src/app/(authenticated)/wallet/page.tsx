@@ -11,7 +11,7 @@ export default async function WalletPage() {
       <div className="flex flex-col gap-4 max-w-xl">
         {plaidItems.length > 0 ? (
           plaidItems.map((item: PlaidItem) => (
-            <BankCollapse key={item.item_id} items={item} />
+            <BankCollapse key={item.item_id} item={item} />
           ))
         ) : (
           <div className="flex flex-col gap-4 font-semibold">

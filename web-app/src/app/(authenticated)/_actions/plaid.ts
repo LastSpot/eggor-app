@@ -43,10 +43,10 @@ export const checkLinkSession = async (
   if (data.length === 0) {
     await exchangePublicToken(public_token);
   }
-  return data;
+  return;
 };
 
-export const exchangePublicToken = async (publicToken: string) => {
+const exchangePublicToken = async (publicToken: string) => {
   const url = `${getURL()}/api/plaid/exchange-token`;
   const supabase = await createClient();
   const {
@@ -113,17 +113,17 @@ export const getPlaidAccounts = async () => {
   if (error) {
     throw error;
   }
-  const logos = data.map((item) => ({
+  const itemData = data.map((item) => ({
     institution_id: item.institution_id,
     institution_logo: item.institution_logo,
     institution_color: item.institution_color,
+    access_token: item.access_token,
   }));
-  const access_tokens = data.map((item) => item.access_token);
   try {
     const responses = await Promise.all(
-      access_tokens.map((access_token) =>
+      itemData.map((item) =>
         axios.post(url, {
-          access_token,
+          access_token: item.access_token,
         })
       )
     );
@@ -132,10 +132,10 @@ export const getPlaidAccounts = async () => {
       item_id: response.data.item.item_id,
       institution_id: response.data.item.institution_id,
       institution_name: response.data.item.institution_name,
-      institution_logo: logos.find(
+      institution_logo: itemData.find(
         (logo) => logo.institution_id === response.data.item.institution_id
       )?.institution_logo,
-      institution_color: logos.find(
+      institution_color: itemData.find(
         (logo) => logo.institution_id === response.data.item.institution_id
       )?.institution_color,
     }));
