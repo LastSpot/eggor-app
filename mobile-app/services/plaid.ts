@@ -13,6 +13,7 @@ export const getPlaidLinkToken = async (access_token?: string) => {
     const response = await axios.post(url, {
       user_id,
       access_token,
+      mobile: true,
     });
     return response.data.link_token;
   } catch (error) {

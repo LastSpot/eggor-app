@@ -27,7 +27,7 @@ export default function ModifyBankButton({
       setLoading(true);
       try {
         const access_token = await getPlaidAccessToken(institution_id);
-        const { link_token } = await getPlaidLinkToken(access_token);
+        const link_token = await getPlaidLinkToken(access_token);
         setLinkToken(link_token);
       } catch (err) {
         console.error("Error fetching Plaid Link token", err);

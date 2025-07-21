@@ -11,26 +11,27 @@ export async function POST(request: Request) {
     },
     client_name: "Eggor",
     products: access_token
-      ? undefined
+      ? []
       : [Products.Auth, Products.Transactions, Products.Transfer],
     country_codes: [CountryCode.Us],
     language: "en",
-    access_token: access_token ? access_token : undefined,
-    update: {
-      account_selection_enabled: access_token ? true : false,
-    },
-    redirect_uri: mobile
-      ? `${getURL()}/api/plaid/callback`
-      : `${getURL()}/wallet`,
-    android_package_name: mobile ? "com.eggor.mobile" : undefined,
+    ...(access_token && {
+      access_token,
+      update: {
+        account_selection_enabled: true,
+      },
+    }),
+    ...(mobile && {
+      redirect_uri: `${getURL()}/api/plaid/callback`,
+      android_package_name: "com.eggorapp.eggor",
+    }),
   };
   try {
     const response = await plaidClient.linkTokenCreate(config);
     return NextResponse.json(response.data);
   } catch (error) {
-    console.error(error);
     return NextResponse.json(
-      { error: "Failed to create link token" },
+      { error: (error as Error).message },
       { status: 500 }
     );
   }

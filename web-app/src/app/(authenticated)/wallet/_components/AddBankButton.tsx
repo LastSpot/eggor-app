@@ -20,7 +20,7 @@ export default function AddBankButton() {
     const fetchLinkToken = async () => {
       setLoading(true);
       try {
-        const { link_token } = await getPlaidLinkToken();
+        const link_token = await getPlaidLinkToken();
         setLinkToken(link_token);
       } catch (err) {
         console.error("Error fetching Plaid Link token", err);
