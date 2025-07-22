@@ -37,7 +37,7 @@ export async function updateSession(request: NextRequest) {
     "/api/auth",
   ];
 
-  const legalRoutes: (string | RegExp)[] = ["/privacy", "/terms"];
+  // const legalRoutes: (string | RegExp)[] = ["/privacy", "/terms"];
 
   // const authenticatedRoutes: (string | RegExp)[] = [
   //   "/dashboard",
@@ -81,8 +81,8 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url);
   } else if (
     !user &&
-    !matchesRoute(pathname, authRoutes) &&
-    !matchesRoute(pathname, legalRoutes)
+    !matchesRoute(pathname, authRoutes)
+    // !matchesRoute(pathname, legalRoutes)
   ) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
