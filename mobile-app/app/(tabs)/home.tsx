@@ -28,7 +28,7 @@ export default function Home() {
         <Text className="text-black">Hey, </Text>
         <Text className="text-[#E63946]">{name}</Text>
       </Text>
-      <View className="flex-1 justify-between mt-10">
+      <View className="flex-1 justify-between mt-10 mb-10">
         <NearbyLocationsTable />
         <PayoutTable />
       </View>

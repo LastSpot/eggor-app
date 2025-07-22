@@ -10,6 +10,7 @@ import { useState } from "react";
 import BankAccountCard from "./BankAccountCard";
 import ModifyButton from "./ModifyButton";
 import UnlinkButton from "./UnlinkDialog";
+import Color from "color";
 
 export default function BankCollapse({
   item,
@@ -24,7 +25,10 @@ export default function BankCollapse({
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
       <View
         className="flex flex-row items-center justify-between gap-4 border-2 rounded-full p-4 mb-2"
-        style={{ borderColor: item.institution_color }}
+        style={{
+          borderColor: item.institution_color,
+          backgroundColor: Color(item.institution_color).lighten(0.9).hex(),
+        }}
       >
         <View className="flex flex-row items-center gap-2">
           {item.institution_logo ? (

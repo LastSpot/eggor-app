@@ -23,7 +23,7 @@ export default function Menu({ user }: { user: User }) {
   };
 
   return (
-    <View className="flex flex-col gap-8 p-4 text-lg">
+    <View className="flex flex-col gap-8 p-4 text-lg mb-10">
       {/* Email */}
       <EmailUpdateDialog currentEmail={user.email} />
       {/* Password */}

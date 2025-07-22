@@ -48,7 +48,7 @@ export default function LocationsPage() {
 
   return (
     <ScrollView className="flex-1 bg-white pt-2">
-      <View className="p-4">
+      <View className="p-4 mb-8">
         {/* Search Bar */}
         <View className="flex-row items-center bg-white border border-gray-100 rounded-full px-4 py-1 mb-2 gap-2">
           <EggFried size={20} color="#E63946" />
