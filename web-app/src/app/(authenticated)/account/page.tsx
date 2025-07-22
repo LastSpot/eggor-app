@@ -5,6 +5,14 @@ import Link from "next/link";
 import Logout from "@/components/auth/Logout";
 import EmailUpdateDialog from "./_components/EmailUpdateDialog";
 import PasswordUpdateDialog from "./_components/PasswordUpdateDialog";
+import { getURL } from "@/lib/utils";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 export default async function AccountPage() {
   const user = await getUser();
@@ -29,7 +37,7 @@ export default async function AccountPage() {
         )}
         <h2 className="text-2xl font-bold">{user.name}</h2>
       </div>
-      <div className="flex flex-col gap-4 ml-50 mr-50">
+      <div className="flex flex-col gap-4 md:max-w-4xl">
         {/* Email */}
         <EmailUpdateDialog currentEmail={user.email || ""} />
         {/* Password */}
@@ -45,25 +53,45 @@ export default async function AccountPage() {
           </div>
         </Link> */}
         {/* Terms of Service */}
-        <Link
-          href="#"
-          className="flex flex-row gap-6 items-center border-b shadow-sm p-4"
-        >
-          <FileText className="w-8 h-8" color="#E63946" />
-          <div className="flex flex-col gap-1">
-            <p className="text-sm font-medium">Terms of Service</p>
-          </div>
-        </Link>
+        <Dialog>
+          <DialogTrigger asChild>
+            <div className="flex flex-row gap-6 items-center border-b shadow-sm p-4 cursor-pointer">
+              <FileText className="w-8 h-8" color="#E63946" />
+              <div className="flex flex-col gap-1">
+                <p className="text-sm font-medium">Terms of Service</p>
+              </div>
+            </div>
+          </DialogTrigger>
+          <DialogContent className="max-w-6xl h-[90vh] flex flex-col">
+            <DialogHeader>
+              <DialogTitle>Terms of Service</DialogTitle>
+            </DialogHeader>
+            <iframe
+              src={`${getURL()}/terms`}
+              className="w-full h-full border-none"
+            />
+          </DialogContent>
+        </Dialog>
         {/* Privacy Policy */}
-        <Link
-          href="https://eggor.framer.website/legal/privacy-policy"
-          className="flex flex-row gap-6 items-center border-b shadow-sm p-4"
-        >
-          <ShieldCheck className="w-8 h-8" color="#E63946" />
-          <div className="flex flex-col gap-1">
-            <p className="text-sm font-medium">Privacy Policy</p>
-          </div>
-        </Link>
+        <Dialog>
+          <DialogTrigger asChild>
+            <div className="flex flex-row gap-6 items-center border-b shadow-sm p-4 cursor-pointer">
+              <ShieldCheck className="w-8 h-8" color="#E63946" />
+              <div className="flex flex-col gap-1">
+                <p className="text-sm font-medium">Privacy Policy</p>
+              </div>
+            </div>
+          </DialogTrigger>
+          <DialogContent className="max-w-6xl h-[90vh] flex flex-col">
+            <DialogHeader>
+              <DialogTitle>Privacy Policy</DialogTitle>
+            </DialogHeader>
+            <iframe
+              src={`${getURL()}/privacy`}
+              className="w-full h-full border-none"
+            />
+          </DialogContent>
+        </Dialog>
         {/* Feedback */}
         <Link
           href="https://eggor.framer.website/contact"
