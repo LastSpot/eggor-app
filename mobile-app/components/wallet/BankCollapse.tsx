@@ -9,8 +9,15 @@ import { Landmark, ChevronUp, ChevronDown } from "lucide-react-native";
 import { useState } from "react";
 import BankAccountCard from "./BankAccountCard";
 import ModifyButton from "./ModifyButton";
+import UnlinkButton from "./UnlinkDialog";
 
-export default function BankCollapse({ item }: { item: PlaidItem }) {
+export default function BankCollapse({
+  item,
+  onSuccess,
+}: {
+  item: PlaidItem;
+  onSuccess: () => void;
+}) {
   const [isOpen, setIsOpen] = useState(true);
 
   return (
@@ -36,8 +43,14 @@ export default function BankCollapse({ item }: { item: PlaidItem }) {
         </View>
 
         <View className="flex flex-row items-center gap-2">
-          <ModifyButton institution_id={item.institution_id} />
-          <Text>Unlink</Text>
+          <ModifyButton
+            institution_id={item.institution_id}
+            onSuccess={onSuccess}
+          />
+          <UnlinkButton
+            institution_id={item.institution_id}
+            onSuccess={onSuccess}
+          />
           <CollapsibleTrigger asChild>
             <TouchableOpacity className="size-8">
               {isOpen ? (

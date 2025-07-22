@@ -1,81 +1,67 @@
-import { Text, ScrollView, View } from "react-native";
-import { Button } from "@/components/ui/button";
-import { Text as UIText } from "@/components/ui/text";
-import {
-  getPlaidLinkToken,
-  getPlaidAccounts,
-  checkLinkSession,
-} from "@/services/plaid";
-import { useState, useEffect } from "react";
+import { Text, ScrollView, View, RefreshControl } from "react-native";
+import { getPlaidAccounts } from "@/services/plaid";
+import { useState, useCallback } from "react";
+import { useFocusEffect } from "expo-router";
 import BankCollapse from "@/components/wallet/BankCollapse";
 
-import { LinkSuccess, create, open } from "react-native-plaid-link-sdk";
-import { useRouter } from "expo-router";
 import { PlaidItem } from "@/types/Plaid";
+import AddBankButton from "@/components/wallet/AddBankButton";
 
 export default function Wallet() {
   const [isLoading, setLoading] = useState(false);
-  const router = useRouter();
-  const [linkReady, setLinkReady] = useState(false);
   const [accounts, setAccounts] = useState<PlaidItem[]>([]);
+  const [refreshing, setRefreshing] = useState(false);
 
-  const onSuccess = async (success: LinkSuccess) => {
+  const fetchAccounts = useCallback(async () => {
     try {
-      setLoading(true);
-      await checkLinkSession(success.metadata, success.publicToken);
-      // Refresh data / navigate if needed
-      router.reload();
+      const accountsData = await getPlaidAccounts();
+      setAccounts(accountsData);
     } catch (error) {
-      console.error("Plaid link success handling failed", error);
-    } finally {
-      setLoading(false);
+      console.error("Failed to fetch accounts:", error);
     }
-  };
-
-  const handleAddWallet = () => {
-    if (!linkReady) return;
-
-    try {
-      open({ onSuccess });
-    } catch (error) {
-      console.error("Error opening Plaid link", error);
-    }
-  };
-
-  // Fetch link token and accounts when screen mounts
-  useEffect(() => {
-    const init = async () => {
-      setLoading(true);
-      try {
-        // run both requests in parallel, wait for both to finish
-        const [token, fetchedAccounts] = await Promise.all([
-          getPlaidLinkToken(),
-          getPlaidAccounts(),
-        ]);
-        create({ token: token });
-        setLinkReady(true);
-        setAccounts(fetchedAccounts);
-      } catch (error) {
-        console.error("Initialization error", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    init();
   }, []);
 
+  useFocusEffect(
+    useCallback(() => {
+      const loadInitialData = async () => {
+        setLoading(true);
+        await fetchAccounts();
+        setLoading(false);
+      };
+      loadInitialData();
+    }, [fetchAccounts])
+  );
+
+  const onSuccess = useCallback(async () => {
+    await fetchAccounts();
+  }, [fetchAccounts]);
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    await fetchAccounts();
+    setRefreshing(false);
+  }, [fetchAccounts]);
+
   return (
-    <ScrollView className="flex flex-col flex-1 bg-white p-2">
+    <ScrollView
+      className="flex flex-col flex-1 bg-white p-2"
+      refreshControl={
+        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+      }
+    >
       <Text className="text-2xl font-bold text-center text-[#E63946]">
         Wallet
       </Text>
       <View className="flex flex-col mt-10 gap-4 px-2">
-        {isLoading ? (
+        {isLoading && !refreshing ? (
           <Text className="font-semibold">Getting your accounts...</Text>
         ) : accounts.length > 0 ? (
           accounts.map((account) => (
-            <BankCollapse key={account.item_id} item={account} />
+            <BankCollapse
+              key={account.item_id}
+              item={account}
+              onSuccess={onSuccess}
+            />
           ))
         ) : (
           <Text className="font-semibold">
@@ -83,15 +69,7 @@ export default function Wallet() {
           </Text>
         )}
       </View>
-      <Button
-        className="mt-10 bg-[#E63946] rounded-3xl"
-        onPress={handleAddWallet}
-        disabled={isLoading || !linkReady}
-      >
-        <UIText className="text-white">
-          {isLoading ? "Loading..." : "Add bank account"}
-        </UIText>
-      </Button>
+      <AddBankButton onSuccess={onSuccess} />
     </ScrollView>
   );
 }
