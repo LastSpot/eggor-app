@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Privacy() {
   return (
     <main className="px-20 flex flex-col gap-4 flex-1 justify-center py-5 max-w-7xl mx-auto mb-10">
@@ -116,7 +118,14 @@ export default function Privacy() {
         <h2 className="text-lg font-bold">Contact Information</h2>
         <p className="mb-2">
           If you have any questions or concerns about this Privacy Policy,
-          please contact us at <a href="mailto:info@ggor.app">info@ggor.app</a>.
+          please contact us at{" "}
+          <Link
+            href="mailto:info@ggor.app"
+            className="font-semibold hover:underline"
+          >
+            info@ggor.app
+          </Link>
+          .
         </p>
       </div>
       {/* Consent */}

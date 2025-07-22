@@ -5,7 +5,6 @@ import Link from "next/link";
 import Logout from "@/components/auth/Logout";
 import EmailUpdateDialog from "./_components/EmailUpdateDialog";
 import PasswordUpdateDialog from "./_components/PasswordUpdateDialog";
-import { getURL } from "@/lib/utils";
 import {
   Dialog,
   DialogContent,
@@ -13,6 +12,9 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import Terms from "./_components/Terms";
+import Privacy from "./_components/Privacy";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 export default async function AccountPage() {
   const user = await getUser();
@@ -37,7 +39,7 @@ export default async function AccountPage() {
         )}
         <h2 className="text-2xl font-bold">{user.name}</h2>
       </div>
-      <div className="flex flex-col gap-4 md:max-w-4xl">
+      <div className="flex flex-col gap-4 md:mx-60">
         {/* Email */}
         <EmailUpdateDialog currentEmail={user.email || ""} />
         {/* Password */}
@@ -62,14 +64,13 @@ export default async function AccountPage() {
               </div>
             </div>
           </DialogTrigger>
-          <DialogContent className="max-w-6xl h-[90vh] flex flex-col">
+          <DialogContent className="flex flex-col">
             <DialogHeader>
               <DialogTitle>Terms of Service</DialogTitle>
             </DialogHeader>
-            <iframe
-              src={`${getURL()}/terms`}
-              className="w-full h-full border-none"
-            />
+            <ScrollArea className="h-[80vh]">
+              <Terms />
+            </ScrollArea>
           </DialogContent>
         </Dialog>
         {/* Privacy Policy */}
@@ -82,14 +83,13 @@ export default async function AccountPage() {
               </div>
             </div>
           </DialogTrigger>
-          <DialogContent className="max-w-6xl h-[90vh] flex flex-col">
+          <DialogContent className="max-w-6xl flex flex-col">
             <DialogHeader>
               <DialogTitle>Privacy Policy</DialogTitle>
             </DialogHeader>
-            <iframe
-              src={`${getURL()}/privacy`}
-              className="w-full h-full border-none"
-            />
+            <ScrollArea className="h-[80vh]">
+              <Privacy />
+            </ScrollArea>
           </DialogContent>
         </Dialog>
         {/* Feedback */}
