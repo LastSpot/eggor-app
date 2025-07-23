@@ -13,6 +13,7 @@ import BankAccountCard from "./BankAccountCard";
 import ModifyBankButton from "./ModifyBankButton";
 import UnlinkButton from "./UnlinkButton";
 import { PlaidAccount, PlaidItem } from "@/types/Plaid";
+import Color from "color";
 
 export default function BankCollapse({ item }: { item: PlaidItem }) {
   const [isOpen, setIsOpen] = useState(true);
@@ -21,7 +22,10 @@ export default function BankCollapse({ item }: { item: PlaidItem }) {
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
       <div
         className="flex items-center justify-between gap-4 border-2 rounded-lg px-4 mb-2"
-        style={{ borderColor: item.institution_color }}
+        style={{
+          borderColor: item.institution_color,
+          backgroundColor: Color(item.institution_color).lighten(0.95).hex(),
+        }}
       >
         <div className="flex flex-row items-center gap-1">
           {item.institution_logo ? (
