@@ -8,6 +8,8 @@
     "start": "next start"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.6.1",
+    "@supabase/supabase-js": "^2.52.1",
     "next": "15.4.3",
     "plaid": "^37.0.0",
     "prettier": "^3.6.2"
