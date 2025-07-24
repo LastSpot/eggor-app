@@ -1,0 +1,23 @@
+{
+  "name": "eggor-api",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "15.4.3",
+    "plaid": "^37.0.0",
+    "prettier": "^3.6.2"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "15.4.3",
+    "typescript": "^5"
+  }
+}
