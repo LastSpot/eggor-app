@@ -18,7 +18,6 @@ export const getPlaidLinkToken = async (access_token?: string) => {
     const response = await axios.post(url, {
       user_id: user.id,
       ...(access_token && { access_token }),
-      mobile: false,
     });
     return response.data.link_token;
   } catch (error) {
