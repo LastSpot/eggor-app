@@ -1,22 +1,16 @@
 import { plaidClient } from '@/lib/plaid/client';
 import { CountryCode, Products } from 'plaid';
 import { NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase/server';
+import { validateUser } from '@/lib/auth/utils';
 
 export async function POST(request: Request) {
-	const supabase = await createClient();
-	const { error } = await supabase.auth.getUser(
-		request.headers.get('Authorization')?.split(' ')[1]
-	);
-	if (error) {
+	const user = await validateUser(request);
+	if (!user) {
 		return NextResponse.json(
 			{ error: 'Not a valid user, cannot create link token' },
 			{ status: 500 }
 		);
 	}
-	console.log('--------------------------------');
-	console.log('User is valid');
-	console.log('--------------------------------');
 	const { user_id, access_token } = await request.json();
 	const config = {
 		user: {
@@ -34,6 +28,8 @@ export async function POST(request: Request) {
 				account_selection_enabled: true,
 			},
 		}),
+		// TODO: Change to the webhook URL
+		webhook: 'https://88257581a8e6.ngrok-free.app/api/plaid/webhook',
 	};
 	try {
 		const response = await plaidClient.linkTokenCreate(config);

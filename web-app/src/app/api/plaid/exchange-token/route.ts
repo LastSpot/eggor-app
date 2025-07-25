@@ -1,9 +1,17 @@
-import { plaidClient } from "@/lib/plaid/client";
-import { NextResponse } from "next/server";
-import { CountryCode } from "plaid";
+import { plaidClient } from '@/lib/plaid/client';
+import { NextResponse } from 'next/server';
+import { CountryCode } from 'plaid';
+import { validateUser } from '@/lib/auth/utils';
 
 export async function POST(request: Request) {
 	const { public_token } = await request.json();
+	const user = await validateUser(request);
+	if (!user) {
+		return NextResponse.json(
+			{ error: 'Not a valid user, cannot exchange token' },
+			{ status: 500 }
+		);
+	}
 	try {
 		const {
 			data: { access_token, item_id },
@@ -36,7 +44,7 @@ export async function POST(request: Request) {
 	} catch (error) {
 		console.error(error);
 		return NextResponse.json(
-			{ error: "Failed to exchange token" },
+			{ error: 'Failed to exchange token' },
 			{ status: 500 }
 		);
 	}

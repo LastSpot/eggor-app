@@ -56,14 +56,17 @@ const exchangePublicToken = async (publicToken: string) => {
 	const url = `${getURL()}/api/plaid/exchange-token`;
 	const supabase = await createClient();
 	const {
-		data: { user },
-	} = await supabase.auth.getUser();
-	if (!user) {
+		data: { session },
+	} = await supabase.auth.getSession();
+	if (!session) {
 		throw new Error('User not found');
 	}
 	try {
 		const response = await axios.post(url, {
 			public_token: publicToken,
+			headers: {
+				Authorization: `Bearer ${session.access_token}`,
+			},
 		});
 		const {
 			access_token,
@@ -75,7 +78,7 @@ const exchangePublicToken = async (publicToken: string) => {
 		} = response.data;
 		const { error } = await supabase.from('plaid_items').upsert(
 			{
-				user_id: user.id,
+				user_id: session.user.id,
 				institution_id,
 				institution_name,
 				item_id,
@@ -119,6 +122,12 @@ export const getPlaidAccounts = async () => {
 	if (error) {
 		throw error;
 	}
+	const {
+		data: { session },
+	} = await supabase.auth.getSession();
+	if (!session) {
+		throw new Error('User not found');
+	}
 	const itemData = data.map((item) => ({
 		institution_id: item.institution_id,
 		institution_logo: item.institution_logo,
@@ -130,6 +139,9 @@ export const getPlaidAccounts = async () => {
 			itemData.map((item) =>
 				axios.post(url, {
 					access_token: item.access_token,
+					headers: {
+						Authorization: `Bearer ${session.access_token}`,
+					},
 				})
 			)
 		);
