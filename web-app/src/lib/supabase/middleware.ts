@@ -1,5 +1,5 @@
-import { createServerClient } from "@supabase/ssr";
-import { NextResponse, type NextRequest } from "next/server";
+import { createServerClient } from '@supabase/ssr';
+import { NextResponse, type NextRequest } from 'next/server';
 
 export async function updateSession(request: NextRequest) {
 	let supabaseResponse = NextResponse.next({
@@ -30,14 +30,14 @@ export async function updateSession(request: NextRequest) {
 	);
 
 	const authRoutes: (string | RegExp)[] = [
-		"/login",
-		"/register",
-		"/forgot-password",
-		"/reset-password",
-		"/api/auth",
+		'/login',
+		'/register',
+		'/forgot-password',
+		'/reset-password',
+		'/api/auth',
 	];
 
-	const legalRoutes: (string | RegExp)[] = ["/privacy", "/terms"];
+	const legalRoutes: (string | RegExp)[] = ['/privacy', '/terms'];
 
 	// const authenticatedRoutes: (string | RegExp)[] = [
 	//   "/dashboard",
@@ -63,21 +63,21 @@ export async function updateSession(request: NextRequest) {
 
 	const pathname = request.nextUrl.pathname;
 
-	if (pathname === "/") {
+	if (pathname === '/') {
 		if (user) {
 			const url = request.nextUrl.clone();
-			url.pathname = "/dashboard";
+			url.pathname = '/dashboard';
 			return NextResponse.redirect(url);
 		} else {
 			const url = request.nextUrl.clone();
-			url.pathname = "/login";
+			url.pathname = '/login';
 			return NextResponse.redirect(url);
 		}
 	}
 
 	if (user && matchesRoute(pathname, authRoutes)) {
 		const url = request.nextUrl.clone();
-		url.pathname = "/dashboard";
+		url.pathname = '/dashboard';
 		return NextResponse.redirect(url);
 	} else if (
 		!user &&
@@ -85,7 +85,7 @@ export async function updateSession(request: NextRequest) {
 		!matchesRoute(pathname, legalRoutes)
 	) {
 		const url = request.nextUrl.clone();
-		url.pathname = "/login";
+		url.pathname = '/login';
 		return NextResponse.redirect(url);
 	}
 
