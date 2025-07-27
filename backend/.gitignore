@@ -1,0 +1,9 @@
+# Environment variables
+.env*
+!.env.example
+
+# Virtual environment
+.venv/*
+
+# Build output
+dist/* 
