@@ -3,9 +3,10 @@ import { View, Alert, Pressable, SafeAreaView } from 'react-native';
 import { Link, useRouter } from 'expo-router';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { signIn } from '@/services/auth';
+import { emailLogin } from '@/services/auth';
 import { Eye, EyeOff, ChevronLeft } from 'lucide-react-native';
 import { Text } from '@/components/ui/text';
+import { capitalizeFirstLetter, isValidEmail } from '@/lib/utils';
 
 export default function LoginPage() {
 	const [email, setEmail] = useState('');
@@ -14,33 +15,40 @@ export default function LoginPage() {
 	const [loading, setLoading] = useState(false);
 	const router = useRouter();
 
-	async function handleLogin() {
+	const isFormValid =
+		(email || '').trim() !== '' &&
+		(password || '').trim() !== '' &&
+		isValidEmail(email);
+
+	const handleLogin = async () => {
 		setLoading(true);
 		try {
-			await signIn(email, password);
+			await emailLogin(email, password);
 			router.replace('/home');
 		} catch (error) {
 			Alert.alert(
 				'Login failed',
-				'Double check your email and password, if you are not registered, please register. Else, try again or contact support.'
+				error instanceof Error
+					? capitalizeFirstLetter(error.message)
+					: 'An unexpected error occurred'
 			);
 		} finally {
 			setLoading(false);
 		}
-	}
+	};
 
 	return (
 		<SafeAreaView className="flex flex-col flex-1 gap-10 bg-white">
 			<View className="flex flex-col items-start gap-8">
-				<Button
-					variant="ghost"
-					size="icon"
-					className="active:bg-transparent"
-				>
-					<Link href="/">
+				<Link href="/" asChild>
+					<Button
+						variant="ghost"
+						size="icon"
+						className="active:bg-transparent"
+					>
 						<ChevronLeft size={20} />
-					</Link>
-				</Button>
+					</Button>
+				</Link>
 				<Text className="text-6xl text-black ml-5 font-playfair-semibold">
 					Welcome back!
 				</Text>
@@ -85,6 +93,7 @@ export default function LoginPage() {
 							)}
 						</Pressable>
 					</View>
+
 					<View className="flex-row justify-start mt-6">
 						<Link href="/forgot-password">
 							<Text className="text-sm font-poppins text-gray-500">
@@ -100,7 +109,7 @@ export default function LoginPage() {
 					className="w-[380px] mb-10 bg-gray-800 rounded-xl"
 					size="lg"
 					onPress={handleLogin}
-					disabled={loading}
+					disabled={!isFormValid || loading}
 				>
 					<Text className="font-semibold text-2xl text-white font-poppins">
 						{loading ? 'HACKING IN...' : 'LOG IN'}

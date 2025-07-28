@@ -5,19 +5,15 @@ import { ChevronLeft } from 'lucide-react-native';
 import { Button } from '~/components/ui/button';
 import { Link } from 'expo-router';
 import { Input } from '~/components/ui/input';
+import { isValidEmail } from '@/lib/utils';
 
 export default function EmailRegister() {
 	const { formData, updateFormData } = useContext(AuthFormContext);
 
-	const isValidEmail = (email: string) => {
-		const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-		return emailRegex.test(email);
-	};
-
 	const isFormValid =
 		(formData.name || '').trim() !== '' &&
 		(formData.email || '').trim() !== '' &&
-		isValidEmail((formData.email || '').trim());
+		isValidEmail(formData.email);
 
 	return (
 		<SafeAreaView className="flex flex-col flex-1 bg-white">
@@ -70,23 +66,17 @@ export default function EmailRegister() {
 			</View>
 
 			<View className="flex flex-col items-center justify-center mt-10">
-				<Button
-					size="lg"
-					className="w-[350px] mb-10 bg-gray-800 rounded-lg items-center justify-center"
-					disabled={!isFormValid}
-				>
-					{isFormValid ? (
-						<Link href="/pass-register">
-							<Text className="text-white font-poppins text-xl">
-								NEXT
-							</Text>
-						</Link>
-					) : (
+				<Link href="/pass-register" asChild>
+					<Button
+						size="lg"
+						className="w-[350px] mb-10 bg-gray-800 rounded-lg items-center justify-center"
+						disabled={!isFormValid}
+					>
 						<Text className="text-white font-poppins text-xl">
 							NEXT
 						</Text>
-					)}
-				</Button>
+					</Button>
+				</Link>
 
 				<View className="flex-row items-center justify-center gap-1">
 					<Text className="text-gray-500">

@@ -24,11 +24,11 @@ export default function WelcomeScreen() {
 						MEETS GREAT REWARDS
 					</Text>
 				</View>
-				<Button className="w-[300px] mb-10 active:bg-none">
-					<Link href="/email-register">
+				<Link href="/email-register" asChild>
+					<Button className="w-[300px] mb-10 active:bg-none">
 						<Text>Get Started</Text>
-					</Link>
-				</Button>
+					</Button>
+				</Link>
 			</SafeAreaView>
 		</ImageBackground>
 	);
