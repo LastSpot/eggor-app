@@ -62,12 +62,17 @@ const exchangePublicToken = async (publicToken: string) => {
 		throw new Error('User not found');
 	}
 	try {
-		const response = await axios.post(url, {
-			public_token: publicToken,
-			headers: {
-				Authorization: `Bearer ${session.access_token}`,
+		const response = await axios.post(
+			url,
+			{
+				public_token: publicToken,
 			},
-		});
+			{
+				headers: {
+					Authorization: `Bearer ${session.access_token}`,
+				},
+			}
+		);
 		const {
 			access_token,
 			item_id,
@@ -137,12 +142,17 @@ export const getPlaidAccounts = async () => {
 	try {
 		const responses = await Promise.all(
 			itemData.map((item) =>
-				axios.post(url, {
-					access_token: item.access_token,
-					headers: {
-						Authorization: `Bearer ${session.access_token}`,
+				axios.post(
+					url,
+					{
+						access_token: item.access_token,
 					},
-				})
+					{
+						headers: {
+							Authorization: `Bearer ${session.access_token}`,
+						},
+					}
+				)
 			)
 		);
 		const accounts = responses.map((response) => ({
