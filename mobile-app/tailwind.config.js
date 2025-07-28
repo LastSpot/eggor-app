@@ -9,6 +9,7 @@ module.exports = {
 		extend: {
 			fontFamily: {
 				poppins: ['Poppins_400Regular'],
+				'poppins-medium': ['Poppins_500Medium'],
 				playfair: ['Playfair_400Regular'],
 				'playfair-semibold': ['Playfair_600SemiBold'],
 			},

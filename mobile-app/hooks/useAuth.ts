@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
-import { Session } from "@supabase/supabase-js";
+import { useEffect, useState, useCallback } from 'react';
+import { Session } from '@supabase/supabase-js';
 
-import { supabase } from "@/lib/supabase";
+import { supabase } from '@/lib/supabase';
 
 /**
  * useAuth — minimal React hook that keeps Supabase session in sync.
@@ -13,35 +13,40 @@ import { supabase } from "@/lib/supabase";
  *  - signOut(): helper that calls `supabase.auth.signOut()`
  */
 export default function useAuth() {
-  const [session, setSession] = useState<Session | null>(null);
-  const [initializing, setInitializing] = useState(true);
+	const [session, setSession] = useState<Session | null>(null);
+	const [initializing, setInitializing] = useState(true);
 
-  useEffect(() => {
-    // Get the current session on mount
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session);
-      setInitializing(false);
-    });
+	const getSession = useCallback(async () => {
+		const {
+			data: { session },
+		} = await supabase.auth.getSession();
+		setSession(session);
+		setInitializing(false);
+	}, []);
 
-    // Listen for future auth state changes
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, newSession) => {
-      setSession(newSession);
-    });
+	useEffect(() => {
+		// Get the current session on mount
+		getSession();
 
-    // Cleanup on unmount
-    return () => {
-      subscription.unsubscribe();
-    };
-  }, []);
+		// Listen for future auth state changes
+		const {
+			data: { subscription },
+		} = supabase.auth.onAuthStateChange((_event, newSession) => {
+			setSession(newSession);
+		});
 
-  const signOut = async () => await supabase.auth.signOut();
+		// Cleanup on unmount
+		return () => {
+			subscription.unsubscribe();
+		};
+	}, [getSession]);
 
-  return {
-    user: session?.user ?? null,
-    session,
-    initializing,
-    signOut,
-  };
+	const signOut = async () => await supabase.auth.signOut();
+
+	return {
+		user: session?.user ?? null,
+		session,
+		initializing,
+		signOut,
+	};
 }

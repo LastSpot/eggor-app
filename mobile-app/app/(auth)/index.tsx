@@ -1,11 +1,18 @@
 import { SafeAreaView, ImageBackground, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 import { Button } from '@/components/ui/button';
-import { Link } from 'expo-router';
+import { Link, Redirect } from 'expo-router';
+import useAuth from '@/hooks/useAuth';
 
 const BackgroundImage = require('@/assets/img/fine-dining.jpeg');
 
 export default function WelcomeScreen() {
+	const { user } = useAuth();
+
+	if (user) {
+		return <Redirect href="/home" />;
+	}
+
 	return (
 		<ImageBackground
 			source={BackgroundImage}

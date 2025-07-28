@@ -1,37 +1,64 @@
-import { View, Text, ScrollView } from "react-native";
-import { PiggyBank, CircleQuestionMark } from "lucide-react-native";
-import useAuth from "@/hooks/useAuth";
-import NearbyLocationsTable from "@/components/locations/NearbyLocationsTable";
-import { formatCurrency } from "@/lib/utils";
-import { useCash } from "@/hooks/useCash";
-import PayoutTable from "@/components/payouts/PayoutTable";
+import { View, Text, SafeAreaView, RefreshControl } from 'react-native';
+import { useCallback, useState } from 'react';
+import Animated, {
+	useAnimatedScrollHandler,
+	useSharedValue,
+	useAnimatedStyle,
+	interpolate,
+} from 'react-native-reanimated';
 
 export default function Home() {
-  const { user } = useAuth();
-  const name = user?.user_metadata.display_name.split(" ")[0];
-  const cash = useCash();
+	const [refreshing, setRefreshing] = useState(false);
+	const scrollY = useSharedValue(0);
 
-  return (
-    <ScrollView
-      className="flex-1 bg-white p-2"
-      contentContainerStyle={{ flexGrow: 1 }}
-    >
-      <View className="flex-row items-center w-full p-2 gap-4">
-        <PiggyBank size={36} color="#e11d48" />
-        <Text className="text-xl font-bold border-2 border-[#D2042D] text-[#D2042D] rounded-3xl gap-2 p-2">
-          {formatCurrency(cash || 0)}
-        </Text>
-        <View className="flex-1" />
-        <CircleQuestionMark size={36} color="#E63946" />
-      </View>
-      <Text className="text-5xl font-bold mt-8">
-        <Text className="text-black">Hey, </Text>
-        <Text className="text-[#E63946]">{name}</Text>
-      </Text>
-      <View className="flex-1 justify-between mt-10 mb-10">
-        <NearbyLocationsTable />
-        <PayoutTable />
-      </View>
-    </ScrollView>
-  );
+	const onRefresh = useCallback(() => {
+		setRefreshing(true);
+		// Your refresh logic here
+		setTimeout(() => {
+			setRefreshing(false);
+		}, 2000);
+	}, []);
+
+	const scrollHandler = useAnimatedScrollHandler({
+		onScroll: (event) => {
+			scrollY.value = event.contentOffset.y;
+		},
+	});
+
+	// Enhanced scroll view style that responds to pull gesture
+	const scrollViewStyle = useAnimatedStyle(() => {
+		const pullDistance = scrollY.value < 0 ? Math.abs(scrollY.value) : 0;
+
+		// Slight scale effect when pulling
+		const scale = interpolate(pullDistance, [0, 100], [1, 1.02], 'clamp');
+
+		return {
+			transform: [{ scale }],
+		};
+	});
+
+	return (
+		<SafeAreaView className="flex-1 bg-white">
+			<Animated.ScrollView
+				style={scrollViewStyle}
+				className="flex-1 bg-white p-2"
+				contentContainerStyle={{ flexGrow: 1 }}
+				onScroll={scrollHandler}
+				scrollEventThrottle={16}
+				refreshControl={
+					<RefreshControl
+						refreshing={refreshing}
+						onRefresh={onRefresh}
+						tintColor="#ff2056" // iOS loading wheel color - rose
+						colors={['#ff2056', '#e01c4a']} // Android loading wheel colors - rose shades
+						progressBackgroundColor="#ffeff3" // Android background - light rose
+					/>
+				}
+			>
+				<View className="flex-1 bg-white">
+					<Text>Hello</Text>
+				</View>
+			</Animated.ScrollView>
+		</SafeAreaView>
+	);
 }

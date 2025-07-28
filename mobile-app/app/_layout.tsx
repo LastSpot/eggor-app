@@ -3,7 +3,10 @@ import React, { useEffect } from 'react';
 import 'react-native-reanimated';
 import '../global.css';
 import { PortalHost } from '@rn-primitives/portal';
-import { Poppins_400Regular } from '@expo-google-fonts/poppins';
+import {
+	Poppins_400Regular,
+	Poppins_500Medium,
+} from '@expo-google-fonts/poppins';
 import {
 	Playfair_400Regular,
 	Playfair_600SemiBold,
@@ -14,6 +17,7 @@ import * as SplashScreen from 'expo-splash-screen';
 export default function RootLayout() {
 	const [loaded, error] = useFonts({
 		Poppins_400Regular,
+		Poppins_500Medium,
 		Playfair_400Regular,
 		Playfair_600SemiBold,
 	});
