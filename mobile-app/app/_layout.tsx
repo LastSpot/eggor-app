@@ -1,20 +1,40 @@
 import { Stack } from 'expo-router';
-import React from 'react';
+import React, { useEffect } from 'react';
 import 'react-native-reanimated';
 import '../global.css';
 import { PortalHost } from '@rn-primitives/portal';
-import { SafeAreaView } from 'react-native';
+import { Poppins_400Regular } from '@expo-google-fonts/poppins';
+import {
+	Playfair_400Regular,
+	Playfair_600SemiBold,
+} from '@expo-google-fonts/playfair';
+import { useFonts } from 'expo-font';
+import * as SplashScreen from 'expo-splash-screen';
 
 export default function RootLayout() {
+	const [loaded, error] = useFonts({
+		Poppins_400Regular,
+		Playfair_400Regular,
+		Playfair_600SemiBold,
+	});
+
+	useEffect(() => {
+		if (loaded || error) {
+			SplashScreen.hideAsync();
+		}
+	}, [loaded, error]);
+
+	if (!loaded && !error) {
+		return null;
+	}
+
 	return (
 		<>
-			{/* <SafeAreaView className="flex-1 bg-white"> */}
 			<Stack screenOptions={{ headerShown: false }}>
 				<Stack.Screen name="(auth)" />
 				<Stack.Screen name="(tabs)" />
 				<Stack.Screen name="+not-found" />
 			</Stack>
-			{/* </SafeAreaView> */}
 			<PortalHost />
 		</>
 	);

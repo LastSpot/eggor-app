@@ -1,6 +1,9 @@
-import { SafeAreaView, Text, ImageBackground } from 'react-native';
+import { SafeAreaView, ImageBackground, View } from 'react-native';
+import { Text } from '@/components/ui/text';
+import { Button } from '@/components/ui/button';
+import { Link } from 'expo-router';
 
-const BackgroundImage = require('@/assets/img/dining.png');
+const BackgroundImage = require('@/assets/img/fine-dining.jpeg');
 
 export default function WelcomeScreen() {
 	return (
@@ -9,9 +12,23 @@ export default function WelcomeScreen() {
 			className="flex-1"
 			resizeMode="cover"
 		>
-			<SafeAreaView className="flex flex-col flex-1 justify-center items-center text-white">
-				<Text className="text-white text-2xl font-bold">Welcome</Text>
-				<Text className="text-white text-2xl font-bold">Welcome</Text>
+			<SafeAreaView className="flex flex-col flex-1 items-center justify-between text-white font-poppins">
+				<View className="flex flex-col mt-20 items-center justify-center">
+					<Text className="text-white text-7xl font-bold mb-5">
+						EGGOR
+					</Text>
+					<Text className="text-white text-xl font-bold">
+						WHERE GREAT DINING,
+					</Text>
+					<Text className="text-white text-xl font-bold">
+						MEETS GREAT REWARDS
+					</Text>
+				</View>
+				<Button className="w-[300px] mb-10 active:bg-none">
+					<Link href="/login">
+						<Text>Get Started</Text>
+					</Link>
+				</Button>
 			</SafeAreaView>
 		</ImageBackground>
 	);
