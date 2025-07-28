@@ -25,7 +25,7 @@ export default function WelcomeScreen() {
 					</Text>
 				</View>
 				<Button className="w-[300px] mb-10 active:bg-none">
-					<Link href="/login">
+					<Link href="/email-register">
 						<Text>Get Started</Text>
 					</Link>
 				</Button>

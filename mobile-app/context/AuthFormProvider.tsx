@@ -2,6 +2,7 @@ import { createContext, useState } from 'react';
 
 export const AuthFormContext = createContext({
 	formData: {
+		name: '',
 		email: '',
 		password: '',
 	},
@@ -14,6 +15,7 @@ export const AuthFormProvider = ({
 	children: React.ReactNode;
 }) => {
 	const [formData, setFormData] = useState({
+		name: '',
 		email: '',
 		password: '',
 	});

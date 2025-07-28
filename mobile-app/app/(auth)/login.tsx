@@ -41,7 +41,7 @@ export default function LoginPage() {
 						<ChevronLeft size={20} />
 					</Link>
 				</Button>
-				<Text className="text-5xl text-black ml-5 font-playfair-semibold">
+				<Text className="text-6xl text-black ml-5 font-playfair-semibold">
 					Welcome back!
 				</Text>
 			</View>
