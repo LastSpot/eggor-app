@@ -1,4 +1,4 @@
-import { View, Text, SafeAreaView, RefreshControl } from 'react-native';
+import { View, SafeAreaView, RefreshControl } from 'react-native';
 import { useCallback, useState } from 'react';
 import Animated, {
 	useAnimatedScrollHandler,
@@ -6,6 +6,8 @@ import Animated, {
 	useAnimatedStyle,
 	interpolate,
 } from 'react-native-reanimated';
+import SearchBar from '@/components/home/SearchBar';
+import NearbyRestaurants from '@/components/home/NearbyRestaurants';
 
 export default function Home() {
 	const [refreshing, setRefreshing] = useState(false);
@@ -38,10 +40,10 @@ export default function Home() {
 	});
 
 	return (
-		<SafeAreaView className="flex-1 bg-white">
+		<SafeAreaView className="flex flex-col flex-1 items-center bg-white">
 			<Animated.ScrollView
 				style={scrollViewStyle}
-				className="flex-1 bg-white p-2"
+				className="flex-1 bg-white w-full"
 				contentContainerStyle={{ flexGrow: 1 }}
 				onScroll={scrollHandler}
 				scrollEventThrottle={16}
@@ -55,8 +57,9 @@ export default function Home() {
 					/>
 				}
 			>
-				<View className="flex-1 bg-white">
-					<Text>Hello</Text>
+				<View className="flex flex-col items-center gap-2">
+					<SearchBar />
+					<NearbyRestaurants />
 				</View>
 			</Animated.ScrollView>
 		</SafeAreaView>

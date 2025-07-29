@@ -46,10 +46,10 @@ export default function LoginPage() {
 						size="icon"
 						className="active:bg-transparent"
 					>
-						<ChevronLeft size={20} />
+						<ChevronLeft size={20} color="#ff2056" />
 					</Button>
 				</Link>
-				<Text className="text-6xl text-black ml-5 font-playfair-semibold">
+				<Text className="text-6xl text-[#ff2056] ml-5 font-playfair-semibold">
 					Welcome back!
 				</Text>
 			</View>
@@ -106,7 +106,7 @@ export default function LoginPage() {
 
 			<View className="gap-4 items-center">
 				<Button
-					className="w-[380px] mb-10 bg-gray-800 rounded-xl"
+					className="w-[380px] mb-10 bg-[#ff2056] rounded-xl"
 					size="lg"
 					onPress={handleLogin}
 					disabled={!isFormValid || loading}

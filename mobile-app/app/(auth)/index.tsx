@@ -7,10 +7,14 @@ import useAuth from '@/hooks/useAuth';
 const BackgroundImage = require('@/assets/img/fine-dining.jpeg');
 
 export default function WelcomeScreen() {
-	const { user } = useAuth();
+	const { user, initializing } = useAuth();
+
+	if (initializing) {
+		return null; // or a loading spinner
+	}
 
 	if (user) {
-		return <Redirect href="/home" />;
+		return <Redirect href="/(tabs)/home" />;
 	}
 
 	return (

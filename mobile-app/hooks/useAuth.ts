@@ -3,15 +3,6 @@ import { Session } from '@supabase/supabase-js';
 
 import { supabase } from '@/lib/supabase';
 
-/**
- * useAuth — minimal React hook that keeps Supabase session in sync.
- *
- * Returns:
- *  - user: the current signed-in user (or null)
- *  - session: the full Supabase session object
- *  - initializing: true while the first session lookup is pending
- *  - signOut(): helper that calls `supabase.auth.signOut()`
- */
 export default function useAuth() {
 	const [session, setSession] = useState<Session | null>(null);
 	const [initializing, setInitializing] = useState(true);
@@ -45,7 +36,7 @@ export default function useAuth() {
 
 	return {
 		user: session?.user ?? null,
-		session,
+		accessToken: session?.access_token ?? null,
 		initializing,
 		signOut,
 	};

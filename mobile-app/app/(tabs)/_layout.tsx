@@ -11,7 +11,16 @@ import {
 import Icon from '@/components/TabIcon';
 
 export default function ProtectedAppLayout() {
-	// Authenticated – render the real app stack
+	const { user, initializing } = useAuth();
+
+	if (initializing) {
+		return null; // or a loading spinner
+	}
+
+	if (!user) {
+		return <Redirect href="/" />;
+	}
+
 	return (
 		<Tabs
 			screenOptions={{

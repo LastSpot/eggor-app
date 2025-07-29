@@ -13,8 +13,17 @@ import {
 } from '@expo-google-fonts/playfair';
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
+import useAuth from '@/hooks/useAuth';
+
+SplashScreen.preventAutoHideAsync();
+
+SplashScreen.setOptions({
+	duration: 2000,
+	fade: true,
+});
 
 export default function RootLayout() {
+	const { initializing } = useAuth();
 	const [loaded, error] = useFonts({
 		Poppins_400Regular,
 		Poppins_500Medium,
@@ -28,7 +37,7 @@ export default function RootLayout() {
 		}
 	}, [loaded, error]);
 
-	if (!loaded && !error) {
+	if (!loaded || error || initializing) {
 		return null;
 	}
 

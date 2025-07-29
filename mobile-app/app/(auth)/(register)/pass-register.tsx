@@ -50,11 +50,11 @@ export default function PassRegister() {
 						size="icon"
 						className="active:bg-transparent"
 					>
-						<ChevronLeft size={20} />
+						<ChevronLeft size={20} color="#ff2056" />
 					</Button>
 				</Link>
 				<View className="flex flex-col">
-					<Text className="text-6xl text-black ml-5 font-playfair-semibold">
+					<Text className="text-6xl text-[#ff2056] ml-5 font-playfair-semibold">
 						Final step!
 					</Text>
 				</View>
@@ -130,7 +130,7 @@ export default function PassRegister() {
 			<View className="flex flex-col items-center justify-center mt-10">
 				<Button
 					size="lg"
-					className="w-[350px] mb-10 bg-gray-800 rounded-lg items-center justify-center"
+					className="w-[350px] mb-10 bg-[#ff2056] rounded-lg items-center justify-center"
 					onPress={handleRegister}
 					disabled={!isFormValid || loading}
 				>

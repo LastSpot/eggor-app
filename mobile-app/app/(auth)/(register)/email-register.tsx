@@ -24,11 +24,11 @@ export default function EmailRegister() {
 					className="active:bg-transparent"
 				>
 					<Link href="/">
-						<ChevronLeft size={20} />
+						<ChevronLeft size={20} color="#ff2056" />
 					</Link>
 				</Button>
 				<View className="flex flex-col">
-					<Text className="text-6xl text-black ml-5 font-playfair-semibold">
+					<Text className="text-6xl text-[#ff2056] ml-5 font-playfair-semibold">
 						Let&apos;s get started!
 					</Text>
 				</View>
@@ -69,7 +69,7 @@ export default function EmailRegister() {
 				<Link href="/pass-register" asChild>
 					<Button
 						size="lg"
-						className="w-[350px] mb-10 bg-gray-800 rounded-lg items-center justify-center"
+						className="w-[350px] mb-10 bg-[#ff2056] rounded-lg items-center justify-center"
 						disabled={!isFormValid}
 					>
 						<Text className="text-white font-poppins text-xl">
