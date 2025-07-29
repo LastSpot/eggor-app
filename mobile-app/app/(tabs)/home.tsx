@@ -1,5 +1,5 @@
 import { View, SafeAreaView, RefreshControl } from 'react-native';
-import { useCallback, useState } from 'react';
+import { useCallback, useState, useEffect } from 'react';
 import Animated, {
 	useAnimatedScrollHandler,
 	useSharedValue,
@@ -8,18 +8,51 @@ import Animated, {
 } from 'react-native-reanimated';
 import SearchBar from '@/components/home/SearchBar';
 import NearbyRestaurants from '@/components/home/NearbyRestaurants';
+import { getNearbyLocations } from '@/services/locations';
 
 export default function Home() {
 	const [refreshing, setRefreshing] = useState(false);
+	const [nearbyLocations, setNearbyLocations] = useState<any[]>([]);
+	const [isLoading, setIsLoading] = useState(true);
 	const scrollY = useSharedValue(0);
 
-	const onRefresh = useCallback(() => {
-		setRefreshing(true);
-		// Your refresh logic here
-		setTimeout(() => {
-			setRefreshing(false);
-		}, 2000);
+	const fetchNearbyLocations = useCallback(async (isRefresh = false) => {
+		try {
+			if (!isRefresh) {
+				setIsLoading(true);
+			}
+			const locations = await getNearbyLocations(['restaurant']);
+			setNearbyLocations(locations);
+
+			// Add a small delay to ensure smooth animation completion
+			if (isRefresh) {
+				await new Promise((resolve) => setTimeout(resolve, 500));
+			}
+		} catch (error) {
+			console.error('Error fetching nearby locations:', error);
+			// You might want to show a toast or error message here
+		} finally {
+			if (!isRefresh) {
+				setIsLoading(false);
+			}
+		}
 	}, []);
+
+	// Initial load
+	useEffect(() => {
+		fetchNearbyLocations(false);
+	}, [fetchNearbyLocations]);
+
+	const onRefresh = useCallback(async () => {
+		try {
+			setRefreshing(true);
+			await fetchNearbyLocations(true);
+		} catch (error) {
+			console.error('Error refreshing nearby locations:', error);
+		} finally {
+			setRefreshing(false);
+		}
+	}, [fetchNearbyLocations]);
 
 	const scrollHandler = useAnimatedScrollHandler({
 		onScroll: (event) => {
@@ -59,7 +92,10 @@ export default function Home() {
 			>
 				<View className="flex flex-col items-center gap-2">
 					<SearchBar />
-					<NearbyRestaurants />
+					<NearbyRestaurants
+						locations={nearbyLocations}
+						isLoading={isLoading}
+					/>
 				</View>
 			</Animated.ScrollView>
 		</SafeAreaView>
