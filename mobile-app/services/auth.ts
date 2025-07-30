@@ -6,7 +6,7 @@ export async function emailRegister(
 	email: string,
 	password: string
 ) {
-	const { error } = await supabase.auth.signUp({
+	const { data, error } = await supabase.auth.signUp({
 		email,
 		password,
 		options: {
@@ -18,6 +18,10 @@ export async function emailRegister(
 	if (error) {
 		throw error;
 	}
+	await supabase.from('balance').insert({
+		user_id: data.user?.id,
+		balance: 0,
+	});
 }
 
 export async function emailLogin(email: string, password: string) {

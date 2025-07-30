@@ -20,7 +20,7 @@
 				"android.permission.FOREGROUND_SERVICE"
 			],
 			"adaptiveIcon": {
-				"foregroundImage": "./assets/images/adaptive-icon.png",
+				"foregroundImage": "./assets/img/EGGOR-FULL-LOGO-BG-TRANSPARENT.png",
 				"backgroundColor": "#fef2f2"
 			},
 			"edgeToEdgeEnabled": true,
@@ -54,7 +54,9 @@
 				{
 					"fonts": [
 						"./assets/fonts/SpaceMono-Regular.ttf",
-						"./assets/fonts/Fredoka-VariableFont_wdth,wght.ttf"
+						"./assets/fonts/Fredoka-VariableFont_wdth,wght.ttf",
+						"./assets/fonts/Playfair-VariableFont_opsz,wdth,wght.ttf",
+						"./assets/fonts/Poppins-Regular.ttf"
 					],
 					"ios": {
 						"fonts": [

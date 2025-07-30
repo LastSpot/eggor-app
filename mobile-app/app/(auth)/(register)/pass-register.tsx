@@ -21,6 +21,7 @@ export default function PassRegister() {
 		formData.password === confirmPassword;
 
 	const handleRegister = async () => {
+		console.log(formData);
 		try {
 			setLoading(true);
 			await emailRegister(
