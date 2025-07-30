@@ -45,11 +45,16 @@ export default function ProtectedAppLayout() {
 				}}
 			/>
 			<Tabs.Screen
-				name="location/index"
+				name="search"
 				options={{
 					title: 'SEARCH',
-					tabBarIcon: ({ color }) => (
-						<EvilIcons size={30} name="search" color={color} />
+					tabBarIcon: ({ color, focused }) => (
+						<View className="relative">
+							<EvilIcons size={30} name="search" color={color} />
+							{focused && (
+								<View className="absolute top-1.5 left-2.5 w-3 h-3 bg-[#ff2056] rounded-full" />
+							)}
+						</View>
 					),
 				}}
 			/>
