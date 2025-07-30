@@ -1,18 +1,32 @@
 import { View, Modal, Pressable } from 'react-native';
-import { useCallback, useState } from 'react';
+import { useCallback, useState, useEffect } from 'react';
 import RestaurantModalContent from './RestaurantModalContent';
 import { ChevronDown, Share, Heart } from 'lucide-react-native';
 import { Button } from '@/components/ui/button';
 import RestaurantDisplayCard from './RestaurantDisplayCard';
+import { insertCheckin, recentlyCheckedIn } from '@/services/check-in';
+import useAuth from '@/hooks/useAuth';
 
 export default function RestaurantModal({ restaurant }: { restaurant: any }) {
+	const { user } = useAuth();
 	const [isModalVisible, setIsModalVisible] = useState(false);
 	const [isFavorite, setIsFavorite] = useState(false);
 	const [isCheckedIn, setIsCheckedIn] = useState(false);
 
+	useEffect(() => {
+		const checkIfRecentlyCheckedIn = async () => {
+			const isCheckedIn = await recentlyCheckedIn(restaurant.id);
+			setIsCheckedIn(isCheckedIn);
+		};
+		checkIfRecentlyCheckedIn();
+	}, [restaurant.id]);
+
 	const handleCheckIn = useCallback(() => {
-		setIsCheckedIn(true);
-	}, []);
+		if (user?.id) {
+			insertCheckin(user.id, restaurant.id);
+			setIsCheckedIn(true);
+		}
+	}, [user?.id, restaurant.id]);
 
 	return (
 		<View className="flex-1 bg-white">

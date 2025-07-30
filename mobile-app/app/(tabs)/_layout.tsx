@@ -58,7 +58,7 @@ export default function ProtectedAppLayout() {
 					),
 				}}
 			/>
-			<Tabs.Screen
+			{/* <Tabs.Screen
 				name="check-in"
 				options={{
 					title: 'Check in',
@@ -73,7 +73,7 @@ export default function ProtectedAppLayout() {
 					),
 					href: null,
 				}}
-			/>
+			/> */}
 			<Tabs.Screen
 				name="wallet"
 				options={{
