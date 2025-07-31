@@ -48,7 +48,7 @@ export default function SearchBar() {
 			if (text.trim()) {
 				router.setParams({ query: text });
 			} else {
-				router.setParams({ query: undefined });
+				router.setParams({ query: '' });
 			}
 		}, 300);
 	};
@@ -76,7 +76,7 @@ export default function SearchBar() {
 				autoComplete="off"
 				onChangeText={handleSearchChange}
 			/>
-			<Funnel size={20} color="black" />
+			{/* <Funnel size={20} color="black" /> */}
 		</View>
 	);
 }

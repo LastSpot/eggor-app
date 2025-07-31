@@ -8,10 +8,12 @@ export default function RestaurantDisplayCard({
 	restaurant,
 	isCheckedIn,
 	handleCheckIn,
+	isLoading,
 }: {
 	restaurant: any;
 	isCheckedIn: boolean;
 	handleCheckIn: () => void;
+	isLoading: boolean;
 }) {
 	return (
 		<View
@@ -108,6 +110,7 @@ export default function RestaurantDisplayCard({
 					<Button
 						className="bg-[#ff2056] rounded-full py-3 items-center"
 						onPress={handleCheckIn}
+						disabled={isLoading}
 					>
 						<Text className="text-white font-semibold">
 							CHECK IN

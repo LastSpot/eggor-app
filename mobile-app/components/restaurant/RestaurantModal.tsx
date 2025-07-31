@@ -33,6 +33,7 @@ export default function RestaurantModal({
 	const [isModalVisible, setIsModalVisible] = useState(visible);
 	const [isFavorite, setIsFavorite] = useState(false);
 	const [isCheckedIn, setIsCheckedIn] = useState(false);
+	const [isLoading, setIsLoading] = useState(false);
 
 	// Keep internal state in sync with external control
 	useEffect(() => {
@@ -41,8 +42,15 @@ export default function RestaurantModal({
 
 	useEffect(() => {
 		const checkIfRecentlyCheckedIn = async () => {
-			const isCheckedIn = await recentlyCheckedIn(restaurant.id);
-			setIsCheckedIn(isCheckedIn);
+			try {
+				setIsLoading(true);
+				const isCheckedIn = await recentlyCheckedIn(restaurant.id);
+				setIsCheckedIn(isCheckedIn);
+			} catch (error) {
+				console.error('Error checking if recently checked in', error);
+			} finally {
+				setIsLoading(false);
+			}
 		};
 		checkIfRecentlyCheckedIn();
 	}, [restaurant.id]);
@@ -112,6 +120,7 @@ export default function RestaurantModal({
 					restaurant={restaurant}
 					isCheckedIn={isCheckedIn}
 					handleCheckIn={handleCheckIn}
+					isLoading={isLoading}
 				/>
 			</Modal>
 
@@ -122,6 +131,7 @@ export default function RestaurantModal({
 						restaurant={restaurant}
 						isCheckedIn={isCheckedIn}
 						handleCheckIn={handleCheckIn}
+						isLoading={isLoading}
 					/>
 				</Pressable>
 			)}

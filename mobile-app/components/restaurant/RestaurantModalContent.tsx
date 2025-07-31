@@ -41,10 +41,12 @@ export default function RestaurantModalContent({
 	restaurant,
 	isCheckedIn,
 	handleCheckIn,
+	isLoading,
 }: {
 	restaurant: any;
 	isCheckedIn: boolean;
 	handleCheckIn: () => void;
+	isLoading: boolean;
 }) {
 	const scrollViewRef = useRef<ScrollView>(null);
 	const [currentIndex, setCurrentIndex] = useState(0);
@@ -369,7 +371,7 @@ export default function RestaurantModalContent({
 				<Button
 					onPress={handleCheckIn}
 					className="flex flex-row gap-5 w-[80%] bg-[#ff2056] rounded-full mb-8"
-					disabled={isCheckedIn}
+					disabled={isCheckedIn || isLoading}
 				>
 					<EggFried size={16} color="white" />
 					{isCheckedIn ? (

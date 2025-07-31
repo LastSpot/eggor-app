@@ -13,20 +13,25 @@ export const insertCheckin = async (user_id: string, location_id: string) => {
 export const recentlyCheckedIn = async (location_id: string) => {
 	const { data, error } = await supabase
 		.from('check-in')
-		.select('*')
+		.select('checked_in_at') // only fetch the timestamp
 		.eq('location_id', location_id)
 		.order('checked_in_at', { ascending: false })
-		.single();
+		.limit(1)
+		.maybeSingle();
+
 	if (error) {
 		throw error;
 	}
+
+	// If no check-in record exists, the user hasn't checked in recently.
+	if (!data) {
+		return false;
+	}
+
 	const currentTime = new Date();
 	const checkedInTime = new Date(data.checked_in_at);
 	const timeDifference = currentTime.getTime() - checkedInTime.getTime();
 	const sixHoursInMs = 6 * 60 * 60 * 1000; // 6 hours in milliseconds
 
-	if (timeDifference <= sixHoursInMs) {
-		return true;
-	}
-	return false;
+	return timeDifference <= sixHoursInMs;
 };
