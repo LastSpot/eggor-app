@@ -21,9 +21,12 @@ export default function MapPoints({ locations }: { locations: any[] }) {
 				/>
 			)}
 
-			{locations.map((loc, index) => {
-				const id = `marker-${loc.id || index}`;
-				const coord: [number, number] = [loc.longitude, loc.latitude];
+			{locations.map((location, index) => {
+				const id = `marker-${location.id || index}`;
+				const coord: [number, number] = [
+					location.longitude,
+					location.latitude,
+				];
 
 				return (
 					<MarkerView
@@ -32,9 +35,12 @@ export default function MapPoints({ locations }: { locations: any[] }) {
 						coordinate={coord}
 						allowOverlapWithPuck
 					>
-						<Pressable onPress={() => setSelected(loc)}>
-							<View className="bg-[#ff2056] rounded-full px-2 py-1">
+						<Pressable onPress={() => setSelected(location)}>
+							<View className="bg-[#ff2056] rounded-full p-2 items-center justify-center">
 								<Text className="text-white text-xs font-bold">
+									{location.name}
+								</Text>
+								<Text className="text-white font-bold">
 									10%
 								</Text>
 							</View>

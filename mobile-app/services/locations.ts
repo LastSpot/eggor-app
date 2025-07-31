@@ -54,7 +54,7 @@ export async function getNearbyLocations(categories: string[]) {
 export async function searchLocations(query: string) {
 	const { data, error } = await supabase.rpc('search_locations', {
 		p_query: query,
-		p_similarity_threshold: 0.3,
+		p_similarity_threshold: 0.2,
 	});
 	if (error) {
 		console.error('Search locations error:', error);
