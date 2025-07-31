@@ -10,6 +10,17 @@ export default function MapPoints({ locations }: { locations: any[] }) {
 
 	return (
 		<>
+			{/* Render the restaurant modal when a marker is selected */}
+			{selected && (
+				<RestaurantModal
+					restaurant={selected}
+					visible={true}
+					hideCard
+					onClose={() => setSelected(null)}
+					key={`modal-${selected.id}`}
+				/>
+			)}
+
 			{locations.map((loc, index) => {
 				const id = `marker-${loc.id || index}`;
 				const coord: [number, number] = [loc.longitude, loc.latitude];

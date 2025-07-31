@@ -7,11 +7,37 @@ import RestaurantDisplayCard from './RestaurantDisplayCard';
 import { insertCheckin, recentlyCheckedIn } from '@/services/check-in';
 import useAuth from '@/hooks/useAuth';
 
-export default function RestaurantModal({ restaurant }: { restaurant: any }) {
+interface RestaurantModalProps {
+	restaurant: any;
+	/**
+	 * Control the modal visibility from outside. If omitted, the component will manage its own state.
+	 */
+	visible?: boolean;
+	/**
+	 * Callback invoked when the modal is dismissed by the user (Chevron button or system close gesture).
+	 */
+	onClose?: () => void;
+	/**
+	 * When true, the restaurant card that normally triggers the modal is hidden. Useful when you want to open the modal programmatically (e.g. from a map marker).
+	 */
+	hideCard?: boolean;
+}
+
+export default function RestaurantModal({
+	restaurant,
+	visible = false,
+	onClose,
+	hideCard = false,
+}: RestaurantModalProps) {
 	const { user } = useAuth();
-	const [isModalVisible, setIsModalVisible] = useState(false);
+	const [isModalVisible, setIsModalVisible] = useState(visible);
 	const [isFavorite, setIsFavorite] = useState(false);
 	const [isCheckedIn, setIsCheckedIn] = useState(false);
+
+	// Keep internal state in sync with external control
+	useEffect(() => {
+		setIsModalVisible(visible);
+	}, [visible]);
 
 	useEffect(() => {
 		const checkIfRecentlyCheckedIn = async () => {
@@ -28,6 +54,11 @@ export default function RestaurantModal({ restaurant }: { restaurant: any }) {
 		}
 	}, [user?.id, restaurant.id]);
 
+	const closeModal = () => {
+		setIsModalVisible(false);
+		onClose?.();
+	};
+
 	return (
 		<View className="flex-1 bg-white">
 			<Modal
@@ -35,14 +66,14 @@ export default function RestaurantModal({ restaurant }: { restaurant: any }) {
 				transparent={false}
 				visible={isModalVisible}
 				presentationStyle="pageSheet"
-				onRequestClose={() => setIsModalVisible(false)}
+				onRequestClose={closeModal}
 			>
 				<View className="absolute flex-row justify-between mt-6 px-4 z-10 gap-4 w-full">
 					<Button
 						variant="ghost"
 						size="icon"
 						className="bg-white rounded-full shadow-sm"
-						onPress={() => setIsModalVisible(false)}
+						onPress={closeModal}
 					>
 						<ChevronDown size={14} color="black" />
 					</Button>
@@ -84,13 +115,16 @@ export default function RestaurantModal({ restaurant }: { restaurant: any }) {
 				/>
 			</Modal>
 
-			<Pressable onPress={() => setIsModalVisible(true)}>
-				<RestaurantDisplayCard
-					restaurant={restaurant}
-					isCheckedIn={isCheckedIn}
-					handleCheckIn={handleCheckIn}
-				/>
-			</Pressable>
+			{/* When hideCard is true, we omit the card that normally triggers the modal */}
+			{!hideCard && (
+				<Pressable onPress={() => setIsModalVisible(true)}>
+					<RestaurantDisplayCard
+						restaurant={restaurant}
+						isCheckedIn={isCheckedIn}
+						handleCheckIn={handleCheckIn}
+					/>
+				</Pressable>
+			)}
 		</View>
 	);
 }
