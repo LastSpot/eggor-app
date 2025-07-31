@@ -26,41 +26,6 @@ export async function getLocations() {
 	return data;
 }
 
-export async function getLocationById(
-	id: string
-): Promise<DisplayLocation | null> {
-	try {
-		const { data, error } = await supabase
-			.from('locations')
-			.select('*')
-			.eq('id', id)
-			.single();
-
-		if (error) {
-			console.error('Error fetching location by ID:', error);
-			throw error;
-		}
-
-		if (!data) {
-			throw new Error('Location not found');
-		}
-
-		// Map to DisplayLocation type
-		return {
-			id: data.id.toString(),
-			name: data.name,
-			address: data.address,
-			location_type: data.type,
-			location_tags: data.tags,
-			logo_url: data.logo_url,
-			cashback_rate: data.cashback_rate,
-		};
-	} catch (error) {
-		console.error('Error in getLocationById:', error);
-		throw error;
-	}
-}
-
 export async function getNearbyLocations(categories: string[]) {
 	const { latitude, longitude } = {
 		latitude: 42.34491,
@@ -87,29 +52,15 @@ export async function getNearbyLocations(categories: string[]) {
 }
 
 export async function searchLocations(query: string) {
-	// const start = performance.now();
-
 	const { data, error } = await supabase.rpc('search_locations', {
-		p_search_term: query,
+		p_query: query,
 		p_similarity_threshold: 0.3,
 	});
 	if (error) {
 		console.error('Search locations error:', error);
 		throw error;
 	}
-
-	// Map database response to DisplayLocation type (only id, name, address)
-	const mappedLocations: DisplayLocation[] = data.map((location: any) => ({
-		id: location.id.toString(),
-		name: location.name,
-		address: location.address,
-		location_type: location.type,
-		location_tags: location.tags,
-		logo_url: location.logo_url,
-		cashback_rate: location.cashback_rate,
-	}));
-
-	return mappedLocations;
+	return data;
 }
 
 export async function checkIn() {

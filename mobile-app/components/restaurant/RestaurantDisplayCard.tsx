@@ -2,7 +2,6 @@ import { View } from 'react-native';
 import { Image } from 'expo-image';
 import { Button } from '@/components/ui/button';
 import { capitalizeFirstLetter } from '@/lib/utils';
-import { useState } from 'react';
 import { Text } from '@/components/ui/text';
 
 export default function RestaurantDisplayCard({

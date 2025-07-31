@@ -63,7 +63,10 @@ export default function SearchBar() {
 	}, []);
 
 	return (
-		<View className="flex flex-row items-center bg-white border-0 shadow-sm rounded-full text-black px-4 py-1 mt-2 justify-between mx-3">
+		<View
+			className="flex flex-row items-center bg-white border-0 shadow-sm rounded-full text-black px-4 py-1 mt-2 justify-between mx-3"
+			pointerEvents="auto"
+		>
 			<Search size={20} color="black" />
 			<Input
 				placeholder='Try "Chinese" or "Pizza"'

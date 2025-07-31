@@ -8,9 +8,15 @@
 		"scheme": "eggor",
 		"userInterfaceStyle": "automatic",
 		"newArchEnabled": true,
+		"splash": {
+			"image": "./assets/img/EGGOR-ICON-BG-TRANSPARENT.png",
+			"imageWidth": 200,
+			"resizeMode": "contain",
+			"backgroundColor": "#ff2056"
+		},
 		"ios": {
 			"supportsTablet": true,
-			"bundleIdentifier": "com.eggorapp.eggor"
+			"bundleIdentifier": "app.eggor.eggor"
 		},
 		"android": {
 			"versionCode": 1,
@@ -24,7 +30,7 @@
 				"backgroundColor": "#fef2f2"
 			},
 			"edgeToEdgeEnabled": true,
-			"package": "com.eggorapp.eggor"
+			"package": "app.eggor.eggor"
 		},
 		"web": {
 			"bundler": "metro",
@@ -39,14 +45,14 @@
 					"image": "./assets/img/EGGOR-ICON-BG-TRANSPARENT.png",
 					"imageWidth": 200,
 					"resizeMode": "contain",
-					"backgroundColor": "#fef2f2"
+					"backgroundColor": "#ff2056"
 				}
 			],
 			[
 				"expo-location",
 				{
 					"locationAlwaysAndWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location.",
-					"locationWhenInUsePermission": "Allow $(PRODUCT_NAME) to access your location only while you are using the app."
+					"locationWhenInUsePermission": "Show current location on map."
 				}
 			],
 			[
@@ -64,6 +70,13 @@
 							"./assets/fonts/Fredoka-VariableFont_wdth,wght.ttf"
 						]
 					}
+				}
+			],
+			[
+				"@rnmapbox/maps",
+				{
+					"RNMapboxMapsVersion": "11.13.4",
+					"RNMapboxMapsDownloadToken": "sk.eyJ1IjoibGF6eWRlYnQiLCJhIjoiY21kcmp2Y2I5MGk3aTJqb2N4a3A0azBiYyJ9.z0Seo1cQcY10t9anJBIAUA"
 				}
 			]
 		],

@@ -11,9 +11,11 @@
 		388684592AD84447B9902E84 /* SpaceMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2993D048BB664D68B39EBA25 /* SpaceMono-Regular.ttf */; };
 		3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */; };
 		B1E3C02B8D738400565A7F4C /* libPods-Eggor.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 88AF5F75230A63B6A9625E45 /* libPods-Eggor.a */; };
+		B96E1FC456E0454B96AE91D7 /* Poppins-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 637A633484A04DF9A678AF4B /* Poppins-Regular.ttf */; };
 		BB2F792D24A3F905000567C9 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
 		BFD4109D70B8FE0D236BACCC /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6F836B0D9E0ACAD88C97CD /* ExpoModulesProvider.swift */; };
 		C0A9FC9D80B34501ACD3C439 /* Fredoka-VariableFont_wdth,wght.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3A06EC7833B4400EA1592D44 /* Fredoka-VariableFont_wdth,wght.ttf */; };
+		CB4CE07CC77D4862B1BD0AEE /* Playfair-VariableFont_opsz,wdth,wght.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 457F8C6A79FF479AB70FE8CB /* Playfair-VariableFont_opsz,wdth,wght.ttf */; };
 		D4DE13A32384E3EC013E1753 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5A09B117035A864DCC0EB242 /* PrivacyInfo.xcprivacy */; };
 		F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748412D0307B40044C1D9 /* AppDelegate.swift */; };
 /* End PBXBuildFile section */
@@ -25,7 +27,9 @@
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = Eggor/Info.plist; sourceTree = "<group>"; };
 		2993D048BB664D68B39EBA25 /* SpaceMono-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "SpaceMono-Regular.ttf"; path = "../assets/fonts/SpaceMono-Regular.ttf"; sourceTree = "<group>"; };
 		3A06EC7833B4400EA1592D44 /* Fredoka-VariableFont_wdth,wght.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Fredoka-VariableFont_wdth,wght.ttf"; path = "../assets/fonts/Fredoka-VariableFont_wdth,wght.ttf"; sourceTree = "<group>"; };
+		457F8C6A79FF479AB70FE8CB /* Playfair-VariableFont_opsz,wdth,wght.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Playfair-VariableFont_opsz,wdth,wght.ttf"; path = "../assets/fonts/Playfair-VariableFont_opsz,wdth,wght.ttf"; sourceTree = "<group>"; };
 		5A09B117035A864DCC0EB242 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = Eggor/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		637A633484A04DF9A678AF4B /* Poppins-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Regular.ttf"; path = "../assets/fonts/Poppins-Regular.ttf"; sourceTree = "<group>"; };
 		88AF5F75230A63B6A9625E45 /* libPods-Eggor.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Eggor.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		8A6F836B0D9E0ACAD88C97CD /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-Eggor/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = Eggor/SplashScreen.storyboard; sourceTree = "<group>"; };
@@ -102,6 +106,8 @@
 			children = (
 				2993D048BB664D68B39EBA25 /* SpaceMono-Regular.ttf */,
 				3A06EC7833B4400EA1592D44 /* Fredoka-VariableFont_wdth,wght.ttf */,
+				457F8C6A79FF479AB70FE8CB /* Playfair-VariableFont_opsz,wdth,wght.ttf */,
+				637A633484A04DF9A678AF4B /* Poppins-Regular.ttf */,
 			);
 			name = Resources;
 			path = "";
@@ -214,6 +220,8 @@
 				388684592AD84447B9902E84 /* SpaceMono-Regular.ttf in Resources */,
 				C0A9FC9D80B34501ACD3C439 /* Fredoka-VariableFont_wdth,wght.ttf in Resources */,
 				D4DE13A32384E3EC013E1753 /* PrivacyInfo.xcprivacy in Resources */,
+				CB4CE07CC77D4862B1BD0AEE /* Playfair-VariableFont_opsz,wdth,wght.ttf in Resources */,
+				B96E1FC456E0454B96AE91D7 /* Poppins-Regular.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -327,12 +335,20 @@
 			);
 			inputPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Eggor/Pods-Eggor-frameworks.sh",
+				"${BUILT_PRODUCTS_DIR}/MapboxMaps/MapboxMaps.framework",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/MapboxCommon/MapboxCommon.framework/MapboxCommon",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/MapboxCoreMaps/MapboxCoreMaps.framework/MapboxCoreMaps",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/Plaid/LinkKit.framework/LinkKit",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/Turf/Turf.framework/Turf",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/hermes-engine/Pre-built/hermes.framework/hermes",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputPaths = (
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MapboxMaps.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MapboxCommon.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MapboxCoreMaps.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/LinkKit.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Turf.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/hermes.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -381,7 +397,7 @@
 					"-lc++",
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
-				PRODUCT_BUNDLE_IDENTIFIER = com.eggorapp.eggor;
+				PRODUCT_BUNDLE_IDENTIFIER = app.eggor.eggor;
 				PRODUCT_NAME = Eggor;
 				SWIFT_OBJC_BRIDGING_HEADER = "Eggor/Eggor-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -412,7 +428,7 @@
 					"-lc++",
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
-				PRODUCT_BUNDLE_IDENTIFIER = com.eggorapp.eggor;
+				PRODUCT_BUNDLE_IDENTIFIER = app.eggor.eggor;
 				PRODUCT_NAME = Eggor;
 				SWIFT_OBJC_BRIDGING_HEADER = "Eggor/Eggor-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;

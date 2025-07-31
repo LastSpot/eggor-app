@@ -1,4 +1,4 @@
-package com.eggorapp.eggor
+package app.eggor.eggor
 import expo.modules.splashscreen.SplashScreenManager
 
 import android.os.Build

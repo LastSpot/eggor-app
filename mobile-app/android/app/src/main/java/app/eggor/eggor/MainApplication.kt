@@ -1,4 +1,4 @@
-package com.eggorapp.eggor
+package app.eggor.eggor
 import com.facebook.react.common.assets.ReactFontManager
 
 import android.app.Application
