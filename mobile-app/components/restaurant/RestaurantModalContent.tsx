@@ -21,6 +21,8 @@ import {
 } from 'lucide-react-native';
 import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
+import RestaurantAtmosphereSkeleton from './RestaurantAtmosphereSkeleton';
+import ImageError from '@/components/image/ImageError';
 
 const foods_images = [
 	'https://thebestchefawards.com/wp-content/uploads/2024/01/Snapinsta.app_147087835_769794590306535_869375657532267990_n_1080-1024x1024.jpg',
@@ -50,6 +52,18 @@ export default function RestaurantModalContent({
 }) {
 	const scrollViewRef = useRef<ScrollView>(null);
 	const [currentIndex, setCurrentIndex] = useState(0);
+	const [foodImageLoading, setFoodImageLoading] = useState(
+		foods_images.map(() => true)
+	);
+	const [atmosphereImageLoading, setAtmosphereImageLoading] = useState(
+		atmosphere_images.map(() => true)
+	);
+	const [foodImageError, setFoodImageError] = useState(
+		foods_images.map(() => false)
+	);
+	const [atmosphereImageError, setAtmosphereImageError] = useState(
+		atmosphere_images.map(() => false)
+	);
 
 	useEffect(() => {
 		const interval = setInterval(() => {
@@ -167,16 +181,59 @@ export default function RestaurantModalContent({
 					onMomentumScrollEnd={handleScroll}
 				>
 					{foods_images.map((image, index) => (
-						<Image
+						<View
 							key={index}
-							source={image}
 							style={{
 								width: screenWidth,
 								height: 250,
 							}}
-							contentFit="cover"
-							transition={300}
-						/>
+						>
+							{foodImageError[index] ? (
+								<ImageError />
+							) : (
+								<>
+									{foodImageLoading[index] && (
+										<RestaurantAtmosphereSkeleton
+											width={screenWidth}
+											height={250}
+										/>
+									)}
+									<Image
+										source={image}
+										style={{
+											width: screenWidth,
+											height: 250,
+										}}
+										contentFit="cover"
+										transition={300}
+										onLoad={() => {
+											const newLoadingState = [
+												...foodImageLoading,
+											];
+											newLoadingState[index] = false;
+											setFoodImageLoading(
+												newLoadingState
+											);
+										}}
+										onError={() => {
+											const newLoadingState = [
+												...foodImageLoading,
+											];
+											newLoadingState[index] = false;
+											setFoodImageLoading(
+												newLoadingState
+											);
+
+											const newErrorState = [
+												...foodImageError,
+											];
+											newErrorState[index] = true;
+											setFoodImageError(newErrorState);
+										}}
+									/>
+								</>
+							)}
+						</View>
 					))}
 				</ScrollView>
 				{/* Dots indicator */}
@@ -283,17 +340,64 @@ export default function RestaurantModalContent({
 						className="rounded-lg overflow-hidden"
 					>
 						{atmosphere_images.map((image, index) => (
-							<Image
+							<View
 								key={index}
-								source={image}
-								contentFit="cover"
 								style={{
 									width: 250,
 									height: 200,
 									marginRight: 2,
-									borderRadius: 4,
 								}}
-							/>
+							>
+								{atmosphereImageError[index] ? (
+									<ImageError />
+								) : (
+									<>
+										{atmosphereImageLoading[index] && (
+											<RestaurantAtmosphereSkeleton
+												width={250}
+												height={200}
+												borderRadius={4}
+											/>
+										)}
+										<Image
+											source={image}
+											contentFit="cover"
+											style={{
+												width: 250,
+												height: 200,
+												marginRight: 2,
+												borderRadius: 4,
+											}}
+											onLoad={() => {
+												const newLoadingState = [
+													...atmosphereImageLoading,
+												];
+												newLoadingState[index] = false;
+												setAtmosphereImageLoading(
+													newLoadingState
+												);
+											}}
+											onError={() => {
+												const newLoadingState = [
+													...atmosphereImageLoading,
+												];
+												newLoadingState[index] = false;
+												setAtmosphereImageLoading(
+													newLoadingState
+												);
+
+												const newErrorState = [
+													...atmosphereImageError,
+												];
+												newErrorState[index] = true;
+												setAtmosphereImageError(
+													newErrorState
+												);
+											}}
+										/>
+									</>
+								)}
+							</View>
 						))}
 					</ScrollView>
 				</View>

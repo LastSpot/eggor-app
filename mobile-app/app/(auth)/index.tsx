@@ -35,7 +35,7 @@ export default function WelcomeScreen() {
 						MEETS GREAT REWARDS
 					</Text>
 				</View>
-				<Link href="/login" asChild>
+				<Link href="/email-register" asChild>
 					<Button className="w-[300px] mb-10 active:bg-none">
 						<Text>Get Started</Text>
 					</Button>

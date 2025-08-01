@@ -16,7 +16,10 @@
 		},
 		"ios": {
 			"supportsTablet": true,
-			"bundleIdentifier": "app.eggor.eggor"
+			"bundleIdentifier": "app.eggor.eggor",
+			"infoPlist": {
+				"NSLocationWhenInUseUsageDescription": "We need your location to show you on the map and find nearby places."
+			}
 		},
 		"android": {
 			"versionCode": 1,
@@ -52,7 +55,7 @@
 				"expo-location",
 				{
 					"locationAlwaysAndWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location.",
-					"locationWhenInUsePermission": "Show current location on map."
+					"locationWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location."
 				}
 			],
 			[

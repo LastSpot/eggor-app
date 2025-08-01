@@ -169,7 +169,6 @@ function TabsLayout() {
 					appState.current.match(/inactive|background/) &&
 					nextAppState === 'active'
 				) {
-					console.log('App has come to the foreground!');
 					const status = await checkPermissions();
 					if (status === Location.PermissionStatus.UNDETERMINED) {
 						await requestPermissions();
