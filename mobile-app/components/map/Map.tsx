@@ -21,18 +21,17 @@ const defaultLocation = {
 };
 
 export default function Map({ locations }: { locations: any[] }) {
-	const [userLocation, setUserLocation] = useState<[number, number] | null>([
-		defaultLocation.longitude,
-		defaultLocation.latitude,
-	]);
+	const [userLocation, setUserLocation] = useState<[number, number] | null>(
+		null
+	);
 	const [mapReady, setMapReady] = useState(false);
 	const cameraRef = useRef<Camera>(null);
 	const hasCenteredRef = useRef(false);
 	const { width, height } = useWindowDimensions();
-	const [zoomLevel, setZoomLevel] = useState(10);
+	const [zoomLevel, setZoomLevel] = useState(12);
 
 	useEffect(() => {
-		setZoomLevel(userLocation ? 14 : 10);
+		setZoomLevel(userLocation ? 14 : 12);
 	}, [userLocation]);
 
 	const centerOnUserLocation = useCallback(() => {
@@ -87,6 +86,13 @@ export default function Map({ locations }: { locations: any[] }) {
 				>
 					<Camera
 						ref={cameraRef}
+						defaultSettings={{
+							centerCoordinate: [
+								defaultLocation.longitude,
+								defaultLocation.latitude,
+							],
+							zoomLevel: 10,
+						}}
 						zoomLevel={zoomLevel}
 						animationMode="flyTo"
 						animationDuration={1000}

@@ -1,8 +1,15 @@
 import { supabase } from '@/lib/supabase';
 import * as Location from 'expo-location';
-import { DisplayLocation } from '@/types/Location';
 
 async function getUserLocation() {
+	const { status } = await Location.requestForegroundPermissionsAsync();
+	if (status !== 'granted') {
+		return {
+			latitude: null,
+			longitude: null,
+		};
+	}
+
 	try {
 		const userLocation = await Location.getCurrentPositionAsync({
 			accuracy: Location.Accuracy.Balanced,
@@ -13,8 +20,11 @@ async function getUserLocation() {
 			longitude: userLocation.coords.longitude,
 		};
 	} catch (error) {
-		console.error('❌ Error getting user location:', error);
-		throw error;
+		console.error('Error getting user location:', error);
+		return {
+			latitude: null,
+			longitude: null,
+		};
 	}
 }
 
@@ -27,10 +37,11 @@ export async function getLocations() {
 }
 
 export async function getNearbyLocations(categories: string[]) {
-	const { latitude, longitude } = {
-		latitude: 42.34491,
-		longitude: -71.09723,
-	};
+	const { latitude, longitude } = await getUserLocation();
+
+	if (!latitude || !longitude) {
+		return [];
+	}
 
 	const { data, error } = await supabase.rpc('get_nearby_locations', {
 		p_lat: latitude,

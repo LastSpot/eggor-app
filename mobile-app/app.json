@@ -12,7 +12,7 @@
 			"image": "./assets/img/EGGOR-ICON-BG-TRANSPARENT.png",
 			"imageWidth": 200,
 			"resizeMode": "contain",
-			"backgroundColor": "#ff2056"
+			"backgroundColor": "#eb445e"
 		},
 		"ios": {
 			"supportsTablet": true,

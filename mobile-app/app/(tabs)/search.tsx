@@ -1,6 +1,6 @@
 import { View, TouchableOpacity } from 'react-native';
 import SearchBar from '@/components/search/SearchBar';
-import Map from '@/components/search/Map';
+import Map from '@/components/map/Map';
 import { useEffect, useState } from 'react';
 import { Map as MapIcon, LayoutList } from 'lucide-react-native';
 import { searchLocations } from '@/services/locations';

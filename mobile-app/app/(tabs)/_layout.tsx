@@ -1,7 +1,14 @@
-import { Tabs, Redirect } from 'expo-router';
-import React from 'react';
+import { Tabs, Redirect, useNavigation, useRouter } from 'expo-router';
+import React, { useEffect, useRef } from 'react';
 import useAuth from '@/hooks/useAuth';
-import { View } from 'react-native';
+import {
+	View,
+	TouchableOpacity,
+	Pressable,
+	AppState,
+	Linking,
+	Alert,
+} from 'react-native';
 import {
 	Ionicons,
 	Octicons,
@@ -9,18 +16,189 @@ import {
 	EvilIcons,
 } from '@expo/vector-icons';
 import Icon from '@/components/TabIcon';
+import {
+	createDrawerNavigator,
+	DrawerContentScrollView,
+	DrawerItem,
+	DrawerContentComponentProps,
+} from '@react-navigation/drawer';
+import { DrawerActions } from '@react-navigation/native';
+import { Text } from '@/components/ui/text';
+import { capitalizeFirstLetter } from '@/lib/utils';
+import * as WebBrowser from 'expo-web-browser';
+import { Separator } from '@/components/ui/separator';
+import { signOut } from '@/services/auth';
+import { useLocation } from '@/hooks/useLocation';
+import * as Location from 'expo-location';
 
-export default function ProtectedAppLayout() {
-	const { user, initializing } = useAuth();
+const Drawer = createDrawerNavigator();
 
-	if (initializing) {
-		return null; // or a loading spinner
-	}
+/* ------------------------------------------------------------------ */
+/*  Custom drawer list                                                 */
+/* ------------------------------------------------------------------ */
+function CustomDrawerContent(props: DrawerContentComponentProps) {
+	const { user } = useAuth();
+	const router = useRouter();
 
-	if (!user) {
-		return <Redirect href="/" />;
-	}
+	const handleSignOut = async () => {
+		await signOut();
+		router.push('/');
+	};
 
+	return (
+		<DrawerContentScrollView {...props} contentContainerStyle={{ flex: 1 }}>
+			{/* top-section items */}
+			<View className="flex flex-col flex-1 justify-between">
+				<View className="flex flex-col">
+					{/* user name and balance */}
+					<View className="flex flex-row gap-4 items-center mb-4 mx-2">
+						{/* <View className="bg-[#ff0256] border-0 rounded-full p-4">
+						<Text className="text-white text-lg">$10</Text>
+					</View> */}
+						<Text className="text-black text-3xl font-playfair-semibold">
+							Hey,{' '}
+							{user?.user_metadata?.display_name
+								? capitalizeFirstLetter(
+										user.user_metadata.display_name
+								  )
+								: ''}
+						</Text>
+					</View>
+					<Separator className="my-2 bg-gray-300" />
+					<View className="flex flex-col">
+						<Pressable
+							onPress={() =>
+								router.push('/(pages)/manage-account')
+							}
+							className="py-3 px-4"
+						>
+							{({ pressed }) => (
+								<Text
+									className={`font-playfair-semibold text-2xl ${
+										pressed ? 'text-gray-600' : 'text-black'
+									}`}
+								>
+									Manage Account
+								</Text>
+							)}
+						</Pressable>
+						<Pressable onPress={() => {}} className="py-3 px-4">
+							{({ pressed }) => (
+								<Text
+									className={`font-playfair-semibold text-2xl ${
+										pressed ? 'text-gray-600' : 'text-black'
+									}`}
+								>
+									Notifications
+								</Text>
+							)}
+						</Pressable>
+						<Pressable onPress={() => {}} className="py-3 px-4">
+							{({ pressed }) => (
+								<Text
+									className={`font-playfair-semibold text-2xl ${
+										pressed ? 'text-gray-600' : 'text-black'
+									}`}
+								>
+									FAQs
+								</Text>
+							)}
+						</Pressable>
+						<Pressable
+							onPress={() =>
+								WebBrowser.openBrowserAsync(
+									'https://eggor.framer.website/contact'
+								)
+							}
+							className="py-3 px-4"
+						>
+							{({ pressed }) => (
+								<Text
+									className={`font-playfair-semibold text-2xl ${
+										pressed ? 'text-gray-600' : 'text-black'
+									}`}
+								>
+									Contact Us
+								</Text>
+							)}
+						</Pressable>
+					</View>
+				</View>
+				{/* Bottom section */}
+				<View className="flex flex-col justify-end">
+					{/* Log out button */}
+					<Pressable onPress={handleSignOut} className="py-3 px-4">
+						{({ pressed }) => (
+							<Text
+								className={`font-playfair-semibold text-2xl ${
+									pressed ? 'text-gray-600' : 'text-black'
+								}`}
+							>
+								Log Out
+							</Text>
+						)}
+					</Pressable>
+					{/* Bottom section items */}
+					<View className="flex flex-col gap-2 mt-4">
+						<View className="flex flex-row gap-4 items-center mx-4">
+							<Text className="text-black text-sm">TERMS</Text>
+							<Text className="text-black text-sm">|</Text>
+							<Text className="text-black text-sm">PRIVACY</Text>
+						</View>
+						<View className="flex flex-row gap-4 items-center mx-4">
+							<Text className="text-black text-sm">
+								Version 1.0.1
+							</Text>
+						</View>
+					</View>
+				</View>
+			</View>
+		</DrawerContentScrollView>
+	);
+}
+
+function TabsLayout() {
+	const { checkPermissions, requestPermissions } = useLocation();
+	const appState = useRef(AppState.currentState);
+
+	useEffect(() => {
+		const subscription = AppState.addEventListener(
+			'change',
+			async (nextAppState) => {
+				if (
+					appState.current.match(/inactive|background/) &&
+					nextAppState === 'active'
+				) {
+					console.log('App has come to the foreground!');
+					const status = await checkPermissions();
+					if (status === Location.PermissionStatus.UNDETERMINED) {
+						await requestPermissions();
+					} else if (status === Location.PermissionStatus.DENIED) {
+						Alert.alert(
+							'Location Permission Recommended',
+							'Please enable location services in your settings to best use Eggor.',
+							[
+								{
+									text: 'Cancel',
+									style: 'cancel',
+								},
+								{
+									text: 'Open Settings',
+									onPress: () => Linking.openSettings(),
+								},
+							]
+						);
+					}
+				}
+
+				appState.current = nextAppState;
+			}
+		);
+
+		return () => {
+			subscription.remove();
+		};
+	}, [checkPermissions, requestPermissions]);
 	return (
 		<Tabs
 			screenOptions={{
@@ -29,9 +207,10 @@ export default function ProtectedAppLayout() {
 				tabBarStyle: {
 					borderTopWidth: 0.2,
 					height: 70,
+					marginBottom: 4,
 				},
 				tabBarLabelStyle: {
-					marginTop: 6,
+					marginTop: 2,
 					fontSize: 8,
 					fontFamily: 'poppins-medium',
 				},
@@ -77,7 +256,7 @@ export default function ProtectedAppLayout() {
 			<Tabs.Screen
 				name="wallet"
 				options={{
-					title: 'Wallet',
+					title: 'WALLET',
 					tabBarIcon: ({ color }) => (
 						<Ionicons
 							size={28}
@@ -93,39 +272,47 @@ export default function ProtectedAppLayout() {
 				options={{
 					title: 'Account',
 					tabBarIcon: ({ color }) => (
-						<Octicons size={28} name="person" color={color} />
+						<Ionicons
+							name="person-outline"
+							size={24}
+							color={color}
+						/>
 					),
 				}}
 			/>
 			{/* For hidden routes in the tab router */}
-			<Tabs.Screen
+			{/* <Tabs.Screen
 				name="(hidden)/settings"
 				options={{
 					title: 'Settings',
 					href: null,
 				}}
-			/>
-			<Tabs.Screen
-				name="(hidden)/notification"
-				options={{
-					title: 'Notification',
-					href: null,
-				}}
-			/>
-			<Tabs.Screen
-				name="(hidden)/payouts/index"
-				options={{
-					title: 'Payouts',
-					href: null,
-				}}
-			/>
-			<Tabs.Screen
-				name="(hidden)/payouts/[payoutId]"
-				options={{
-					title: 'Payout Details',
-					href: null,
-				}}
-			/>
+			/> */}
 		</Tabs>
+	);
+}
+
+export default function ProtectedAppLayout() {
+	const { user, initializing } = useAuth();
+
+	if (initializing) {
+		return null; // or a loading spinner
+	}
+
+	if (!user) {
+		return <Redirect href="/" />;
+	}
+
+	return (
+		<Drawer.Navigator
+			drawerContent={(props) => <CustomDrawerContent {...props} />}
+			screenOptions={{
+				headerShown: false,
+				drawerPosition: 'right',
+				drawerType: 'front',
+			}}
+		>
+			<Drawer.Screen name="Tabs" component={TabsLayout} />
+		</Drawer.Navigator>
 	);
 }
