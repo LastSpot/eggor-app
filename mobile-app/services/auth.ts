@@ -1,5 +1,6 @@
 import { supabase } from '@/lib/supabase';
 import { capitalizeFirstLetter } from '@/lib/utils';
+import { api } from '@/lib/api';
 
 export async function emailRegister(
 	name: string,
@@ -65,6 +66,16 @@ export async function updatePassword(password: string) {
 		password,
 	});
 	if (error) {
+		throw error;
+	}
+}
+
+export async function deleteUser() {
+	const path = '/user/delete';
+	try {
+		await api.delete(path);
+		await supabase.auth.signOut();
+	} catch (error) {
 		throw error;
 	}
 }
