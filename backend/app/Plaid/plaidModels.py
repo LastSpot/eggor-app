@@ -36,3 +36,12 @@ class GetAccountsResponse(BaseModel):
     institution_color: Optional[str] = None
     access_token: str
     accounts: List[Account]
+
+
+class SyncUpdatesWebhook(BaseModel):
+    environment: str
+    error: Optional[str] = None
+    item_id: str
+    new_transactions: int
+    webhook_code: str
+    webhook_type: str

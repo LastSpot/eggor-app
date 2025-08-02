@@ -4,14 +4,17 @@ from app.Plaid.plaidServices import (
     create_link_token,
     exchange_public_token,
     get_accounts,
+    log_transaction,
 )
 from app.Plaid.plaidModels import (
     CreateLinkToken,
     ExchangePublicToken,
     GetAccountsResponse,
+    SyncUpdatesWebhook,
 )
 from app.core.security import validate_user
 from app.core.config import limiter
+import pprint
 
 plaidRouter = APIRouter()
 
@@ -68,5 +71,13 @@ async def get_accounts_route(request: Request, user_id: validate_user):
 
 @plaidRouter.post("/log-transaction")
 @limiter.exempt
-async def log_transaction_route(request: Request):
+async def log_transaction_route(
+    request: Request, sync_updates_webhook: SyncUpdatesWebhook
+):
+    if sync_updates_webhook.webhook_type != "TRANSACTIONS":
+        return {"message": "Not a transaction webhook"}
+
+    if sync_updates_webhook.webhook_code != "SYNC_UPDATES_AVAILABLE":
+        return {"message": "Not interested in this webhook"}
+
     return {"message": "Transaction logged"}

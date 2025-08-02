@@ -9,6 +9,7 @@ from plaid.model.item_public_token_exchange_request import (
 from plaid.model.item_get_request import ItemGetRequest
 from plaid.model.institutions_get_by_id_request import InstitutionsGetByIdRequest
 from plaid.model.accounts_get_request import AccountsGetRequest
+from plaid.model.transactions_sync_request import TransactionsSyncRequest
 from fastapi import HTTPException
 from app.core.supabase import supabase_client
 
@@ -22,7 +23,6 @@ async def create_link_token(user_id: str, plaid_access_token: str = None):
         client_name="Eggor",
         country_codes=[CountryCode("US")],
         language="en",
-        transactions={"days_requested": 1},
     )
 
     # If an access_token is provided, we are in "update mode".
@@ -35,7 +35,7 @@ async def create_link_token(user_id: str, plaid_access_token: str = None):
             Products("auth"),
             Products("transactions"),
         ]  # TODO: Add Transfer
-        # request["webhook"] = ""
+        request["webhook"] = "https://27af3ab5c8c7.ngrok-free.app/plaid/log-transaction"
 
     try:
         response = plaid_client.link_token_create(request)
@@ -48,20 +48,21 @@ async def create_link_token(user_id: str, plaid_access_token: str = None):
 
 async def exchange_public_token(user_id: str, public_token: str):
     try:
+        # Exchange public token for access token
         exchange_request = ItemPublicTokenExchangeRequest(public_token=public_token)
         exchange_response = plaid_client.item_public_token_exchange(exchange_request)
 
-        item_get_request = ItemGetRequest(access_token=exchange_response.access_token)
-        item_response = plaid_client.item_get(item_get_request)
+        # Get item details
+        item_response = await get_item(exchange_response.access_token)
 
-        institution_request = InstitutionsGetByIdRequest(
-            institution_id=item_response.item.institution_id,
-            country_codes=[CountryCode("US")],
-            options={"include_optional_metadata": True},
-        )
-        institution_response = plaid_client.institutions_get_by_id(institution_request)
+        # Get institution details
+        institution_response = await get_institution(item_response.item.institution_id)
 
-        data = {
+        # Initiate transactions sync
+        transactions_response = await transactions_sync(exchange_response.access_token)
+
+        # Item details
+        item_data = {
             "user_id": user_id,
             "access_token": exchange_response.access_token,
             "item_id": item_response.item.item_id,
@@ -69,16 +70,44 @@ async def exchange_public_token(user_id: str, public_token: str):
             "institution_name": institution_response.institution.name,
             "institution_logo": institution_response.institution.logo,
             "institution_color": institution_response.institution.primary_color,
+            "cursor": transactions_response.next_cursor,
         }
 
+        # Store item details in Supabase
         supabase_client.table("plaid_items").upsert(
-            data, on_conflict="user_id,institution_id"
+            item_data, on_conflict="user_id,institution_id"
         ).execute()
 
         return
     except Exception as e:
         raise HTTPException(
             status_code=400, detail=f"Error in exchange public token service: {str(e)}"
+        )
+
+
+async def get_item(access_token: str):
+    try:
+        request = ItemGetRequest(access_token=access_token)
+        response = plaid_client.item_get(request)
+        return response
+    except Exception as e:
+        raise HTTPException(
+            status_code=400, detail=f"Error in get item service: {str(e)}"
+        )
+
+
+async def get_institution(id: str):
+    try:
+        request = InstitutionsGetByIdRequest(
+            institution_id=id,
+            country_codes=[CountryCode("US")],
+            options={"include_optional_metadata": True},
+        )
+        response = plaid_client.institutions_get_by_id(request)
+        return response
+    except Exception as e:
+        raise HTTPException(
+            status_code=400, detail=f"Error in get institution service: {str(e)}"
         )
 
 
@@ -108,3 +137,19 @@ async def get_accounts(user_id: str):
         raise HTTPException(
             status_code=400, detail=f"Error in get accounts service: {str(e)}"
         )
+
+
+async def transactions_sync(access_token: str):
+    try:
+        request = TransactionsSyncRequest(access_token=access_token)
+        response = plaid_client.transactions_sync(request)
+        return response
+    except Exception as e:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Error in initiate transactions sync service: {str(e)}",
+        )
+
+
+async def log_transaction():
+    return {"message": "Transaction logged"}
