@@ -19,3 +19,5 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-unix.txt
 ```
+
+ngrok http 8000

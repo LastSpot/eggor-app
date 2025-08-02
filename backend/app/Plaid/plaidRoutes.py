@@ -1,7 +1,15 @@
 from fastapi import APIRouter, HTTPException
-from typing import Optional
-from app.Plaid.plaidServices import create_link_token, exchange_public_token
-from app.Plaid.plaidModels import CreateLinkToken, ExchangePublicToken
+from typing import Optional, List
+from app.Plaid.plaidServices import (
+    create_link_token,
+    exchange_public_token,
+    get_accounts,
+)
+from app.Plaid.plaidModels import (
+    CreateLinkToken,
+    ExchangePublicToken,
+    GetAccountsResponse,
+)
 from app.core.security import validate_user
 
 plaidRouter = APIRouter()
@@ -28,11 +36,13 @@ async def create_link_token_route(
 
 @plaidRouter.post("/exchange-public-token")
 async def exchange_public_token_route(
-    _: validate_user,
+    user_id: validate_user,
     exchange_public_token_data: ExchangePublicToken,
 ):
     try:
-        response = await exchange_public_token(exchange_public_token_data.public_token)
+        response = await exchange_public_token(
+            user_id, exchange_public_token_data.public_token
+        )
         return response
     except Exception as e:
         raise HTTPException(
@@ -40,9 +50,15 @@ async def exchange_public_token_route(
         )
 
 
-@plaidRouter.post("/get-accounts")
-async def get_accounts_route():
-    return {"message": "Accounts fetched"}
+@plaidRouter.get("/get-accounts", response_model=List[GetAccountsResponse])
+async def get_accounts_route(user_id: validate_user):
+    try:
+        response = await get_accounts(user_id)
+        return response
+    except Exception as e:
+        raise HTTPException(
+            status_code=400, detail=f"Error in get accounts route: {str(e)}"
+        )
 
 
 @plaidRouter.post("/log-transaction")
