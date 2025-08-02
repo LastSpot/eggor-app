@@ -11,7 +11,6 @@ from plaid.model.institutions_get_by_id_request import InstitutionsGetByIdReques
 from plaid.model.accounts_get_request import AccountsGetRequest
 from fastapi import HTTPException
 from app.core.supabase import supabase_client
-import pprint
 
 
 async def create_link_token(user_id: str, plaid_access_token: str = None):

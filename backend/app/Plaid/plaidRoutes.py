@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from typing import Optional, List
 from app.Plaid.plaidServices import (
     create_link_token,
@@ -11,13 +11,16 @@ from app.Plaid.plaidModels import (
     GetAccountsResponse,
 )
 from app.core.security import validate_user
+from app.core.config import limiter
 
 plaidRouter = APIRouter()
 
 
 @plaidRouter.post("/create-link-token")
 async def create_link_token_route(
-    user_id: validate_user, create_link_token_data: Optional[CreateLinkToken] = None
+    request: Request,
+    user_id: validate_user,
+    create_link_token_data: Optional[CreateLinkToken] = None,
 ):
     params = {"user_id": user_id}
 
@@ -25,7 +28,7 @@ async def create_link_token_route(
         if create_link_token_data and create_link_token_data.plaid_access_token:
             params["plaid_access_token"] = create_link_token_data.plaid_access_token
 
-        token_data = await create_link_token(params)
+        token_data = await create_link_token(**params)
 
         return {"link_token": token_data.link_token}
     except Exception as e:
@@ -35,7 +38,9 @@ async def create_link_token_route(
 
 
 @plaidRouter.post("/exchange-public-token")
+@limiter.limit("10/minute")
 async def exchange_public_token_route(
+    request: Request,
     user_id: validate_user,
     exchange_public_token_data: ExchangePublicToken,
 ):
@@ -51,7 +56,7 @@ async def exchange_public_token_route(
 
 
 @plaidRouter.get("/get-accounts", response_model=List[GetAccountsResponse])
-async def get_accounts_route(user_id: validate_user):
+async def get_accounts_route(request: Request, user_id: validate_user):
     try:
         response = await get_accounts(user_id)
         return response
@@ -62,5 +67,6 @@ async def get_accounts_route(user_id: validate_user):
 
 
 @plaidRouter.post("/log-transaction")
-async def log_transaction_route():
+@limiter.exempt
+async def log_transaction_route(request: Request):
     return {"message": "Transaction logged"}

@@ -1,12 +1,21 @@
 import json
 from fastapi import FastAPI, Request
-from starlette.responses import Response
-from app.core.config import settings
+from starlette.responses import FileResponse, Response, JSONResponse, PlainTextResponse
+from app.core.config import settings, limiter
 from app.Plaid.plaidRoutes import plaidRouter
 from app.User.userRoutes import userRouter
 
+from slowapi import _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+from slowapi.middleware import SlowAPIMiddleware
+
+
 app = FastAPI()
 
+
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+app.add_middleware(SlowAPIMiddleware)
 
 # @app.middleware("http")
 # async def dev_logging_middleware(request: Request, call_next):
@@ -57,6 +66,17 @@ async def info():
         "api_version": settings.app_version,
         "app_environment": settings.app_environment,
     }
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+async def favicon():
+    return FileResponse("app/favicon.ico")
+
+
+@app.get("/home")
+@limiter.limit("5/minute")
+async def homepage(request: Request):
+    return PlainTextResponse("Test Rate Limiter")
 
 
 @app.get("/")
