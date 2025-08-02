@@ -236,22 +236,6 @@ function TabsLayout() {
 					),
 				}}
 			/>
-			{/* <Tabs.Screen
-				name="check-in"
-				options={{
-					title: 'Check in',
-					tabBarIcon: () => (
-						<View className="w-16 h-16 items-center justify-center bg-[#e11d48] rounded-full absolute -top-8 border-4 border-white">
-							<EvilIcons
-								size={28}
-								name="location"
-								color="white"
-							/>
-						</View>
-					),
-					href: null,
-				}}
-			/> */}
 			<Tabs.Screen
 				name="wallet"
 				options={{
@@ -263,7 +247,6 @@ function TabsLayout() {
 							color={color}
 						/>
 					),
-					href: null,
 				}}
 			/>
 			<Tabs.Screen

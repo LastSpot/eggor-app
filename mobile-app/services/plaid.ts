@@ -1,16 +1,15 @@
 import { supabase } from '@/lib/supabase';
 import { api } from '@/lib/api';
-import axios from 'axios';
 
 export const getPlaidLinkToken = async (access_token?: string) => {
 	const path = '/plaid/create-link-token';
 	try {
 		const response = await api.post(path, {
-			access_token,
+			plaid_access_token: access_token,
 		});
 		return response.data.link_token;
 	} catch (error) {
-		throw error;
+		throw Error(`Failed to create link token: ${error}`);
 	}
 };
 
@@ -58,7 +57,7 @@ export async function getPlaidAccounts() {
 
 	try {
 		const response = await api.get(path);
-		return response;
+		return response.data;
 	} catch (error) {
 		throw error;
 	}
