@@ -14,7 +14,8 @@ class Settings(BaseSettings):
     supabase_service_key: str
 
     plaid_client_id: str
-    plaid_secret: str
+    plaid_sandbox_secret: str
+    plaid_production_secret: str
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 
