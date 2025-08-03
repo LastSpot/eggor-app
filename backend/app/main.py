@@ -46,7 +46,7 @@ async def favicon():
     return FileResponse("app/favicon.ico")
 
 
-@app.get("/home")
+@app.get("/test-rate-limiter")
 @limiter.limit("2/minute")
 async def homepage(request: Request):
     return PlainTextResponse("Test Rate Limiter")
