@@ -60,10 +60,50 @@ uvicorn main:app --host 0.0.0.0 --reload
 
 To expose your local development server to the internet for tasks like testing webhooks or sharing progress, you can use [ngrok](https://ngrok.com/).
 
-Before running the command below, make sure your local FastAPI server is running. This command will create a public URL that securely tunnels to your local server on port 8000.
+Before running any ngrok command, make sure your local FastAPI server is running.
+
+#### Configuring a Named Tunnel
+
+To create a reusable tunnel with a consistent address, you first need to edit your ngrok configuration file. You can open it directly with this command:
+
+```bash
+ngrok config edit
+```
+
+This will open your `ngrok.yml` file. You can define a named tunnel inside it, for example:
+
+```yaml
+# ~/.config/ngrok/ngrok.yml
+version: 3 # Check ngrok for latest
+agent:
+    authtoken: <your-auth-token>
+endpoints:
+    - name: your_tunnel_name # You can set any name you want
+      url: <domain>
+      upstream:
+          url: <port>
+```
+
+Save the file after adding your tunnel configuration.
+
+#### Starting a Tunnel
+
+You can start your tunnel in one of two ways:
+
+##### Using a Named Tunnel (Recommended)
+
+This command starts the tunnel you defined in your configuration file (e.g., `your_tunnel_name`).
+
+```bash
+ngrok start your_tunnel_name
+```
+
+##### Ad-Hoc Tunneling
+
+For a quick, temporary tunnel without any pre-configuration, use the following command.
 
 ```bash
 ngrok http 8000
 ```
 
-Once executed, ngrok will provide a public URL (e.g., `https://<unique_id>.ngrok.io`) that you can use to access your local application from the internet.
+Once executed, ngrok will provide a public URL that you can use to access your local application from the internet.
