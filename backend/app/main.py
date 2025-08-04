@@ -1,12 +1,14 @@
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from starlette.responses import FileResponse, JSONResponse, PlainTextResponse
 from app.core.config import settings, limiter
 from app.Plaid.plaidRoutes import plaidRouter
 from app.User.userRoutes import userRouter
+from app.Plaid.plaidWebhooks import plaidWebhooksRouter
 from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
 import logging
 from app.core.logging_config import setup_logging
+from app.core.security import get_current_user
 
 setup_logging()
 logger = logging.getLogger(__name__)
@@ -21,8 +23,16 @@ app.state.limiter = limiter
 app.add_middleware(SlowAPIMiddleware)
 
 
-app.include_router(plaidRouter, prefix="/plaid", tags=["Plaid"])
-app.include_router(userRouter, prefix="/user", tags=["User"])
+app.include_router(
+    plaidRouter,
+    prefix="/plaid",
+    tags=["Plaid"],
+    dependencies=[Depends(get_current_user)],
+)
+app.include_router(userRouter, prefix="/user", tags=["User Auth"])
+app.include_router(
+    plaidWebhooksRouter, prefix="/plaid/webhooks", tags=["Plaid Webhooks"]
+)
 
 
 # Define custom exception handler for the RateLimitExceeded error.
