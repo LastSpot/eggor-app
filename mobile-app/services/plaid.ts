@@ -14,7 +14,7 @@ export const getPlaidLinkToken = async (access_token?: string) => {
 };
 
 export const checkLinkSession = async (metadata: any, public_token: string) => {
-	const institution_id = metadata.institution?.institution_id;
+	const institution_id = metadata.institution?.id;
 	const { data, error } = await supabase
 		.from('plaid_items')
 		.select('*')

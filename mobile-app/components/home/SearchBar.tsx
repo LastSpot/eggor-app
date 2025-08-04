@@ -6,7 +6,7 @@ import { Text } from '@/components/ui/text';
 
 export default function SearchBar() {
 	return (
-		<Link href="/(tabs)/search">
+		<Link href="/search">
 			<View className="flex flex-row items-center bg-white border-0 shadow-sm rounded-full text-black p-2 w-[350px] mt-2 justify-between">
 				<View className="flex flex-row items-center gap-3 pl-2">
 					<Search size={20} color="black" />

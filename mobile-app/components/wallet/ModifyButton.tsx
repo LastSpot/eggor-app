@@ -1,19 +1,20 @@
 import { Button } from '@/components/ui/button';
 import { getPlaidLinkToken, getPlaidAccessToken } from '@/services/plaid';
-import { useState } from 'react';
 
 import { create, open } from 'react-native-plaid-link-sdk';
 import { SquarePen } from 'lucide-react-native';
 
 export default function ModifyButton({
 	institution_id,
+	loading,
+	setLoading,
 	onSuccess,
 }: {
 	institution_id: string;
+	loading: boolean;
+	setLoading: (loading: boolean) => void;
 	onSuccess: () => void;
 }) {
-	const [isLoading, setLoading] = useState(false);
-
 	const handleSuccess = () => {
 		onSuccess();
 		setLoading(false);
@@ -41,7 +42,7 @@ export default function ModifyButton({
 			variant="link"
 			size="icon"
 			onPress={handleClick}
-			disabled={isLoading}
+			disabled={loading}
 		>
 			<SquarePen size={20} />
 		</Button>

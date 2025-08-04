@@ -15,7 +15,7 @@ export default function BankAccountCard({
 			style={{ borderColor: color ? color : '#ff2056' }}
 		>
 			<Text className="text-lg font-semibold">{account.name}</Text>
-			<Text className="text-sm">**** **** **** **** {account.mask}</Text>
+			<Text className="text-sm">**** {account.mask}</Text>
 		</View>
 	);
 }

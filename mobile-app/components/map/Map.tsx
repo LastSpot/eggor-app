@@ -9,9 +9,9 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { Locate, Plus, Minus } from 'lucide-react-native';
 import MapPoints from './MapPoints';
 
-Mapbox.setAccessToken(
-	'pk.eyJ1IjoibGF6eWRlYnQiLCJhIjoiY21kcWY3anJwMDVwbDJqb2xtMngzYWozeiJ9.0tuFpJhvwuDLS1a7QdCPtg'
-);
+const MAPBOX_PUBLIC_TOKEN = process.env.EXPO_PUBLIC_MAPBOX_PUBLIC_TOKEN;
+
+Mapbox.setAccessToken(MAPBOX_PUBLIC_TOKEN!);
 
 // Default location (Boston area)
 const defaultLocation = {

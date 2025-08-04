@@ -1,7 +1,10 @@
 import axios, { InternalAxiosRequestConfig } from 'axios';
 import { supabase } from './supabase';
+import { devEnv } from './utils';
 
-const API_BASE_URL = 'https://0b0aafb722f6.ngrok-free.app/';
+const API_BASE_URL = devEnv()
+	? process.env.EXPO_PUBLIC_API_BASE_URL_DEV
+	: process.env.EXPO_PUBLIC_API_BASE_URL_PROD;
 
 export const api = axios.create({
 	baseURL: API_BASE_URL,

@@ -1,0 +1,29 @@
+[2025-08-04 10:16:36,455] [INFO] [app.main:13] - 🚀 Logging working on Railway!
+[2025-08-04 10:16:36,504] [INFO] [uvicorn.error:319] - Will watch for changes in these directories: ['/Users/lazy_debt/Desktop/cashback-project/backend']
+[2025-08-04 10:16:36,504] [INFO] [uvicorn.error:525] - Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[2025-08-04 10:16:36,504] [INFO] [uvicorn.error:80] - Started reloader process [57185] using WatchFiles
+[2025-08-04 10:16:37,281] [INFO] [app.main:13] - 🚀 Logging working on Railway!
+[2025-08-04 10:16:37,283] [INFO] [uvicorn.error:84] - Started server process [57196]
+[2025-08-04 10:16:37,283] [INFO] [uvicorn.error:48] - Waiting for application startup.
+[2025-08-04 10:16:37,283] [INFO] [uvicorn.error:62] - Application startup complete.
+[2025-08-04 10:19:47,000] [INFO] [watchfiles.main:308] - 1 change detected
+[2025-08-04 10:19:55,562] [INFO] [httpx:1025] - HTTP Request: GET https://jiysetgotvgicrjznwic.supabase.co/auth/v1/user "HTTP/2 200 OK"
+[2025-08-04 10:19:55,853] [INFO] [httpx:1025] - HTTP Request: GET https://jiysetgotvgicrjznwic.supabase.co/rest/v1/plaid_items?select=institution_id%2Cinstitution_name%2Cinstitution_logo%2Cinstitution_color%2Caccess_token&user_id=eq.26888623-75bd-4e46-9185-bdba6eb10922 "HTTP/2 200 OK"
+[2025-08-04 10:19:57,069] [WARNING] [urllib3.connectionpool:868] - Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1006)'))': /accounts/get
+[2025-08-04 10:19:57,145] [WARNING] [urllib3.connectionpool:868] - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1006)'))': /accounts/get
+[2025-08-04 10:19:57,247] [WARNING] [urllib3.connectionpool:868] - Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1006)'))': /accounts/get
+[2025-08-04 10:19:57,497] [INFO] [httpx:1025] - HTTP Request: GET https://jiysetgotvgicrjznwic.supabase.co/auth/v1/user "HTTP/2 200 OK"
+[2025-08-04 10:19:57,612] [WARNING] [urllib3.connectionpool:868] - Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1006)'))': /link/token/create
+[2025-08-04 10:19:57,681] [WARNING] [urllib3.connectionpool:868] - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1006)'))': /link/token/create
+[2025-08-04 10:19:57,755] [WARNING] [urllib3.connectionpool:868] - Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1006)'))': /link/token/create
+[2025-08-04 16:08:22,554] [INFO] [app.main:13] - 🚀 Logging working on Railway!
+[2025-08-04 16:08:22,606] [INFO] [uvicorn.error:319] - Will watch for changes in these directories: ['/Users/lazy_debt/Desktop/cashback-project/backend']
+[2025-08-04 16:08:22,607] [INFO] [uvicorn.error:525] - Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[2025-08-04 16:08:22,607] [INFO] [uvicorn.error:80] - Started reloader process [85251] using WatchFiles
+[2025-08-04 16:08:23,040] [INFO] [app.main:13] - 🚀 Logging working on Railway!
+[2025-08-04 16:08:23,041] [INFO] [uvicorn.error:84] - Started server process [85253]
+[2025-08-04 16:08:23,043] [INFO] [uvicorn.error:48] - Waiting for application startup.
+[2025-08-04 16:08:23,043] [INFO] [uvicorn.error:62] - Application startup complete.
+[2025-08-04 16:08:36,762] [INFO] [watchfiles.main:308] - 1 change detected
+[2025-08-04 16:11:22,910] [INFO] [watchfiles.main:308] - 1 change detected
+[2025-08-04 16:11:32,359] [INFO] [watchfiles.main:308] - 1 change detected

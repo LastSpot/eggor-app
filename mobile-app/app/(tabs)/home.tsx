@@ -7,6 +7,7 @@ import { getNearbyLocations } from '@/services/locations';
 export default function Home() {
 	const [nearbyLocations, setNearbyLocations] = useState<any[]>([]);
 	const [isLoading, setIsLoading] = useState(true);
+	const [error, setError] = useState<string | null>(null);
 
 	const fetchNearbyLocations = useCallback(async () => {
 		try {
@@ -15,7 +16,8 @@ export default function Home() {
 			// await new Promise((resolve) => setTimeout(resolve, 5000));
 			setNearbyLocations(locations);
 		} catch (error) {
-			console.error('Error fetching nearby locations:', error);
+			// console.error('Error fetching nearby locations:', error);
+			setError('Error fetching nearby locations');
 			// You might want to show a toast or error message here
 		} finally {
 			setIsLoading(false);

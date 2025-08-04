@@ -5,12 +5,8 @@ export function cn(...inputs: ClassValue[]) {
 	return twMerge(clsx(inputs));
 }
 
-export const getEnvironment = () => {
-	return process.env.EXPO_PUBLIC_ENVIRONMENT === 'prod' ? 'prod' : 'dev';
-};
-
-export function getWebURL() {
-	return `https://${process.env.EXPO_PUBLIC_WEB_URL}`;
+export function devEnv() {
+	return process.env.EXPO_PUBLIC_ENVIRONMENT === 'dev';
 }
 
 export function capitalizeFirstLetter(str: string) {
