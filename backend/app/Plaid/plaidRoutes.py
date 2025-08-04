@@ -5,6 +5,7 @@ from app.Plaid.plaidServices import (
     exchange_public_token,
     get_accounts,
     log_transaction,
+    create_sandbox_transaction,
 )
 from app.Plaid.plaidModels import (
     CreateLinkToken,
@@ -14,7 +15,6 @@ from app.Plaid.plaidModels import (
 )
 from app.core.security import validate_user
 from app.core.config import limiter
-import pprint
 
 plaidRouter = APIRouter()
 
@@ -80,4 +80,19 @@ async def log_transaction_route(
     if sync_updates_webhook.webhook_code != "SYNC_UPDATES_AVAILABLE":
         return {"message": "Not interested in this webhook"}
 
+    await log_transaction(sync_updates_webhook.item_id)
+
     return {"message": "Transaction logged"}
+
+
+@plaidRouter.post("/sandbox/create-transaction")
+@limiter.exempt
+async def create_sandbox_transaction_route(request: Request):
+    try:
+        await create_sandbox_transaction()
+        return {"message": "Transaction created"}
+    except Exception as e:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Error in create sandbox transaction route: {str(e)}",
+        )

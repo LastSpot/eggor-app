@@ -8,7 +8,7 @@ userRouter = APIRouter()
 
 
 @userRouter.post("/log-in")
-@limiter.limit("10/minute")
+@limiter.limit("1/minute")
 async def log_in_route(request: Request, user_credentials: UserLogIn):
     try:
         response = await log_in(user_credentials.email, user_credentials.password)

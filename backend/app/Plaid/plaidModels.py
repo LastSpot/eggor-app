@@ -39,9 +39,6 @@ class GetAccountsResponse(BaseModel):
 
 
 class SyncUpdatesWebhook(BaseModel):
-    environment: str
-    error: Optional[str] = None
     item_id: str
-    new_transactions: int
     webhook_code: str
     webhook_type: str
