@@ -9,6 +9,7 @@ from slowapi.middleware import SlowAPIMiddleware
 import logging
 from app.core.logging_config import setup_logging
 from app.core.security import get_current_user
+from app.core.middleware import LoggingMiddleware
 
 setup_logging()
 logger = logging.getLogger(__name__)
@@ -19,6 +20,9 @@ app = FastAPI()
 
 app.state.limiter = limiter
 
+# Add the development logging middleware only if the app is in "development" mode
+if settings.app_environment == "dev":
+    app.add_middleware(LoggingMiddleware)
 
 app.add_middleware(SlowAPIMiddleware)
 
