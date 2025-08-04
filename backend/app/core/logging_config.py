@@ -25,13 +25,13 @@ def setup_logging():
         "[%(asctime)s] [%(levelname)s] [%(name)s:%(lineno)d] - %(message)s"
     )
 
-    # Console Handler
-    console_handler = logging.StreamHandler(sys.stdout)
-    console_handler.setFormatter(formatter)
-    root_logger.addHandler(console_handler)
-
-    # File Handler
-    if ENVIRONMENT != "prod":
+    # Console Handler for production
+    if ENVIRONMENT == "prod":
+        console_handler = logging.StreamHandler(sys.stdout)
+        console_handler.setFormatter(formatter)
+        root_logger.addHandler(console_handler)
+    # File Handler for development
+    else:
         file_handler = RotatingFileHandler(LOG_FILE, maxBytes=10_000_000, backupCount=5)
         file_handler.setFormatter(formatter)
         root_logger.addHandler(file_handler)
