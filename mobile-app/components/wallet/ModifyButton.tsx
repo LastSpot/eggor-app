@@ -32,7 +32,8 @@ export default function ModifyButton({
 			create({ token: link_token });
 			open({ onSuccess: handleSuccess, onExit });
 		} catch (error) {
-			console.error('Error opening Plaid link', error);
+			// TODO: Handle error
+		} finally {
 			setLoading(false);
 		}
 	};

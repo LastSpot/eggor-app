@@ -28,14 +28,6 @@ async function getUserLocation() {
 	}
 }
 
-export async function getLocations() {
-	const { data, error } = await supabase.from('locations').select('*');
-	if (error) {
-		throw error;
-	}
-	return data;
-}
-
 export async function getNearbyLocations(categories: string[]) {
 	const { latitude, longitude } = await getUserLocation();
 
@@ -47,7 +39,7 @@ export async function getNearbyLocations(categories: string[]) {
 		p_lat: latitude,
 		p_lon: longitude,
 		p_limit: 25,
-		p_radius: 800, // Adjust for max distance, 1600m = 1.6km = 1 mile
+		p_radius: 1600, // Adjust for max distance, 1600m = 1.6km = 1 mile
 		p_categories: categories,
 	});
 
@@ -74,47 +66,30 @@ export async function searchLocations(query: string) {
 	return data;
 }
 
-export async function checkIn() {
-	const diningTypes = [
-		'restaurant', // General restaurants
-		'cafe', // Cafes, coffee shops
-		'bakery', // Bakeries
-	];
-
-	const locationTypes = diningTypes;
-
-	const { latitude, longitude } = await getUserLocation();
-
-	const { data, error } = await supabase.functions.invoke(
-		'google-places-nearby',
-		{
-			body: JSON.stringify({
-				latitude: latitude,
-				longitude: longitude,
-				radius: 50,
-				types: locationTypes,
-			}),
-		}
+export async function getLocationImages(
+	food_images: any[],
+	atmosphere_images: any[]
+) {
+	const food_images_urls = await Promise.all(
+		food_images.map(async (image) => {
+			const { data } = supabase.storage
+				.from('food-images')
+				.getPublicUrl(image.path);
+			return data.publicUrl;
+		})
 	);
-	if (error) {
-		console.error('Error in checkIn:', error);
-		throw error;
-	}
-	return data.results;
-}
 
-export async function reverseGeocode() {
-	const { latitude, longitude } = await getUserLocation();
-	const { data, error } = await supabase.functions.invoke('reverse-geocode', {
-		method: 'POST',
-		body: JSON.stringify({
-			latitude: latitude,
-			longitude: longitude,
-		}),
-	});
-	if (error) {
-		console.error('Error in reverseGeocode:', error);
-		throw error;
-	}
-	return data.address;
+	const atmosphere_images_urls = await Promise.all(
+		atmosphere_images.map(async (image) => {
+			const { data } = supabase.storage
+				.from('atmosphere-images')
+				.getPublicUrl(image.path);
+			return data.publicUrl;
+		})
+	);
+
+	return {
+		food_urls: food_images_urls,
+		atmosphere_urls: atmosphere_images_urls,
+	};
 }

@@ -22,7 +22,7 @@ export default function Search() {
 				);
 				setLocations(data);
 			} catch (error) {
-				console.error(error);
+				// TODO: Handle error
 			} finally {
 				setIsLoading(false);
 			}

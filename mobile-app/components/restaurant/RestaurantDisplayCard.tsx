@@ -9,11 +9,15 @@ export default function RestaurantDisplayCard({
 	isCheckedIn,
 	handleCheckIn,
 	isLoading,
+	displayImage,
+	cashback_rate,
 }: {
 	restaurant: any;
 	isCheckedIn: boolean;
 	handleCheckIn: () => void;
 	isLoading: boolean;
+	displayImage: string;
+	cashback_rate: number;
 }) {
 	return (
 		<View
@@ -32,7 +36,7 @@ export default function RestaurantDisplayCard({
 			{/* Image with Rewards Badge */}
 			<View className="relative overflow-hidden rounded-t-2xl">
 				<Image
-					source="https://thebestchefawards.com/wp-content/uploads/2024/01/Snapinsta.app_147087835_769794590306535_869375657532267990_n_1080-1024x1024.jpg"
+					source={displayImage}
 					className="w-full h-48"
 					placeholder={require('@/assets/img/EGGOR-ICON-BG-TRANSPARENT.png')}
 					contentFit="cover"
@@ -51,7 +55,9 @@ export default function RestaurantDisplayCard({
 						borderRadius: 28,
 					}}
 				>
-					<Text className="text-white font-bold text-sm">10%</Text>
+					<Text className="text-white font-bold text-sm">
+						{cashback_rate}%
+					</Text>
 					<Text className="text-white font-medium text-[8px]">
 						REWARDS
 					</Text>

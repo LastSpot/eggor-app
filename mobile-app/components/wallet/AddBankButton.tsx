@@ -22,7 +22,7 @@ export default function AddBankButton({
 			await checkLinkSession(success.metadata, success.publicToken);
 			onSuccess();
 		} catch (error) {
-			console.error('Plaid link success handling failed', error);
+			// TODO: Handle error
 		} finally {
 			setLoading(false);
 		}
@@ -35,7 +35,7 @@ export default function AddBankButton({
 			create({ token: token });
 			setLinkReady(true);
 		} catch (error) {
-			console.error('Plaid link exit handling failed', error);
+			// TODO: Handle error
 		} finally {
 			setLoading(false);
 		}
@@ -47,7 +47,7 @@ export default function AddBankButton({
 		try {
 			open({ onSuccess: handleSuccess, onExit: handleExit });
 		} catch (error) {
-			console.error('Error opening Plaid link', error);
+			// TODO: Handle error
 		}
 	};
 
@@ -59,7 +59,7 @@ export default function AddBankButton({
 				create({ token: token });
 				setLinkReady(true);
 			} catch (error) {
-				console.error('Token initialization error', error);
+				// TODO: Handle error
 			} finally {
 				setLoading(false);
 			}
@@ -71,10 +71,10 @@ export default function AddBankButton({
 	return (
 		<Button
 			onPress={handleClick}
-			className="mt-10 bg-[#E63946] rounded-3xl mb-10"
+			className="mt-10 bg-[#ff2056] rounded-3xl mb-10 p-2 mx-5"
 			disabled={loading || !linkReady}
 		>
-			<Text className="text-white">
+			<Text className="text-white text-xl font-playfair-semibold">
 				{loading ? 'Loading...' : 'Add bank account'}
 			</Text>
 		</Button>

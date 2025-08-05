@@ -30,8 +30,21 @@ export const recentlyCheckedIn = async (location_id: string) => {
 
 	const currentTime = new Date();
 	const checkedInTime = new Date(data.checked_in_at);
-	const timeDifference = currentTime.getTime() - checkedInTime.getTime();
-	const sixHoursInMs = 6 * 60 * 60 * 1000; // 6 hours in milliseconds
 
-	return timeDifference <= sixHoursInMs;
+	return (
+		currentTime.getFullYear() === checkedInTime.getFullYear() &&
+		currentTime.getMonth() === checkedInTime.getMonth() &&
+		currentTime.getDate() === checkedInTime.getDate()
+	);
+};
+
+export const getPastCheckins = async () => {
+	const { data, error } = await supabase
+		.from('check-in')
+		.select('location_id')
+		.order('checked_in_at', { ascending: false });
+	if (error) {
+		throw error;
+	}
+	return data;
 };

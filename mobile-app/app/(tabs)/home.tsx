@@ -7,7 +7,7 @@ import { getNearbyLocations } from '@/services/locations';
 export default function Home() {
 	const [nearbyLocations, setNearbyLocations] = useState<any[]>([]);
 	const [isLoading, setIsLoading] = useState(true);
-	const [error, setError] = useState<string | null>(null);
+	const [error, setError] = useState<boolean | null>(false);
 
 	const fetchNearbyLocations = useCallback(async () => {
 		try {
@@ -17,7 +17,7 @@ export default function Home() {
 			setNearbyLocations(locations);
 		} catch (error) {
 			// console.error('Error fetching nearby locations:', error);
-			setError('Error fetching nearby locations');
+			setError(true);
 			// You might want to show a toast or error message here
 		} finally {
 			setIsLoading(false);
@@ -58,6 +58,7 @@ export default function Home() {
 					<NearbyRestaurants
 						locations={nearbyLocations}
 						isLoading={isLoading}
+						error={error ?? false}
 					/>
 				</View>
 			</ScrollView>

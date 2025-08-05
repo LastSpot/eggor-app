@@ -30,7 +30,7 @@ export default function UnlinkDialog({
 			await unlinkBank(institution_id);
 			onSuccess();
 		} catch (error) {
-			console.error('Error unlinking institution', error);
+			// TODO: Handle error
 		} finally {
 			setLoading(false);
 		}
@@ -40,7 +40,7 @@ export default function UnlinkDialog({
 		<Dialog>
 			<DialogTrigger asChild>
 				<Button variant="link" size="icon" disabled={loading}>
-					<Link2Off color="#E63946" />
+					<Link2Off color="#ff2056" />
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="bg-white">
@@ -50,8 +50,10 @@ export default function UnlinkDialog({
 					</DialogTitle>
 				</DialogHeader>
 				<DialogDescription>
-					This action cannot be undone. This will permanently remove
-					this bank and all of its associated accounts.
+					This action cannot be undone. This will remove this bank and
+					all of its associated accounts. Furthermore, you will no
+					longer receive any rewards using payment methods linked to
+					this bank.
 				</DialogDescription>
 				<DialogFooter>
 					<DialogClose asChild>
@@ -59,7 +61,9 @@ export default function UnlinkDialog({
 							variant="outline"
 							className="bg-white text-black active:bg-white active:text-black"
 						>
-							<Text>Cancel</Text>
+							<Text className="text-lg font-poppins-medium">
+								Cancel
+							</Text>
 						</Button>
 					</DialogClose>
 					<DialogClose asChild>
@@ -68,7 +72,7 @@ export default function UnlinkDialog({
 							className="bg-[#FF2056] active:bg-[#FF2056]"
 							disabled={loading}
 						>
-							<Text className="text-white">
+							<Text className="text-white text-lg font-poppins-medium">
 								{loading ? 'Unlinking...' : 'Unlink'}
 							</Text>
 						</Button>

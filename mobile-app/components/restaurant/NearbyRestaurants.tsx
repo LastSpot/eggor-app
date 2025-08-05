@@ -9,11 +9,13 @@ import { useEffect, useState } from 'react';
 interface NearbyRestaurantsProps {
 	locations: any[];
 	isLoading: boolean;
+	error: boolean;
 }
 
 export default function NearbyRestaurants({
 	locations,
 	isLoading,
+	error,
 }: NearbyRestaurantsProps) {
 	const [locationPermission, setLocationPermission] = useState(false);
 
@@ -52,7 +54,9 @@ export default function NearbyRestaurants({
 						No Restaurants Found Nearby
 					</Text>
 					<Text className="text-base text-gray-400 text-center">
-						{locationPermission
+						{error
+							? 'There seems to be an error fetching nearby restaurants. Please check back later!'
+							: locationPermission
 							? 'There are currently no partner restaurants in your area. Please check back later!'
 							: 'Please enable location services to see nearby restaurants.'}
 					</Text>

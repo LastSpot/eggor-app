@@ -25,14 +25,12 @@ export default function SearchBar() {
 		if (typeof initialValue === 'string') {
 			setSearchText(initialValue);
 		}
-		console.log(query);
 	}, [query]);
 
 	// Update the URL when user types (with debouncing)
 	const handleSearchChange = (text: string) => {
 		// Defensive check for valid string
 		if (typeof text !== 'string') {
-			console.warn('Invalid text passed to handleSearchChange:', text);
 			return;
 		}
 

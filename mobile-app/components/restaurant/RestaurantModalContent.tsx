@@ -24,19 +24,6 @@ import { Button } from '@/components/ui/button';
 import RestaurantAtmosphereSkeleton from './RestaurantAtmosphereSkeleton';
 import ImageError from '@/components/image/ImageError';
 
-const foods_images = [
-	'https://thebestchefawards.com/wp-content/uploads/2024/01/Snapinsta.app_147087835_769794590306535_869375657532267990_n_1080-1024x1024.jpg',
-	'https://www.precisionorthomd.com/wp-content/uploads/2023/10/percision-blog-header-junk-food-102323.jpg',
-	'https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-1273516682.jpg?c=original',
-	'https://media.istockphoto.com/id/1316145932/photo/table-top-view-of-spicy-food.jpg?s=612x612&w=0&k=20&c=eaKRSIAoRGHMibSfahMyQS6iFADyVy1pnPdy1O5rZ98=',
-];
-
-const atmosphere_images = [
-	'https://www.aperitif.com/wp-content/uploads/2024/03/How-Much-Does-Fine-Dining-Cost-4.png',
-	'https://media.timeout.com/images/105795029/750/562/image.jpg',
-	'https://media.istockphoto.com/id/111861571/photo/atmosphere-restaurant-asian-fusion.jpg?s=612x612&w=0&k=20&c=Jx-YV6jHeKUu2NuMKE9KZHwEI0emGAH0MLJuSHmD4qA=',
-];
-
 const { width: screenWidth } = Dimensions.get('window');
 
 export default function RestaurantModalContent({
@@ -44,11 +31,17 @@ export default function RestaurantModalContent({
 	isCheckedIn,
 	handleCheckIn,
 	isLoading,
+	foods_images,
+	atmosphere_images,
+	cashback_rate,
 }: {
 	restaurant: any;
 	isCheckedIn: boolean;
 	handleCheckIn: () => void;
 	isLoading: boolean;
+	foods_images: string[];
+	atmosphere_images: string[];
+	cashback_rate: number;
 }) {
 	const scrollViewRef = useRef<ScrollView>(null);
 	const [currentIndex, setCurrentIndex] = useState(0);
@@ -66,6 +59,14 @@ export default function RestaurantModalContent({
 	);
 
 	useEffect(() => {
+		const allImages = [...foods_images, ...atmosphere_images];
+		if (allImages.length > 0) {
+			Image.prefetch(allImages);
+		}
+	}, [foods_images, atmosphere_images]);
+
+	// Auto scroll through food images
+	useEffect(() => {
 		const interval = setInterval(() => {
 			setCurrentIndex((prevIndex) => {
 				const nextIndex = (prevIndex + 1) % foods_images.length;
@@ -78,14 +79,16 @@ export default function RestaurantModalContent({
 		}, 4000);
 
 		return () => clearInterval(interval);
-	}, []);
+	}, [foods_images.length]);
 
+	// Handle scroll through food images
 	const handleScroll = (event: any) => {
 		const contentOffset = event.nativeEvent.contentOffset;
 		const currentIndex = Math.round(contentOffset.x / screenWidth);
 		setCurrentIndex(currentIndex);
 	};
 
+	// Handle open map
 	const handleOpenMap = async () => {
 		const address = encodeURIComponent(restaurant.address);
 
@@ -200,6 +203,9 @@ export default function RestaurantModalContent({
 									)}
 									<Image
 										source={image}
+										priority={
+											index === 0 ? 'high' : 'normal'
+										}
 										style={{
 											width: screenWidth,
 											height: 250,
@@ -258,7 +264,8 @@ export default function RestaurantModalContent({
 						$$$ |{' '}
 						{capitalizeFirstLetter(restaurant.tags.join(', '))}
 					</Text>
-					<View className="flex flex-row items-center justify-between">
+					{/* TODO: Add reviews and menu button */}
+					{/* <View className="flex flex-row items-center justify-between">
 						<View className="flex flex-row items-center gap-2">
 							<View className="flex flex-row items-center gap-2 border px-2 rounded-md border-gray-300">
 								<EggFried size={12} color="#ff2056" />
@@ -276,7 +283,7 @@ export default function RestaurantModalContent({
 							</Text>
 							<SquareMenu size={16} color="black" />
 						</TouchableOpacity>
-					</View>
+					</View> */}
 				</View>
 				{/* Cashback rate */}
 				<Separator className="my-5 bg-gray-200 h-[3px]" />
@@ -292,9 +299,8 @@ export default function RestaurantModalContent({
 								Cashback Rate
 							</Text>
 							<Text className="text-black text-playfair-semibold">
-								10%
+								{cashback_rate}%
 							</Text>
-							<Text></Text>
 						</View>
 					</View>
 					<Separator className="my-2 bg-gray-200 h-[1px]" />
@@ -362,6 +368,9 @@ export default function RestaurantModalContent({
 										<Image
 											source={image}
 											contentFit="cover"
+											priority={
+												index < 2 ? 'high' : 'normal'
+											}
 											style={{
 												width: 250,
 												height: 200,
@@ -401,8 +410,9 @@ export default function RestaurantModalContent({
 						))}
 					</ScrollView>
 				</View>
+				{/* TODO: Add opening hours */}
 				{/* Opening Hours */}
-				<Separator className="my-3 bg-gray-200 h-[3px]" />
+				{/* <Separator className="my-3 bg-gray-200 h-[3px]" />
 				<View className="flex flex-col px-4">
 					<Text className="text-lg text-playfair-semibold my-4">
 						Opening Hours
@@ -466,7 +476,7 @@ export default function RestaurantModalContent({
 							</Text>
 						</View>
 					</View>
-				</View>
+				</View> */}
 			</ScrollView>
 			<View className="flex flex-col w-full items-center gap-2">
 				<Text className="text-black font-semibold">
@@ -484,7 +494,7 @@ export default function RestaurantModalContent({
 						</Text>
 					) : (
 						<Text className="text-white font-semibold !text-[10px]">
-							CHECK IN TO EARN 10% CASHBACK
+							CHECK IN TO EARN {cashback_rate}% CASHBACK
 						</Text>
 					)}
 				</Button>

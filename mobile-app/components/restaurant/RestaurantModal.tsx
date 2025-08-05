@@ -5,6 +5,8 @@ import { ChevronDown, Share, Heart } from 'lucide-react-native';
 import { Button } from '@/components/ui/button';
 import RestaurantDisplayCard from './RestaurantDisplayCard';
 import { insertCheckin, recentlyCheckedIn } from '@/services/check-in';
+import { getLocationImages } from '@/services/locations';
+import { getCashbackRate } from '@/services/rates';
 import useAuth from '@/hooks/useAuth';
 
 interface RestaurantModalProps {
@@ -34,6 +36,9 @@ export default function RestaurantModal({
 	const [isFavorite, setIsFavorite] = useState(false);
 	const [isCheckedIn, setIsCheckedIn] = useState(false);
 	const [isLoading, setIsLoading] = useState(false);
+	const [foodImages, setFoodImages] = useState<string[]>([]);
+	const [atmosphereImages, setAtmosphereImages] = useState<string[]>([]);
+	const [cashbackRate, setCashbackRate] = useState<number>(0);
 
 	// Keep internal state in sync with external control
 	useEffect(() => {
@@ -41,19 +46,33 @@ export default function RestaurantModal({
 	}, [visible]);
 
 	useEffect(() => {
-		const checkIfRecentlyCheckedIn = async () => {
+		const getLocationInfo = async () => {
 			try {
 				setIsLoading(true);
-				const isCheckedIn = await recentlyCheckedIn(restaurant.id);
+				const [
+					isCheckedIn,
+					{ food_urls, atmosphere_urls },
+					cashbackRate,
+				] = await Promise.all([
+					recentlyCheckedIn(restaurant.id),
+					getLocationImages(
+						restaurant.food_images,
+						restaurant.atmosphere_images
+					),
+					getCashbackRate(restaurant.id),
+				]);
 				setIsCheckedIn(isCheckedIn);
+				setFoodImages(food_urls);
+				setAtmosphereImages(atmosphere_urls);
+				setCashbackRate(cashbackRate);
 			} catch (error) {
-				console.error('Error checking if recently checked in', error);
+				// TODO: Handle error
 			} finally {
 				setIsLoading(false);
 			}
 		};
-		checkIfRecentlyCheckedIn();
-	}, [restaurant.id]);
+		getLocationInfo();
+	}, [restaurant.id, restaurant.food_images, restaurant.atmosphere_images]);
 
 	const handleCheckIn = useCallback(() => {
 		if (user?.id) {
@@ -86,7 +105,8 @@ export default function RestaurantModal({
 						<ChevronDown size={14} color="black" />
 					</Button>
 					<View className="flex-row gap-2">
-						<Button
+						{/* TODO: Add share and favorite buttons */}
+						{/* <Button
 							variant="ghost"
 							size="icon"
 							className="bg-white rounded-full shadow-sm"
@@ -113,7 +133,7 @@ export default function RestaurantModal({
 								size={18}
 								color={isFavorite ? 'red' : 'black'}
 							/>
-						</Button>
+						</Button> */}
 					</View>
 				</View>
 				<RestaurantModalContent
@@ -121,6 +141,9 @@ export default function RestaurantModal({
 					isCheckedIn={isCheckedIn}
 					handleCheckIn={handleCheckIn}
 					isLoading={isLoading}
+					foods_images={foodImages}
+					atmosphere_images={atmosphereImages}
+					cashback_rate={cashbackRate}
 				/>
 			</Modal>
 
@@ -132,6 +155,8 @@ export default function RestaurantModal({
 						isCheckedIn={isCheckedIn}
 						handleCheckIn={handleCheckIn}
 						isLoading={isLoading}
+						displayImage={foodImages[0]}
+						cashback_rate={cashbackRate}
 					/>
 				</Pressable>
 			)}
