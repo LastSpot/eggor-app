@@ -15,21 +15,33 @@ import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import useAuth from '@/hooks/useAuth';
 import * as Sentry from '@sentry/react-native';
+import {
+	useQuery,
+	useMutation,
+	useQueryClient,
+	QueryClient,
+	QueryClientProvider,
+} from '@tanstack/react-query';
+
+const queryClient = new QueryClient();
 
 Sentry.init({
-  dsn: 'https://c2fa5b718b09f0caab1fe99b1f20b556@o4509786810744832.ingest.us.sentry.io/4509786863042560',
+	dsn: 'https://c2fa5b718b09f0caab1fe99b1f20b556@o4509786810744832.ingest.us.sentry.io/4509786863042560',
 
-  // Adds more context data to events (IP address, cookies, user, etc.)
-  // For more information, visit: https://docs.sentry.io/platforms/react-native/data-management/data-collected/
-  sendDefaultPii: true,
+	// Adds more context data to events (IP address, cookies, user, etc.)
+	// For more information, visit: https://docs.sentry.io/platforms/react-native/data-management/data-collected/
+	sendDefaultPii: true,
 
-  // Configure Session Replay
-  replaysSessionSampleRate: 0.1,
-  replaysOnErrorSampleRate: 1,
-  integrations: [Sentry.mobileReplayIntegration(), Sentry.feedbackIntegration()],
+	// Configure Session Replay
+	replaysSessionSampleRate: 0.1,
+	replaysOnErrorSampleRate: 1,
+	integrations: [
+		Sentry.mobileReplayIntegration(),
+		Sentry.feedbackIntegration(),
+	],
 
-  // uncomment the line below to enable Spotlight (https://spotlightjs.com)
-  // spotlight: __DEV__,
+	// uncomment the line below to enable Spotlight (https://spotlightjs.com)
+	// spotlight: __DEV__,
 });
 
 SplashScreen.preventAutoHideAsync();
@@ -59,7 +71,7 @@ export default Sentry.wrap(function RootLayout() {
 	}
 
 	return (
-		<>
+		<QueryClientProvider client={queryClient}>
 			<Stack screenOptions={{ headerShown: false }}>
 				<Stack.Screen name="(auth)" />
 				<Stack.Screen name="(tabs)" />
@@ -67,6 +79,6 @@ export default Sentry.wrap(function RootLayout() {
 				<Stack.Screen name="+not-found" />
 			</Stack>
 			<PortalHost />
-		</>
+		</QueryClientProvider>
 	);
 });

@@ -1,9 +1,11 @@
-import { View, Text } from 'react-native';
+import { View, Text, SafeAreaView, ScrollView } from 'react-native';
 
 export default function Purchases() {
 	return (
-		<View>
-			<Text>Purchases</Text>
-		</View>
+		<SafeAreaView className="flex-1 bg-white">
+			<View>
+				<Text>Purchases</Text>
+			</View>
+		</SafeAreaView>
 	);
 }

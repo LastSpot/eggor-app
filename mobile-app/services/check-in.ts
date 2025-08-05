@@ -41,10 +41,10 @@ export const recentlyCheckedIn = async (location_id: string) => {
 export const getPastCheckins = async () => {
 	const { data, error } = await supabase
 		.from('check-in')
-		.select('location_id')
+		.select('*, locations(name, address)')
 		.order('checked_in_at', { ascending: false });
 	if (error) {
 		throw error;
 	}
-	return data;
+	return [];
 };
