@@ -1,7 +1,7 @@
 import { View, SafeAreaView, ScrollView } from 'react-native';
 import { Text } from '@/components/ui/text';
 import { useQuery } from '@tanstack/react-query';
-import { getPastCheckins } from '@/services/check-in';
+import { getCheckins } from '@/services/check-in';
 import { formatDate } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useFocusEffect } from 'expo-router';
@@ -25,7 +25,7 @@ export default function Checkins() {
 	} = useQuery<PastCheckin[]>({
 		queryKey: ['checkins'],
 		queryFn: async () => {
-			return getPastCheckins();
+			return getCheckins();
 		},
 	});
 
@@ -40,7 +40,9 @@ export default function Checkins() {
 			<ScrollView>
 				<View className="flex flex-col mx-5 mt-2 justify-center">
 					{isLoading ? (
-						<Skeleton className="h-[100px] w-[350px] mx-4 rounded-lg items-center justify-center" />
+						<View className="flex flex-col items-center justify-center gap-5">
+							<Skeleton className="h-[100px] w-[350px] mx-4 rounded-lg" />
+						</View>
 					) : checkins && checkins.length > 0 ? (
 						checkins.map((checkin) => (
 							<View

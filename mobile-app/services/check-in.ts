@@ -38,7 +38,7 @@ export const recentlyCheckedIn = async (location_id: string) => {
 	);
 };
 
-export const getPastCheckins = async () => {
+export const getCheckins = async () => {
 	const { data, error } = await supabase
 		.from('check-in')
 		.select('*, locations(name, address)')
@@ -46,5 +46,5 @@ export const getPastCheckins = async () => {
 	if (error) {
 		throw error;
 	}
-	return [];
+	return data;
 };
