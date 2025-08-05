@@ -1,6 +1,6 @@
 import { ScrollView, View, RefreshControl, SafeAreaView } from 'react-native';
 import { getPlaidAccounts } from '@/services/plaid';
-import { useState, useCallback, useEffect } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import BankCollapse from '@/components/wallet/BankCollapse';
 import { Text } from '@/components/ui/text';
 import { PlaidItem } from '@/types/Plaid';
@@ -8,50 +8,28 @@ import AddBankButton from '@/components/wallet/AddBankButton';
 import { SearchX, Landmark } from 'lucide-react-native';
 import { getBalance } from '@/services/balance';
 import { Separator } from '@/components/ui/separator';
-import { devEnv } from '@/lib/utils';
+
+type WalletData = {
+	accounts: PlaidItem[];
+	balance: number;
+};
 
 export default function Wallet() {
-	const [isLoading, setLoading] = useState(false);
-	const [accounts, setAccounts] = useState<PlaidItem[]>([]);
-	const [refreshing, setRefreshing] = useState(false);
-	const [error, setError] = useState<boolean | null>(false);
-	const [balance, setBalance] = useState<number>(0);
-
-	const fetchAccounts = useCallback(async () => {
-		try {
-			setLoading(true);
-			const accountsData = await getPlaidAccounts();
-			setAccounts(accountsData);
-		} catch (error) {
-			// TODO: Handle error
-			if (devEnv()) {
-				console.error('Error fetching bank accounts:', error);
-			}
-			setError(true);
-		} finally {
-			setLoading(false);
-		}
-	}, []);
-
-	useEffect(() => {
-		const loadAccounts = async () => {
-			await fetchAccounts();
-			const balanceData = await getBalance();
-			setBalance(balanceData);
-		};
-
-		loadAccounts();
-	}, [fetchAccounts]);
-
-	const onSuccess = useCallback(async () => {
-		await fetchAccounts();
-	}, [fetchAccounts]);
-
-	const onRefresh = useCallback(async () => {
-		setRefreshing(true);
-		await fetchAccounts();
-		setRefreshing(false);
-	}, [fetchAccounts]);
+	const {
+		data: walletData,
+		isLoading,
+		error,
+		refetch,
+	} = useQuery<WalletData>({
+		queryKey: ['walletData'],
+		queryFn: async () => {
+			const [accounts, balance] = await Promise.all([
+				getPlaidAccounts(),
+				getBalance(),
+			]);
+			return { accounts, balance };
+		},
+	});
 
 	return (
 		<SafeAreaView className="flex-1 bg-white">
@@ -60,7 +38,7 @@ export default function Wallet() {
 				refreshControl={
 					<RefreshControl
 						refreshing={isLoading}
-						onRefresh={onRefresh}
+						onRefresh={refetch}
 						tintColor="#ff2056" // iOS loading wheel color - rose
 						colors={['#ff2056', '#e01c4a']} // Android loading wheel colors - rose shades
 						progressBackgroundColor="#ff2056" // Android background - light rose
@@ -71,7 +49,9 @@ export default function Wallet() {
 					<Text className="text-4xl font-playfair-semibold">
 						Rewards Balance
 					</Text>
-					<Text className="text-4xl text-white">${balance}</Text>
+					<Text className="text-4xl text-white">
+						${walletData?.balance}
+					</Text>
 				</View>
 				<View className="flex flex-col mt-5 mb-5 gap-4 px-2">
 					{error ? (
@@ -85,18 +65,18 @@ export default function Wallet() {
 								accounts. Please check back later!
 							</Text>
 						</View>
-					) : isLoading && !refreshing ? (
+					) : isLoading ? (
 						<Text className="font-semibold">
 							Getting your accounts...
 						</Text>
-					) : accounts.length > 0 ? (
-						accounts.map((account, index) => (
+					) : walletData?.accounts &&
+					  walletData?.accounts.length > 0 ? (
+						walletData?.accounts.map((account, index) => (
 							<BankCollapse
 								key={`${account.item_id}-${index}`}
 								item={account}
 								loading={isLoading}
-								setLoading={setLoading}
-								onSuccess={onSuccess}
+								onSuccess={refetch}
 							/>
 						))
 					) : (
@@ -114,11 +94,7 @@ export default function Wallet() {
 					linked bank institutions by modifying them above!
 				</Text>
 				<Separator className="my-2" />
-				<AddBankButton
-					loading={isLoading}
-					setLoading={setLoading}
-					onSuccess={onSuccess}
-				/>
+				<AddBankButton loading={isLoading} onSuccess={refetch} />
 				<Text className="text-gray-500 text-center">
 					Note: always select all the accounts you want to connect
 					regardless of session.

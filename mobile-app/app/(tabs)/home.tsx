@@ -1,40 +1,21 @@
 import { View, SafeAreaView, RefreshControl, ScrollView } from 'react-native';
-import { useCallback, useState, useEffect } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import SearchBar from '@/components/home/SearchBar';
 import NearbyRestaurants from '@/components/restaurant/NearbyRestaurants';
 import { getNearbyLocations } from '@/services/locations';
-import { devEnv } from '@/lib/utils';
 
 export default function Home() {
-	const [nearbyLocations, setNearbyLocations] = useState<any[]>([]);
-	const [isLoading, setIsLoading] = useState(true);
-	const [error, setError] = useState<boolean | null>(false);
-
-	const fetchNearbyLocations = useCallback(async () => {
-		try {
-			setIsLoading(true);
-			const locations = await getNearbyLocations(['restaurant']);
-			// await new Promise((resolve) => setTimeout(resolve, 5000));
-			setNearbyLocations(locations);
-		} catch (error) {
-			if (devEnv()) {
-				console.error('Error fetching nearby locations:', error);
-			}
-			setError(true);
-			// You might want to show a toast or error message here
-		} finally {
-			setIsLoading(false);
-		}
-	}, []);
-
-	// Initial load
-	useEffect(() => {
-		fetchNearbyLocations();
-	}, [fetchNearbyLocations]);
-
-	const onRefresh = useCallback(async () => {
-		await fetchNearbyLocations();
-	}, [fetchNearbyLocations]);
+	const {
+		data: nearbyLocations,
+		isLoading,
+		error,
+		refetch,
+	} = useQuery({
+		queryKey: ['nearbyLocations'],
+		queryFn: async () => {
+			return await getNearbyLocations(['restaurant']);
+		},
+	});
 
 	return (
 		<SafeAreaView className="flex flex-col flex-1 bg-white">
@@ -42,7 +23,7 @@ export default function Home() {
 				refreshControl={
 					<RefreshControl
 						refreshing={isLoading}
-						onRefresh={onRefresh}
+						onRefresh={refetch}
 						tintColor="#ff2056" // iOS loading wheel color - rose
 						colors={['#ff2056', '#e01c4a']} // Android loading wheel colors - rose shades
 						progressBackgroundColor="#ff2056" // Android background - light rose
@@ -54,7 +35,7 @@ export default function Home() {
 					<NearbyRestaurants
 						locations={nearbyLocations}
 						isLoading={isLoading}
-						error={error ?? false}
+						error={error ? true : false}
 					/>
 				</View>
 			</ScrollView>

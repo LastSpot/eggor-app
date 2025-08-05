@@ -17,25 +17,20 @@ import { devEnv } from '@/lib/utils';
 export default function UnlinkDialog({
 	institution_id,
 	loading,
-	setLoading,
 	onSuccess,
 }: {
 	institution_id: string;
 	loading: boolean;
-	setLoading: (loading: boolean) => void;
 	onSuccess: () => void;
 }) {
 	const handleUnlink = async () => {
 		try {
-			setLoading(true);
 			await unlinkBank(institution_id);
 			onSuccess();
 		} catch (error) {
 			if (devEnv()) {
 				console.error('Error unlinking bank account:', error);
 			}
-		} finally {
-			setLoading(false);
 		}
 	};
 

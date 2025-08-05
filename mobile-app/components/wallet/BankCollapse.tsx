@@ -16,12 +16,10 @@ import { Text } from '@/components/ui/text';
 export default function BankCollapse({
 	item,
 	loading,
-	setLoading,
 	onSuccess,
 }: {
 	item: PlaidItem;
 	loading: boolean;
-	setLoading: (loading: boolean) => void;
 	onSuccess: () => void;
 }) {
 	const [isOpen, setIsOpen] = useState(true);
@@ -64,13 +62,11 @@ export default function BankCollapse({
 					<ModifyButton
 						institution_id={item.institution_id}
 						loading={loading}
-						setLoading={setLoading}
 						onSuccess={onSuccess}
 					/>
 					<UnlinkButton
 						institution_id={item.institution_id}
 						loading={loading}
-						setLoading={setLoading}
 						onSuccess={onSuccess}
 					/>
 					<CollapsibleTrigger asChild>
