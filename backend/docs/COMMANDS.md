@@ -32,11 +32,13 @@ pip install -r requirements.txt
 
 ## Running the Application
 
+The following commands are cross-platform and should be run in the terminal where you activated the virtual environment.
+
 ### Development Server
 
 This command starts the FastAPI development server with hot-reloading enabled. The application will be available at `http://localhost:8000`.
 
-```
+```bash
 fastapi dev
 ```
 
@@ -44,7 +46,7 @@ fastapi dev
 
 To start the FastAPI server in production mode:
 
-```
+```bash
 fastapi run
 ```
 
@@ -52,7 +54,7 @@ fastapi run
 
 For custom server configurations using uvicorn directly (example with uvicorn):
 
-```
+```bash
 uvicorn main:app --host 0.0.0.0 --reload
 ```
 
@@ -62,11 +64,13 @@ To expose your local development server to the internet for tasks like testing w
 
 Before running any ngrok command, make sure your local FastAPI server is running.
 
+The `ngrok` commands are cross-platform.
+
 #### Configuring a Named Tunnel
 
 To create a reusable tunnel with a consistent address, you first need to edit your ngrok configuration file. You can open it directly with this command:
 
-```
+```bash
 ngrok config edit
 ```
 
@@ -94,7 +98,7 @@ You can start your tunnel in one of two ways:
 
 This command starts the tunnel you defined in your configuration file (e.g., `your_tunnel_name`).
 
-```
+```bash
 ngrok start your_tunnel_name
 ```
 
@@ -102,7 +106,7 @@ ngrok start your_tunnel_name
 
 For a quick, temporary tunnel without any pre-configuration, use the following command.
 
-```
+```bash
 ngrok http 8000
 ```
 
