@@ -26,11 +26,13 @@ function AccountScreen() {
 	return (
 		<SafeAreaView className="flex flex-1 bg-white z-20">
 			{/* Header row */}
-			<View className="flex flex-row items-center px-4">
-				<Text className="flex-1 text-center font-playfair-semibold text-2xl text-black">
+			<View className="flex flex-row items-center justify-center px-4 mb-4">
+				<Text className="text-center font-playfair-semibold text-2xl text-black">
 					Account
 				</Text>
-				<DrawerButton />
+				<View className="absolute right-6">
+					<DrawerButton />
+				</View>
 			</View>
 
 			{/* Content: top tabs */}

@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/button';
 import { capitalizeFirstLetter } from '@/lib/utils';
 import { Text } from '@/components/ui/text';
 
+const eggor_icon = require('@/assets/img/EGGOR-ICON-BG-TRANSPARENT.png');
+
 export default function RestaurantDisplayCard({
 	restaurant,
 	isCheckedIn,
@@ -38,7 +40,8 @@ export default function RestaurantDisplayCard({
 				<Image
 					source={displayImage}
 					className="w-full h-48"
-					placeholder={require('@/assets/img/EGGOR-ICON-BG-TRANSPARENT.png')}
+					placeholder={eggor_icon}
+					placeholderContentFit="contain"
 					contentFit="cover"
 					style={{
 						width: '100%',
@@ -72,7 +75,8 @@ export default function RestaurantDisplayCard({
 						<Image
 							source={{ uri: restaurant.logo_url }}
 							className="w-8 h-8 rounded-2xl"
-							placeholder={require('@/assets/img/EGGOR-ICON-BG-TRANSPARENT.png')}
+							placeholder={eggor_icon}
+							placeholderContentFit="contain"
 							contentFit="cover"
 							cachePolicy="memory-disk"
 							style={{
@@ -88,7 +92,7 @@ export default function RestaurantDisplayCard({
 
 					{/* Price & Cuisine Type */}
 					<Text className="text-gray-500 text-sm mb-2 font-poppins-medium">
-						$$$ |{' '}
+						{/* $$$ |{' '} */}
 						{capitalizeFirstLetter(restaurant.tags.join(', '))}
 					</Text>
 

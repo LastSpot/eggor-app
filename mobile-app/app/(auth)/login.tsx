@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { emailLogin } from '@/services/auth';
 import { Eye, EyeOff, ChevronLeft } from 'lucide-react-native';
 import { Text } from '@/components/ui/text';
-import { capitalizeFirstLetter, isValidEmail } from '@/lib/utils';
+import { capitalizeFirstLetter, isValidEmail, devEnv } from '@/lib/utils';
 
 export default function LoginPage() {
 	const [email, setEmail] = useState('');
@@ -26,6 +26,9 @@ export default function LoginPage() {
 			await emailLogin(email, password);
 			router.replace('/home');
 		} catch (error) {
+			if (devEnv()) {
+				console.error('Error logging in:', error);
+			}
 			Alert.alert(
 				'Login failed',
 				error instanceof Error

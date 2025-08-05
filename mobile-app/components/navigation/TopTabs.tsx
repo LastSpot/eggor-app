@@ -55,6 +55,12 @@ export default function TopTabs() {
 				}}
 			/>
 			<MaterialTopTabs.Screen
+				name="checkins"
+				options={{
+					title: 'CHECK INS',
+				}}
+			/>
+			<MaterialTopTabs.Screen
 				name="favorites"
 				options={{
 					title: 'FAVORITES',

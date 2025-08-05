@@ -6,6 +6,7 @@ import { Map as MapIcon, LayoutList } from 'lucide-react-native';
 import { searchLocations } from '@/services/locations';
 import { useLocalSearchParams } from 'expo-router/build/hooks';
 import RestaurantList from '@/components/restaurant/RestaurantList';
+import { devEnv } from '@/lib/utils';
 
 export default function Search() {
 	const [displayMap, setDisplayMap] = useState(true);
@@ -23,6 +24,9 @@ export default function Search() {
 				setLocations(data);
 			} catch (error) {
 				// TODO: Handle error
+				if (devEnv()) {
+					console.error('Error searching locations:', error);
+				}
 			} finally {
 				setIsLoading(false);
 			}

@@ -6,9 +6,9 @@ export const getCashbackRate = async (restaurant_id: string) => {
 		.select('cashback_rate')
 		.eq('location_id', restaurant_id)
 		.limit(1)
-		.single();
+		.maybeSingle();
 	if (error) {
 		throw error;
 	}
-	return data.cashback_rate;
+	return data ? data.cashback_rate : 0;
 };

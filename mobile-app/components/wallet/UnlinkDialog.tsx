@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { unlinkBank } from '@/services/plaid';
 import { Link2Off } from 'lucide-react-native';
 import { Text } from 'react-native';
+import { devEnv } from '@/lib/utils';
 
 export default function UnlinkDialog({
 	institution_id,
@@ -30,7 +31,9 @@ export default function UnlinkDialog({
 			await unlinkBank(institution_id);
 			onSuccess();
 		} catch (error) {
-			// TODO: Handle error
+			if (devEnv()) {
+				console.error('Error unlinking bank account:', error);
+			}
 		} finally {
 			setLoading(false);
 		}

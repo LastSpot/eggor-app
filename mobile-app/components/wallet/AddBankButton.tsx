@@ -2,8 +2,8 @@ import { Text } from 'react-native';
 import { Button } from '@/components/ui/button';
 import { getPlaidLinkToken, checkLinkSession } from '@/services/plaid';
 import { useState, useEffect } from 'react';
-
 import { LinkSuccess, create, open } from 'react-native-plaid-link-sdk';
+import { devEnv } from '@/lib/utils';
 
 export default function AddBankButton({
 	onSuccess,
@@ -22,7 +22,9 @@ export default function AddBankButton({
 			await checkLinkSession(success.metadata, success.publicToken);
 			onSuccess();
 		} catch (error) {
-			// TODO: Handle error
+			if (devEnv()) {
+				console.error('Error checking link session:', error);
+			}
 		} finally {
 			setLoading(false);
 		}
@@ -35,7 +37,9 @@ export default function AddBankButton({
 			create({ token: token });
 			setLinkReady(true);
 		} catch (error) {
-			// TODO: Handle error
+			if (devEnv()) {
+				console.error('Error getting link token:', error);
+			}
 		} finally {
 			setLoading(false);
 		}
@@ -47,7 +51,9 @@ export default function AddBankButton({
 		try {
 			open({ onSuccess: handleSuccess, onExit: handleExit });
 		} catch (error) {
-			// TODO: Handle error
+			if (devEnv()) {
+				console.error('Error opening link:', error);
+			}
 		}
 	};
 
@@ -59,7 +65,9 @@ export default function AddBankButton({
 				create({ token: token });
 				setLinkReady(true);
 			} catch (error) {
-				// TODO: Handle error
+				if (devEnv()) {
+					console.error('Error getting link token:', error);
+				}
 			} finally {
 				setLoading(false);
 			}

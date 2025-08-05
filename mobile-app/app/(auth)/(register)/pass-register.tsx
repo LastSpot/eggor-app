@@ -6,7 +6,7 @@ import { Button } from '~/components/ui/button';
 import { Link, useRouter } from 'expo-router';
 import { Input } from '~/components/ui/input';
 import { emailRegister } from '@/services/auth';
-import { capitalizeFirstLetter } from '@/lib/utils';
+import { capitalizeFirstLetter, devEnv } from '@/lib/utils';
 
 export default function PassRegister() {
 	const { formData, updateFormData } = useContext(AuthFormContext);
@@ -30,6 +30,9 @@ export default function PassRegister() {
 			);
 			router.replace('/home');
 		} catch (error) {
+			if (devEnv()) {
+				console.error('Error registering:', error);
+			}
 			Alert.alert(
 				'Registration failed',
 				error instanceof Error

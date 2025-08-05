@@ -8,6 +8,7 @@ import { insertCheckin, recentlyCheckedIn } from '@/services/check-in';
 import { getLocationImages } from '@/services/locations';
 import { getCashbackRate } from '@/services/rates';
 import useAuth from '@/hooks/useAuth';
+import { devEnv } from '@/lib/utils';
 
 interface RestaurantModalProps {
 	restaurant: any;
@@ -33,7 +34,7 @@ export default function RestaurantModal({
 }: RestaurantModalProps) {
 	const { user } = useAuth();
 	const [isModalVisible, setIsModalVisible] = useState(visible);
-	const [isFavorite, setIsFavorite] = useState(false);
+	// const [isFavorite, setIsFavorite] = useState(false);
 	const [isCheckedIn, setIsCheckedIn] = useState(false);
 	const [isLoading, setIsLoading] = useState(false);
 	const [foodImages, setFoodImages] = useState<string[]>([]);
@@ -67,12 +68,18 @@ export default function RestaurantModal({
 				setCashbackRate(cashbackRate);
 			} catch (error) {
 				// TODO: Handle error
+				if (devEnv()) {
+					console.error(
+						`Error for restaurant modal ${restaurant.name}`
+					);
+					console.error(error);
+				}
 			} finally {
 				setIsLoading(false);
 			}
 		};
 		getLocationInfo();
-	}, [restaurant.id, restaurant.food_images, restaurant.atmosphere_images]);
+	}, [restaurant]);
 
 	const handleCheckIn = useCallback(() => {
 		if (user?.id) {

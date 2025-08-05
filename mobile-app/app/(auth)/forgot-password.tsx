@@ -5,7 +5,7 @@ import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
 import { ChevronLeft } from 'lucide-react-native';
 import { forgotPassword } from '@/services/auth';
-import { isValidEmail } from '@/lib/utils';
+import { isValidEmail, devEnv } from '@/lib/utils';
 
 export default function ForgotPassword() {
 	const [email, setEmail] = useState('');
@@ -21,6 +21,9 @@ export default function ForgotPassword() {
 			await forgotPassword(email);
 			setSubmitted(true);
 		} catch (error) {
+			if (devEnv()) {
+				console.error('Error resetting password:', error);
+			}
 			Alert.alert(
 				'Forgot Password failed',
 				error instanceof Error

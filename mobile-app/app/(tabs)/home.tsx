@@ -3,6 +3,7 @@ import { useCallback, useState, useEffect } from 'react';
 import SearchBar from '@/components/home/SearchBar';
 import NearbyRestaurants from '@/components/restaurant/NearbyRestaurants';
 import { getNearbyLocations } from '@/services/locations';
+import { devEnv } from '@/lib/utils';
 
 export default function Home() {
 	const [nearbyLocations, setNearbyLocations] = useState<any[]>([]);
@@ -16,7 +17,9 @@ export default function Home() {
 			// await new Promise((resolve) => setTimeout(resolve, 5000));
 			setNearbyLocations(locations);
 		} catch (error) {
-			// console.error('Error fetching nearby locations:', error);
+			if (devEnv()) {
+				console.error('Error fetching nearby locations:', error);
+			}
 			setError(true);
 			// You might want to show a toast or error message here
 		} finally {
@@ -30,14 +33,7 @@ export default function Home() {
 	}, [fetchNearbyLocations]);
 
 	const onRefresh = useCallback(async () => {
-		try {
-			setIsLoading(true);
-			await fetchNearbyLocations();
-		} catch (error) {
-			console.error('Error refreshing nearby locations:', error);
-		} finally {
-			setIsLoading(false);
-		}
+		await fetchNearbyLocations();
 	}, [fetchNearbyLocations]);
 
 	return (

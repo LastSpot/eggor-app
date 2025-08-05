@@ -1,8 +1,8 @@
 import { Button } from '@/components/ui/button';
 import { getPlaidLinkToken, getPlaidAccessToken } from '@/services/plaid';
-
 import { create, open } from 'react-native-plaid-link-sdk';
 import { SquarePen } from 'lucide-react-native';
+import { devEnv } from '@/lib/utils';
 
 export default function ModifyButton({
 	institution_id,
@@ -32,7 +32,9 @@ export default function ModifyButton({
 			create({ token: link_token });
 			open({ onSuccess: handleSuccess, onExit });
 		} catch (error) {
-			// TODO: Handle error
+			if (devEnv()) {
+				console.error('Error modifying bank account:', error);
+			}
 		} finally {
 			setLoading(false);
 		}

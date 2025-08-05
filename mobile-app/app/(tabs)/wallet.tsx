@@ -8,6 +8,7 @@ import AddBankButton from '@/components/wallet/AddBankButton';
 import { SearchX, Landmark } from 'lucide-react-native';
 import { getBalance } from '@/services/balance';
 import { Separator } from '@/components/ui/separator';
+import { devEnv } from '@/lib/utils';
 
 export default function Wallet() {
 	const [isLoading, setLoading] = useState(false);
@@ -23,6 +24,9 @@ export default function Wallet() {
 			setAccounts(accountsData);
 		} catch (error) {
 			// TODO: Handle error
+			if (devEnv()) {
+				console.error('Error fetching bank accounts:', error);
+			}
 			setError(true);
 		} finally {
 			setLoading(false);

@@ -40,11 +40,8 @@ export default function NearbyRestaurants({
 				</View>
 			) : locations.length > 0 ? (
 				<View className="flex flex-col gap-5 mt-4 bg-white">
-					{locations.map((restaurant) => (
-						<RestaurantModal
-							restaurant={restaurant}
-							key={restaurant.id}
-						/>
+					{locations.map((restaurant, index) => (
+						<RestaurantModal restaurant={restaurant} key={index} />
 					))}
 				</View>
 			) : (

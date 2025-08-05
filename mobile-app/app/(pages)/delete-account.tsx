@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { deleteUser } from '@/services/auth';
 import { useState } from 'react';
+import { devEnv } from '@/lib/utils';
 
 export default function DeleteAccount() {
 	const router = useRouter();
@@ -15,7 +16,9 @@ export default function DeleteAccount() {
 			await deleteUser();
 			router.replace('/');
 		} catch (error) {
-			console.error(error);
+			if (devEnv()) {
+				console.error('Error deleting user:', error);
+			}
 		} finally {
 			setIsLoading(false);
 		}

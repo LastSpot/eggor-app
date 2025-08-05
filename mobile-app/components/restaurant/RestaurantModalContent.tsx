@@ -261,7 +261,7 @@ export default function RestaurantModalContent({
 						{restaurant.name}
 					</Text>
 					<Text className="font-poppins text-gray-500">
-						$$$ |{' '}
+						{/* $$$ |{' '} */}
 						{capitalizeFirstLetter(restaurant.tags.join(', '))}
 					</Text>
 					{/* TODO: Add reviews and menu button */}
