@@ -41,14 +41,14 @@ export default function SearchBar() {
 			clearTimeout(debounceRef.current);
 		}
 
-		// Set new timeout to update URL after 300ms of no typing
+		// Set new timeout to update URL after 350ms of no typing
 		debounceRef.current = setTimeout(() => {
 			if (text.trim()) {
 				router.setParams({ query: text });
 			} else {
 				router.setParams({ query: '' });
 			}
-		}, 300);
+		}, 350);
 	};
 
 	// Cleanup timeout on unmount

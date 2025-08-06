@@ -1,38 +1,23 @@
 import { View, TouchableOpacity } from 'react-native';
 import SearchBar from '@/components/search/SearchBar';
 import Map from '@/components/map/Map';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Map as MapIcon, LayoutList } from 'lucide-react-native';
 import { searchLocations } from '@/services/locations';
 import { useLocalSearchParams } from 'expo-router/build/hooks';
 import RestaurantList from '@/components/restaurant/RestaurantList';
-import { devEnv } from '@/lib/utils';
+import { useQuery } from '@tanstack/react-query';
 
 export default function Search() {
 	const [displayMap, setDisplayMap] = useState(true);
-	const [locations, setLocations] = useState<any[]>([]);
-	const [isLoading, setIsLoading] = useState(false);
+	// const [locations, setLocations] = useState<any[]>([]);
+	// const [isLoading, setIsLoading] = useState(false);
 	const { query } = useLocalSearchParams();
 
-	useEffect(() => {
-		const fetchLocations = async () => {
-			try {
-				setIsLoading(true);
-				const data = await searchLocations(
-					query ? (query as string) : ''
-				);
-				setLocations(data);
-			} catch (error) {
-				// TODO: Handle error
-				if (devEnv()) {
-					console.error('Error searching locations:', error);
-				}
-			} finally {
-				setIsLoading(false);
-			}
-		};
-		fetchLocations();
-	}, [query]);
+	const { data: locations, isLoading } = useQuery({
+		queryKey: ['locations', query],
+		queryFn: () => searchLocations(query ? (query as string) : ''),
+	});
 
 	return (
 		<View className="flex-1">
