@@ -1,21 +1,23 @@
 import { View, SafeAreaView, ScrollView } from 'react-native';
 import { Text } from '@/components/ui/text';
 import { useQuery } from '@tanstack/react-query';
-import { getPurchases } from '@/services/purchases';
+import { getTransactions } from '@/services/transactions';
 import { formatDate } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useFocusEffect } from 'expo-router';
 import { useCallback } from 'react';
 import { ShoppingBag } from 'lucide-react-native';
 
-type PastPurchase = {
+type Transaction = {
 	id: string;
 	created_at: string;
+	amount: number;
+	authorized_date: string;
+	posted_date: string;
+	location_name: string;
 	locations: {
-		name: string;
 		address: string;
 	};
-	amount: number;
 };
 
 export default function Purchases() {
@@ -23,10 +25,10 @@ export default function Purchases() {
 		data: purchases,
 		isLoading,
 		refetch,
-	} = useQuery<PastPurchase[]>({
+	} = useQuery<Transaction[]>({
 		queryKey: ['purchases'],
 		queryFn: async () => {
-			return getPurchases();
+			return getTransactions();
 		},
 	});
 
@@ -53,12 +55,21 @@ export default function Purchases() {
 								<Text className="text-black text-sm">
 									{formatDate(purchase.created_at)}
 								</Text>
-								<Text className="text-black text-lg font-playfair-semibold">
-									{purchase.locations.name}
-								</Text>
-								<Text className="text-black text-sm">
-									{purchase.locations.address}
-								</Text>
+								<View className="flex flex-row items-center justify-between">
+									<View className="flex flex-col">
+										<Text className="text-black text-lg font-playfair-semibold">
+											{purchase.location_name}
+										</Text>
+										<Text className="text-black text-sm">
+											{purchase.locations.address}
+										</Text>
+									</View>
+									<View className="flex flex-col items-end">
+										<Text className="text-black text-lg font-semibold">
+											${purchase.amount.toFixed(2)}
+										</Text>
+									</View>
+								</View>
 							</View>
 						))
 					) : (
