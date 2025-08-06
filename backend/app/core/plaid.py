@@ -2,7 +2,7 @@ from app.core.config import settings
 import plaid
 from plaid.api import plaid_api
 
-if settings.app_environment == "production":
+if settings.app_environment == "prod":
     environment = plaid.Environment.Production
     secret = settings.plaid_production_secret
 else:

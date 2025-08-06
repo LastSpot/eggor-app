@@ -32,6 +32,8 @@ def setup_logging():
         root_logger.addHandler(console_handler)
     # File Handler for development
     else:
-        file_handler = RotatingFileHandler(LOG_FILE, maxBytes=10_000_000, backupCount=5)
+        file_handler = RotatingFileHandler(
+            LOG_FILE, maxBytes=10_000_000, backupCount=5, encoding="utf-8"
+        )
         file_handler.setFormatter(formatter)
         root_logger.addHandler(file_handler)

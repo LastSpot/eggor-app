@@ -6,6 +6,7 @@ from fastapi import Request
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
 from starlette.responses import Response
 from starlette.types import ASGIApp
+import pprint
 
 
 class LoggingMiddleware(BaseHTTPMiddleware):
@@ -52,8 +53,7 @@ class LoggingMiddleware(BaseHTTPMiddleware):
                         pretty_body = pretty_body[:1000] + "\n..."
 
                     print("│ Response Body:")
-                    for line in pretty_body.split("\n"):
-                        print(f"│   {line}")
+                    pprint.pprint(pretty_body)
             except (UnicodeDecodeError, json.JSONDecodeError):
                 print("│ Response Body: <Could not decode as JSON>")
 

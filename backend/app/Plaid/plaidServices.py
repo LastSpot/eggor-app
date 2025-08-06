@@ -10,15 +10,12 @@ from plaid.model.item_get_request import ItemGetRequest
 from plaid.model.institutions_get_by_id_request import InstitutionsGetByIdRequest
 from plaid.model.accounts_get_request import AccountsGetRequest
 from plaid.model.transactions_sync_request import TransactionsSyncRequest
-from plaid.model.sandbox_transactions_create_request import (
-    SandboxTransactionsCreateRequest,
-)
 from fastapi import HTTPException
 from app.core.supabase import supabase_client
 from app.core.config import settings
-from datetime import date
 import asyncio
 import logging
+import pprint
 
 logger = logging.getLogger(__name__)
 
@@ -46,10 +43,10 @@ async def create_link_token(user_id: str, plaid_access_token: str = None):
         ]  # TODO: Add Transfer
         if settings.app_environment == "dev":
             request["webhook"] = (
-                "https://bf30bd12acc3.ngrok-free.app/plaid/log-transaction"  # TODO: update webhook
+                "https://honest-publicly-corgi.ngrok-free.app/plaid/webhooks/log-transaction"  # TODO: update webhook
             )
         else:
-            request["webhook"] = "https://api.eggor.app/plaid/log-transaction"
+            request["webhook"] = "https://api.eggor.app/plaid/webhooks/log-transaction"
 
     try:
         response = plaid_client.link_token_create(request)
@@ -87,8 +84,13 @@ async def exchange_public_token(user_id: str, public_token: str):
             "cursor": transactions_response.next_cursor,
         }
 
+        if settings.app_environment == "dev":
+            plaid_items_table = "dev_plaid_items"
+        else:
+            plaid_items_table = "plaid_items"
+
         # Store item details in Supabase
-        supabase_client.table("plaid_items").upsert(
+        supabase_client.table(plaid_items_table).upsert(
             item_data, on_conflict="user_id,institution_id"
         ).execute()
 
@@ -127,8 +129,13 @@ async def get_institution(id: str):
 
 async def get_accounts(user_id: str):
     try:
+        if settings.app_environment == "dev":
+            plaid_items_table = "dev_plaid_items"
+        else:
+            plaid_items_table = "plaid_items"
+
         items_response = (
-            supabase_client.table("plaid_items")
+            supabase_client.table(plaid_items_table)
             .select(
                 "institution_id, institution_name, institution_logo, institution_color, access_token"
             )
@@ -141,10 +148,16 @@ async def get_accounts(user_id: str):
 
         data = items_response.data
 
+        # pprint.pprint(data)
+
         for item in data:
             request = AccountsGetRequest(access_token=item["access_token"])
             response = plaid_client.accounts_get(request)
             item["accounts"] = [account.to_dict() for account in response.accounts]
+
+        # print("--------------------------------")
+        # pprint.pprint(data)
+        # print("--------------------------------")
 
         return data
     except Exception as e:
@@ -173,8 +186,13 @@ async def log_transaction(item_id: str):
     BATCH_SIZE = 25
 
     try:
+        if settings.app_environment == "dev":
+            plaid_items_table = "dev_plaid_items"
+        else:
+            plaid_items_table = "plaid_items"
+
         response = (
-            supabase_client.table("plaid_items")
+            supabase_client.table(plaid_items_table)
             .select("*")
             .eq("item_id", item_id)
             .single()
@@ -199,6 +217,8 @@ async def log_transaction(item_id: str):
             modified.extend(transactions_response.modified)
             removed.extend(transactions_response.removed)
 
+        pprint.pprint(added)
+
         # Process added transactions in batches
         for i in range(0, len(added), BATCH_SIZE):
             batch = added[i : i + BATCH_SIZE]
@@ -215,31 +235,6 @@ async def log_transaction(item_id: str):
         raise HTTPException(
             status_code=400, detail=f"Error in log transaction service: {str(e)}"
         )
-
-
-async def create_sandbox_transaction():
-    access_token = "access-sandbox-ea77c144-9a75-4818-8557-a766d48ea154"
-
-    request = SandboxTransactionsCreateRequest(
-        access_token=access_token,
-        transactions=[
-            {
-                "amount": 100.50,
-                "date_posted": date.fromisoformat("2025-08-02"),
-                "date_transacted": date.fromisoformat("2025-08-01"),
-                "description": "Tim Hortons",
-            },
-            # {
-            #     "amount": -25.75,
-            #     "date_posted": date.fromisoformat("2025-08-02"),
-            #     "date_transacted": date.fromisoformat("2025-08-02"),
-            #     "description": "BestBuy",
-            #     "iso_currency_code": "CAD",
-            # },
-        ],
-    )
-    plaid_client.sandbox_transactions_create(request)
-    return
 
 
 async def process_added_transaction(transaction, user_id):

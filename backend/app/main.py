@@ -1,12 +1,18 @@
 from fastapi import Depends, FastAPI, Request
 from starlette.responses import FileResponse, JSONResponse, PlainTextResponse
+
 from app.core.config import settings, limiter
+
 from app.Plaid.plaidRoutes import plaidRouter
 from app.User.userRoutes import userRouter
 from app.Plaid.plaidWebhooks import plaidWebhooksRouter
+from app.Plaid.Sandbox.plaidSandboxWebhooks import plaidSandboxWebhooksRouter
+
 from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
+
 import logging
+
 from app.core.logging_config import setup_logging
 from app.core.security import get_current_user
 from app.core.middleware import LoggingMiddleware
@@ -36,6 +42,11 @@ app.include_router(
 app.include_router(userRouter, prefix="/user", tags=["User Auth"])
 app.include_router(
     plaidWebhooksRouter, prefix="/plaid/webhooks", tags=["Plaid Webhooks"]
+)
+app.include_router(
+    plaidSandboxWebhooksRouter,
+    prefix="/plaid/sandbox/webhooks",
+    tags=["Plaid Sandbox Webhooks"],
 )
 
 
