@@ -1,7 +1,7 @@
 import { View, Modal, Pressable } from 'react-native';
 import { useCallback, useState, useEffect } from 'react';
 import RestaurantModalContent from './RestaurantModalContent';
-import { ChevronDown, Share, Heart } from 'lucide-react-native';
+import { ChevronDown } from 'lucide-react-native';
 import { Button } from '@/components/ui/button';
 import RestaurantDisplayCard from './RestaurantDisplayCard';
 import { insertCheckin, recentlyCheckedIn } from '@/services/check-in';
@@ -9,6 +9,7 @@ import { getLocationImages } from '@/services/locations';
 import { getCashbackRate } from '@/services/rates';
 import useAuth from '@/hooks/useAuth';
 import { devEnv } from '@/lib/utils';
+import { useQuery, useMutation } from '@tanstack/react-query';
 
 interface RestaurantModalProps {
 	restaurant: any;
@@ -26,6 +27,13 @@ interface RestaurantModalProps {
 	hideCard?: boolean;
 }
 
+type ModalData = {
+	isCheckedIn: boolean;
+	foodImages: string[];
+	atmosphereImages: string[];
+	cashbackRate: number;
+};
+
 export default function RestaurantModal({
 	restaurant,
 	visible = false,
@@ -34,27 +42,16 @@ export default function RestaurantModal({
 }: RestaurantModalProps) {
 	const { user } = useAuth();
 	const [isModalVisible, setIsModalVisible] = useState(visible);
-	// const [isFavorite, setIsFavorite] = useState(false);
-	const [isCheckedIn, setIsCheckedIn] = useState(false);
-	const [isLoading, setIsLoading] = useState(false);
-	const [foodImages, setFoodImages] = useState<string[]>([]);
-	const [atmosphereImages, setAtmosphereImages] = useState<string[]>([]);
-	const [cashbackRate, setCashbackRate] = useState<number>(0);
 
-	// Keep internal state in sync with external control
-	useEffect(() => {
-		setIsModalVisible(visible);
-	}, [visible]);
-
-	useEffect(() => {
-		const getLocationInfo = async () => {
-			try {
-				setIsLoading(true);
-				const [
-					isCheckedIn,
-					{ food_urls, atmosphere_urls },
-					cashbackRate,
-				] = await Promise.all([
+	const {
+		data: modalData,
+		isLoading,
+		refetch,
+	} = useQuery({
+		queryKey: ['modalData', restaurant.id],
+		queryFn: async (): Promise<ModalData> => {
+			const [isCheckedIn, { food_urls, atmosphere_urls }, cashbackRate] =
+				await Promise.all([
 					recentlyCheckedIn(restaurant.id),
 					getLocationImages(
 						restaurant.food_images,
@@ -62,36 +59,80 @@ export default function RestaurantModal({
 					),
 					getCashbackRate(restaurant.id),
 				]);
-				setIsCheckedIn(isCheckedIn);
-				setFoodImages(food_urls);
-				setAtmosphereImages(atmosphere_urls);
-				setCashbackRate(cashbackRate);
-			} catch (error) {
-				// TODO: Handle error
-				if (devEnv()) {
-					console.error(
-						`Error for restaurant modal ${restaurant.name}`
-					);
-					console.error(error);
-				}
-			} finally {
-				setIsLoading(false);
+			return {
+				isCheckedIn,
+				foodImages: food_urls,
+				atmosphereImages: atmosphere_urls,
+				cashbackRate,
+			};
+		},
+	});
+
+	const { mutate: performCheckIn, isPending: isCheckingIn } = useMutation({
+		mutationFn: () => {
+			if (!user?.id) {
+				throw new Error('User is not authenticated.');
 			}
-		};
-		getLocationInfo();
-	}, [restaurant]);
+			return insertCheckin(user.id, restaurant.id);
+		},
+		onSuccess: () => {
+			refetch();
+		},
+		onError: (error) => {
+			if (devEnv()) {
+				console.error('Check-in failed:', error);
+			}
+		},
+	});
+
+	// Keep internal state in sync with external control
+	useEffect(() => {
+		setIsModalVisible(visible);
+	}, [visible]);
+	// 	const getLocationInfo = async () => {
+	// 		try {
+	// 			setIsLoading(true);
+	// 			const [
+	// 				isCheckedIn,
+	// 				{ food_urls, atmosphere_urls },
+	// 				cashbackRate,
+	// 			] = await Promise.all([
+	// 				recentlyCheckedIn(restaurant.id),
+	// 				getLocationImages(
+	// 					restaurant.food_images,
+	// 					restaurant.atmosphere_images
+	// 				),
+	// 				getCashbackRate(restaurant.id),
+	// 			]);
+	// 			setIsCheckedIn(isCheckedIn);
+	// 			setFoodImages(food_urls);
+	// 			setAtmosphereImages(atmosphere_urls);
+	// 			setCashbackRate(cashbackRate);
+	// 		} catch (error) {
+	// 			// TODO: Handle error
+	// 			if (devEnv()) {
+	// 				console.error(
+	// 					`Error for restaurant modal ${restaurant.name}`
+	// 				);
+	// 				console.error(error);
+	// 			}
+	// 		} finally {
+	// 			setIsLoading(false);
+	// 		}
+	// 	};
+	// 	getLocationInfo();
+	// }, [restaurant]);
 
 	const handleCheckIn = useCallback(() => {
-		if (user?.id) {
-			insertCheckin(user.id, restaurant.id);
-			setIsCheckedIn(true);
-		}
-	}, [user?.id, restaurant.id]);
+		performCheckIn();
+	}, [performCheckIn]);
 
 	const closeModal = () => {
 		setIsModalVisible(false);
 		onClose?.();
 	};
+
+	const isBusy = isLoading || isCheckingIn;
 
 	return (
 		<View className="flex-1 bg-white">
@@ -145,12 +186,12 @@ export default function RestaurantModal({
 				</View>
 				<RestaurantModalContent
 					restaurant={restaurant}
-					isCheckedIn={isCheckedIn}
+					isCheckedIn={modalData?.isCheckedIn ?? false}
 					handleCheckIn={handleCheckIn}
-					isLoading={isLoading}
-					foods_images={foodImages}
-					atmosphere_images={atmosphereImages}
-					cashback_rate={cashbackRate}
+					isLoading={isBusy}
+					foods_images={modalData?.foodImages ?? []}
+					atmosphere_images={modalData?.atmosphereImages ?? []}
+					cashback_rate={modalData?.cashbackRate ?? 0}
 				/>
 			</Modal>
 
@@ -159,11 +200,11 @@ export default function RestaurantModal({
 				<Pressable onPress={() => setIsModalVisible(true)}>
 					<RestaurantDisplayCard
 						restaurant={restaurant}
-						isCheckedIn={isCheckedIn}
+						isCheckedIn={modalData?.isCheckedIn ?? false}
 						handleCheckIn={handleCheckIn}
-						isLoading={isLoading}
-						displayImage={foodImages[0]}
-						cashback_rate={cashbackRate}
+						isLoading={isBusy}
+						displayImage={modalData?.foodImages[0] ?? ''}
+						cashback_rate={modalData?.cashbackRate ?? 0}
 					/>
 				</Pressable>
 			)}

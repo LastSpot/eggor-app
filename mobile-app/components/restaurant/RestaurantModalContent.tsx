@@ -14,7 +14,6 @@ import { useEffect, useRef, useState } from 'react';
 import { capitalizeFirstLetter } from '@/lib/utils';
 import {
 	EggFried,
-	SquareMenu,
 	CircleDollarSign,
 	Utensils,
 	MapPin,

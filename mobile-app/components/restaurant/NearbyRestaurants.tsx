@@ -4,7 +4,9 @@ import RestaurantDisplaySkeleton from './RestaurantDisplaySkeleton';
 import RestaurantModal from './RestaurantModal';
 import { SearchX } from 'lucide-react-native';
 import * as Location from 'expo-location';
-import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { useFocusEffect } from 'expo-router';
+import { useCallback } from 'react';
 
 interface NearbyRestaurantsProps {
 	locations: any[];
@@ -17,16 +19,20 @@ export default function NearbyRestaurants({
 	isLoading,
 	error,
 }: NearbyRestaurantsProps) {
-	const [locationPermission, setLocationPermission] = useState(false);
-
-	useEffect(() => {
-		const requestLocationPermission = async () => {
+	const { data: locationPermission, refetch } = useQuery({
+		queryKey: ['locationPermission'],
+		queryFn: async () => {
 			const { status } =
 				await Location.requestForegroundPermissionsAsync();
-			setLocationPermission(status === 'granted');
-		};
-		requestLocationPermission();
-	}, []);
+			return status === 'granted';
+		},
+	});
+
+	useFocusEffect(
+		useCallback(() => {
+			refetch();
+		}, [refetch])
+	);
 
 	return (
 		<View className="flex flex-col border-t-1 w-full px-4 bg-white">
