@@ -7,42 +7,36 @@ import { Link, useRouter } from 'expo-router';
 import { Input } from '~/components/ui/input';
 import { emailRegister } from '@/services/auth';
 import { capitalizeFirstLetter, devEnv } from '@/lib/utils';
+import { useMutation } from '@tanstack/react-query';
 
 export default function PassRegister() {
 	const { formData, updateFormData } = useContext(AuthFormContext);
-	const [loading, setLoading] = useState(false);
 	const [confirmPassword, setConfirmPassword] = useState('');
 	const [showPassword, setShowPassword] = useState(false);
 	const router = useRouter();
 
-	const isFormValid =
-		(formData.password || '').trim() !== '' &&
-		(confirmPassword || '').trim() !== '' &&
-		formData.password === confirmPassword;
-
-	const handleRegister = async () => {
-		try {
-			setLoading(true);
-			await emailRegister(
-				formData.name,
-				formData.email,
-				formData.password
-			);
+	const { mutate: register, isPending } = useMutation({
+		mutationFn: () =>
+			emailRegister(formData.name, formData.email, formData.password),
+		onSuccess: () => {
 			router.replace('/home');
-		} catch (error) {
+		},
+		onError: (error: Error) => {
 			if (devEnv()) {
 				console.error('Error registering:', error);
 			}
 			Alert.alert(
 				'Registration failed',
-				error instanceof Error
-					? capitalizeFirstLetter(error.message)
-					: 'An unexpected error occurred'
+				capitalizeFirstLetter(error.message) ||
+					'An unexpected error occurred'
 			);
-		} finally {
-			setLoading(false);
-		}
-	};
+		},
+	});
+
+	const isFormValid =
+		(formData.password || '').trim() !== '' &&
+		(confirmPassword || '').trim() !== '' &&
+		formData.password === confirmPassword;
 
 	return (
 		<SafeAreaView className="flex flex-col flex-1 bg-white">
@@ -134,11 +128,11 @@ export default function PassRegister() {
 				<Button
 					size="lg"
 					className="w-[350px] mb-10 bg-[#ff2056] rounded-lg items-center justify-center"
-					onPress={handleRegister}
-					disabled={!isFormValid || loading}
+					onPress={() => register()}
+					disabled={!isFormValid || isPending}
 				>
 					<Text className="text-white font-poppins text-xl">
-						{loading ? 'CRACKING A NEW EGG...' : 'CREATE ACCOUNT'}
+						{isPending ? 'CRACKING A NEW EGG...' : 'CREATE ACCOUNT'}
 					</Text>
 				</Button>
 			</View>

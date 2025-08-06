@@ -68,7 +68,7 @@ export default function RestaurantModal({
 		},
 	});
 
-	const { mutate: performCheckIn, isPending: isCheckingIn } = useMutation({
+	const { mutate: performCheckIn, isPending } = useMutation({
 		mutationFn: () => {
 			if (!user?.id) {
 				throw new Error('User is not authenticated.');
@@ -132,7 +132,7 @@ export default function RestaurantModal({
 		onClose?.();
 	};
 
-	const isBusy = isLoading || isCheckingIn;
+	const isBusy = isLoading || isPending;
 
 	return (
 		<View className="flex-1 bg-white">

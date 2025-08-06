@@ -50,7 +50,7 @@ export default function Wallet() {
 						Rewards Balance
 					</Text>
 					<Text className="text-4xl text-white">
-						${walletData?.balance}
+						{isLoading ? '$0' : `$${walletData?.balance}`}
 					</Text>
 				</View>
 				<View className="flex flex-col mt-5 mb-5 gap-4 px-2">

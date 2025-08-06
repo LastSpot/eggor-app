@@ -68,14 +68,25 @@ export default function ManageAccount() {
 						</Button>
 					</View>
 				</View>
-				<Link href="/delete-account" asChild>
-					<Pressable className="flex flex-row justify-between items-center mb-4 border-t border-b p-5 border-gray-300">
-						<Text className="text-black text-lg">
-							Delete Account
-						</Text>
-						<ChevronRight size={24} color="black" />
-					</Pressable>
-				</Link>
+				<View className="flex flex-col">
+					<Link href="/change-password" asChild>
+						<Pressable className="flex flex-row justify-between items-center border-t p-5 border-gray-300">
+							<Text className="text-black text-lg">
+								Change Password
+							</Text>
+							<ChevronRight size={24} color="black" />
+						</Pressable>
+					</Link>
+					<Separator className="bg-gray-300" />
+					<Link href="/delete-account" asChild>
+						<Pressable className="flex flex-row justify-between items-center mb-4 border-b p-5 border-gray-300">
+							<Text className="text-black text-lg">
+								Delete Account
+							</Text>
+							<ChevronRight size={24} color="black" />
+						</Pressable>
+					</Link>
+				</View>
 			</View>
 		</SafeAreaView>
 	);
