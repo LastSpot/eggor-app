@@ -217,8 +217,6 @@ async def log_transaction(item_id: str):
             modified.extend(transactions_response.modified)
             removed.extend(transactions_response.removed)
 
-        pprint.pprint(added)
-
         # Process added transactions in batches
         for i in range(0, len(added), BATCH_SIZE):
             batch = added[i : i + BATCH_SIZE]
@@ -302,6 +300,10 @@ async def process_added_transaction(transaction, user_id):
         logger.error(
             f"Failed to process transaction {getattr(transaction, 'transaction_id', 'unknown')}: {e}"
         )
+
+
+async def process_removed_transaction(transaction_id: str, user_id: str):
+    return
 
 
 async def modify_user_balance(user_id: str, amount: float):

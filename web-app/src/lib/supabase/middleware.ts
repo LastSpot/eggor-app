@@ -29,26 +29,9 @@ export async function updateSession(request: NextRequest) {
 		}
 	);
 
-	const authRoutes: (string | RegExp)[] = [
-		'/login',
-		'/register',
-		'/forgot-password',
-		'/reset-password',
-		'/api/auth',
-	];
+	const authRoutes: (string | RegExp)[] = ['/reset-password', '/api/auth'];
 
 	const legalRoutes: (string | RegExp)[] = ['/privacy', '/terms'];
-
-	// const authenticatedRoutes: (string | RegExp)[] = [
-	//   "/dashboard",
-	//   "/account",
-	//   "/search",
-	//   "/wallet",
-	//   "/settings",
-	//   "/location",
-	//   "/payout",
-	//   "/reset-password",
-	// ];
 
 	const matchesRoute = (pathname: string, patterns: (string | RegExp)[]) =>
 		patterns.some((pattern) =>
@@ -63,30 +46,13 @@ export async function updateSession(request: NextRequest) {
 
 	const pathname = request.nextUrl.pathname;
 
-	if (pathname === '/') {
-		if (user) {
-			const url = request.nextUrl.clone();
-			url.pathname = '/dashboard';
-			return NextResponse.redirect(url);
-		} else {
-			const url = request.nextUrl.clone();
-			url.pathname = '/login';
-			return NextResponse.redirect(url);
-		}
-	}
-
-	if (user && matchesRoute(pathname, authRoutes)) {
+	if (!user && !matchesRoute(pathname, legalRoutes)) {
 		const url = request.nextUrl.clone();
-		url.pathname = '/dashboard';
-		return NextResponse.redirect(url);
-	} else if (
-		!user &&
-		!matchesRoute(pathname, authRoutes) &&
-		!matchesRoute(pathname, legalRoutes)
-	) {
-		const url = request.nextUrl.clone();
-		url.pathname = '/login';
-		return NextResponse.redirect(url);
+		url.pathname = '/';
+		url.search = '';
+		return NextResponse.redirect(
+			new URL(process.env.NEXT_PUBLIC_LANDING_URL!)
+		);
 	}
 
 	// IMPORTANT: You *must* return the supabaseResponse object as it is.

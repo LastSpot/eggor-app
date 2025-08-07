@@ -1,7 +1,7 @@
 export default function Terms() {
 	return (
-		<main className="px-20 flex flex-col gap-4 flex-1 justify-center py-5 max-w-7xl mx-auto mb-10">
-			{/* <h1 className="text-2xl font-bold">Terms of Service</h1> */}
+		<main className="px-20 flex flex-col gap-4 flex-1 justify-center py-5 max-w-7xl mx-auto mb-10 font-poppins">
+			<h1 className="text-2xl font-bold">Terms of Service</h1>
 			<p className="text-sm">Effective date: July 22, 2025</p>
 			{/* Introduction */}
 			<div className="flex flex-col gap-2">

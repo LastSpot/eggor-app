@@ -12,6 +12,7 @@ from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
 
 import logging
+import sentry_sdk
 
 from app.core.logging_config import setup_logging
 from app.core.security import get_current_user
@@ -20,6 +21,22 @@ from app.core.middleware import LoggingMiddleware
 setup_logging()
 logger = logging.getLogger(__name__)
 logger.info("🚀 Logging working on Railway!")
+
+sentry_sdk.init(
+    dsn="https://f95ca65c3807c285fc7355815505c9be@o4509786810744832.ingest.us.sentry.io/4509799628210176",
+    # Add data like request headers and IP for users,
+    # see https://docs.sentry.io/platforms/python/data-management/data-collected/ for more info
+    send_default_pii=True,
+    # Set traces_sample_rate to 1.0 to capture 100%
+    # of transactions for tracing.
+    traces_sample_rate=1.0,
+    # Set profile_session_sample_rate to 1.0 to profile 100%
+    # of profile sessions.
+    profile_session_sample_rate=1.0,
+    # Set profile_lifecycle to "trace" to automatically
+    # run the profiler on when there is an active transaction
+    profile_lifecycle="trace",
+)
 
 app = FastAPI()
 
@@ -60,6 +77,13 @@ async def custom_rate_limit_exceeded_handler(request: Request, exc: RateLimitExc
         status_code=429,
         content={"detail": "Too many requests, rate limit exceeded. Try again later."},
     )
+
+
+# Sentry Debug Endpoint
+@app.get("/sentry-debug")
+@limiter.limit("1/minute")
+async def trigger_error():
+    division_by_zero = 1 / 0
 
 
 @app.get("/info")
