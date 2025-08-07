@@ -84,7 +84,7 @@ export default function ResetPassword() {
 		return (
 			<div className="flex flex-col items-center text-center h-screen gap-4 mx-10 mt-40">
 				<PartyPopper className="h-10 w-10" color="#ff0256" />
-				<h1 className="text-lg font-semibold font-poppins">
+				<h1 className="text-lg font-semibold font-poppins text-[#ff0256]">
 					Password updated successfully
 				</h1>
 				<h2 className="text-gray-800 font-poppins">
@@ -98,7 +98,7 @@ export default function ResetPassword() {
 		return (
 			<div className="flex flex-col items-center text-center h-screen gap-4 mx-10 mt-40">
 				<ShieldX className="h-10 w-10" color="#ff0256" />
-				<h1 className="text-lg font-semibold font-poppins">
+				<h1 className="text-lg font-semibold font-poppins text-[#ff0256]">
 					We could not reset your password.
 				</h1>
 				<h2 className="text-gray-800 font-poppins">
@@ -117,7 +117,7 @@ export default function ResetPassword() {
 						onSubmit={form.handleSubmit((values) => update(values))}
 						className="flex flex-col gap-6  justify-center mt-10 font-poppins "
 					>
-						<h1 className="text-4xl font-bold font-playfair">
+						<h1 className="text-4xl font-bold font-playfair text-[#ff0256]">
 							Reset Your Password
 						</h1>
 						<FormField
