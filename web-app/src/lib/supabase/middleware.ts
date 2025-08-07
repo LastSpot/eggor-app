@@ -29,7 +29,7 @@ export async function updateSession(request: NextRequest) {
 		}
 	);
 
-	// const authRoutes: (string | RegExp)[] = ['/reset-password', '/api/auth'];
+	const authRoutes: (string | RegExp)[] = ['/reset-password'];
 
 	const legalRoutes: (string | RegExp)[] = ['/privacy', '/terms'];
 
@@ -46,7 +46,11 @@ export async function updateSession(request: NextRequest) {
 
 	const pathname = request.nextUrl.pathname;
 
-	if (!user && !matchesRoute(pathname, legalRoutes)) {
+	if (
+		!user &&
+		!matchesRoute(pathname, legalRoutes) &&
+		!matchesRoute(pathname, authRoutes)
+	) {
 		const url = request.nextUrl.clone();
 		url.pathname = '/';
 		url.search = '';

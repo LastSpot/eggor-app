@@ -20,15 +20,16 @@ import { Eye, EyeOff, Loader2, ShieldX, PartyPopper } from 'lucide-react';
 import { updatePassword } from '@/lib/auth/actions';
 
 import { useMutation } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { createClient } from '@/lib/supabase/client';
 
 const formSchema = z
 	.object({
 		newPassword: z
 			.string()
-			.min(6)
+			.min(8)
 			.regex(
-				/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!#%*?&]{8,}$/,
+				/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!#%*?&])[A-Za-z\d@$!#%*?&]{8,}$/,
 				{
 					message:
 						'Password must contain at least one uppercase letter, at least one lowercase letter, at least one number, and at least one special character (@$!#%*?&).',
@@ -42,7 +43,24 @@ const formSchema = z
 	});
 
 export default function ResetPassword() {
+	const [ready, setReady] = useState(false);
 	const [showPassword, setShowPassword] = useState(false);
+
+	useEffect(() => {
+		const hash = window.location.hash;
+		const params = new URLSearchParams(hash.substring(1));
+		const accessToken = params.get('access_token');
+		const refreshToken = params.get('refresh_token');
+
+		if (accessToken && refreshToken) {
+			const supabase = createClient();
+			supabase.auth.setSession({
+				access_token: accessToken,
+				refresh_token: refreshToken,
+			});
+			setReady(true);
+		}
+	}, []);
 
 	const form = useForm<z.infer<typeof formSchema>>({
 		resolver: zodResolver(formSchema),
@@ -51,8 +69,6 @@ export default function ResetPassword() {
 			confirmPassword: '',
 		},
 	});
-
-	const valid = form.formState.isValid;
 
 	const {
 		mutate: update,
@@ -142,29 +158,21 @@ export default function ResetPassword() {
 											</button>
 										</div>
 									</FormControl>
-									<FormDescription className="text-[12px] text-gray-500">
+									<div className="text-[12px] text-gray-500">
 										<span>
 											Password must include the following:
 										</span>
 										<ul>
 											<li>At least 1 uppercase letter</li>
-										</ul>
-										<ul>
 											<li>At least 1 lowercase letter</li>
-										</ul>
-										<ul>
 											<li>At least 1 number</li>
-										</ul>
-										<ul>
 											<li>
 												At least 1 special character
 												(@$!#%*?&)
 											</li>
-										</ul>
-										<ul>
 											<li>At least 8 characters</li>
 										</ul>
-									</FormDescription>
+									</div>
 									<FormMessage />
 								</FormItem>
 							)}
@@ -196,7 +204,7 @@ export default function ResetPassword() {
 						<Button
 							type="submit"
 							className="cursor-pointer w-full p-4 text-lg font-medium mt-4"
-							disabled={isPending || !valid}
+							disabled={isPending || !ready}
 						>
 							{isPending ? (
 								<>
