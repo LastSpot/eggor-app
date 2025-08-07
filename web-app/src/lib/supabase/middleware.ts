@@ -29,7 +29,7 @@ export async function updateSession(request: NextRequest) {
 		}
 	);
 
-	const authRoutes: (string | RegExp)[] = ['/reset-password', '/api/auth'];
+	// const authRoutes: (string | RegExp)[] = ['/reset-password', '/api/auth'];
 
 	const legalRoutes: (string | RegExp)[] = ['/privacy', '/terms'];
 
