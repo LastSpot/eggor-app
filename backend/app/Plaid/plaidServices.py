@@ -4,7 +4,7 @@ from plaid.model.country_code import CountryCode
 from plaid.model.link_token_create_request import LinkTokenCreateRequest
 from plaid.model.link_token_create_request_user import LinkTokenCreateRequestUser
 from plaid.model.item_public_token_exchange_request import (
-    ItemPublicTokenExchangeRequest,
+	ItemPublicTokenExchangeRequest,
 )
 from plaid.model.item_get_request import ItemGetRequest
 from plaid.model.institutions_get_by_id_request import InstitutionsGetByIdRequest
@@ -15,313 +15,306 @@ from app.core.supabase import supabase_client
 from app.core.config import settings
 import asyncio
 import logging
-import pprint
 
 logger = logging.getLogger(__name__)
 
 
 async def create_link_token(user_id: str, plaid_access_token: str = None):
-    user_model = LinkTokenCreateRequestUser(client_user_id=str(user_id))
+	user_model = LinkTokenCreateRequestUser(client_user_id=str(user_id))
 
-    # Base parameters for the Plaid link token creation.
-    request = LinkTokenCreateRequest(
-        user=user_model,
-        client_name="Eggor",
-        country_codes=[CountryCode("US")],
-        language="en",
-    )
+	# Base parameters for the Plaid link token creation.
+	request = LinkTokenCreateRequest(
+		user=user_model,
+		client_name='Eggor',
+		country_codes=[CountryCode('US')],
+		language='en',
+	)
 
-    # If an access_token is provided, we are in "update mode".
-    # Plaid's API requires that 'products' and 'country_codes' are not sent in update mode.
-    if plaid_access_token:
-        request.access_token = plaid_access_token
-    # If no access_token is provided, we are in "create mode".
-    else:
-        request.products = [
-            Products("auth"),
-            Products("transactions"),
-        ]  # TODO: Add Transfer
-        if settings.app_environment == "dev":
-            request["webhook"] = (
-                "https://honest-publicly-corgi.ngrok-free.app/plaid/webhooks/log-transaction"  # TODO: update webhook
-            )
-        else:
-            request["webhook"] = "https://api.eggor.app/plaid/webhooks/log-transaction"
+	# If an access_token is provided, we are in "update mode".
+	# Plaid's API requires that 'products' and 'country_codes' are not sent in update mode.
+	if plaid_access_token:
+		request.access_token = plaid_access_token
+	# If no access_token is provided, we are in "create mode".
+	else:
+		request.products = [
+			Products('auth'),
+			Products('transactions'),
+		]  # TODO: Add Transfer
+		if settings.app_environment == 'dev':
+			request['webhook'] = (
+				'https://honest-publicly-corgi.ngrok-free.app/plaid/webhooks/log-transaction'  # TODO: update webhook
+			)
+		else:
+			request['webhook'] = 'https://api.eggor.app/plaid/webhooks/log-transaction'
 
-    try:
-        response = plaid_client.link_token_create(request)
-        return response
-    except Exception as e:
-        raise HTTPException(
-            status_code=400, detail=f"Error in create link token service: {str(e)}"
-        )
+	try:
+		response = plaid_client.link_token_create(request)
+		return response
+	except Exception as e:
+		raise HTTPException(
+			status_code=400, detail=f'Error in create link token service: {str(e)}'
+		)
 
 
 async def exchange_public_token(user_id: str, public_token: str):
-    try:
-        # Exchange public token for access token
-        exchange_request = ItemPublicTokenExchangeRequest(public_token=public_token)
-        exchange_response = plaid_client.item_public_token_exchange(exchange_request)
+	try:
+		# Exchange public token for access token
+		exchange_request = ItemPublicTokenExchangeRequest(public_token=public_token)
+		exchange_response = plaid_client.item_public_token_exchange(exchange_request)
 
-        # Get item details
-        item_response = await get_item(exchange_response.access_token)
+		# Get item details
+		item_response = await get_item(exchange_response.access_token)
 
-        # Get institution details
-        institution_response = await get_institution(item_response.item.institution_id)
+		# Get institution details
+		institution_response = await get_institution(item_response.item.institution_id)
 
-        # Initiate transactions sync
-        transactions_response = await transactions_sync(exchange_response.access_token)
+		# Initiate transactions sync
+		transactions_response = await transactions_sync(exchange_response.access_token)
 
-        # Item details
-        item_data = {
-            "user_id": user_id,
-            "access_token": exchange_response.access_token,
-            "item_id": item_response.item.item_id,
-            "institution_id": item_response.item.institution_id,
-            "institution_name": institution_response.institution.name,
-            "institution_logo": institution_response.institution.logo,
-            "institution_color": institution_response.institution.primary_color,
-            "cursor": transactions_response.next_cursor,
-        }
+		# Item details
+		item_data = {
+			'user_id': user_id,
+			'access_token': exchange_response.access_token,
+			'item_id': item_response.item.item_id,
+			'institution_id': item_response.item.institution_id,
+			'institution_name': institution_response.institution.name,
+			'institution_logo': institution_response.institution.logo,
+			'institution_color': institution_response.institution.primary_color,
+			'cursor': transactions_response.next_cursor,
+		}
 
-        if settings.app_environment == "dev":
-            plaid_items_table = "dev_plaid_items"
-        else:
-            plaid_items_table = "plaid_items"
+		if settings.app_environment == 'dev':
+			plaid_items_table = 'dev_plaid_items'
+		else:
+			plaid_items_table = 'plaid_items'
 
-        # Store item details in Supabase
-        supabase_client.table(plaid_items_table).upsert(
-            item_data, on_conflict="user_id,institution_id"
-        ).execute()
+		# Store item details in Supabase
+		supabase_client.table(plaid_items_table).upsert(
+			item_data, on_conflict='user_id,institution_id'
+		).execute()
 
-        return
-    except Exception as e:
-        raise HTTPException(
-            status_code=400, detail=f"Error in exchange public token service: {str(e)}"
-        )
+		return
+	except Exception as e:
+		raise HTTPException(
+			status_code=400, detail=f'Error in exchange public token service: {str(e)}'
+		)
 
 
 async def get_item(access_token: str):
-    try:
-        request = ItemGetRequest(access_token=access_token)
-        response = plaid_client.item_get(request)
-        return response
-    except Exception as e:
-        raise HTTPException(
-            status_code=400, detail=f"Error in get item service: {str(e)}"
-        )
+	try:
+		request = ItemGetRequest(access_token=access_token)
+		response = plaid_client.item_get(request)
+		return response
+	except Exception as e:
+		raise HTTPException(
+			status_code=400, detail=f'Error in get item service: {str(e)}'
+		)
 
 
 async def get_institution(id: str):
-    try:
-        request = InstitutionsGetByIdRequest(
-            institution_id=id,
-            country_codes=[CountryCode("US")],
-            options={"include_optional_metadata": True},
-        )
-        response = plaid_client.institutions_get_by_id(request)
-        return response
-    except Exception as e:
-        raise HTTPException(
-            status_code=400, detail=f"Error in get institution service: {str(e)}"
-        )
+	try:
+		request = InstitutionsGetByIdRequest(
+			institution_id=id,
+			country_codes=[CountryCode('US')],
+			options={'include_optional_metadata': True},
+		)
+		response = plaid_client.institutions_get_by_id(request)
+		return response
+	except Exception as e:
+		raise HTTPException(
+			status_code=400, detail=f'Error in get institution service: {str(e)}'
+		)
 
 
 async def get_accounts(user_id: str):
-    try:
-        if settings.app_environment == "dev":
-            plaid_items_table = "dev_plaid_items"
-        else:
-            plaid_items_table = "plaid_items"
+	try:
+		if settings.app_environment == 'dev':
+			plaid_items_table = 'dev_plaid_items'
+		else:
+			plaid_items_table = 'plaid_items'
 
-        items_response = (
-            supabase_client.table(plaid_items_table)
-            .select(
-                "institution_id, institution_name, institution_logo, institution_color, access_token"
-            )
-            .eq("user_id", user_id)
-            .execute()
-        )
+		items_response = (
+			supabase_client.table(plaid_items_table)
+			.select(
+				'institution_id, institution_name, institution_logo, institution_color, access_token'
+			)
+			.eq('user_id', user_id)
+			.execute()
+		)
 
-        if not items_response.data:
-            return []
+		if not items_response.data:
+			return []
 
-        data = items_response.data
+		data = items_response.data
 
-        # pprint.pprint(data)
+		for item in data:
+			request = AccountsGetRequest(access_token=item['access_token'])
+			response = plaid_client.accounts_get(request)
+			item['accounts'] = [account.to_dict() for account in response.accounts]
 
-        for item in data:
-            request = AccountsGetRequest(access_token=item["access_token"])
-            response = plaid_client.accounts_get(request)
-            item["accounts"] = [account.to_dict() for account in response.accounts]
-
-        # print("--------------------------------")
-        # pprint.pprint(data)
-        # print("--------------------------------")
-
-        return data
-    except Exception as e:
-        raise HTTPException(
-            status_code=400, detail=f"Error in get accounts service: {str(e)}"
-        )
+		return data
+	except Exception as e:
+		raise HTTPException(
+			status_code=400, detail=f'Error in get accounts service: {str(e)}'
+		)
 
 
 async def transactions_sync(access_token: str, cursor: str = None):
-    try:
-        params = {"access_token": access_token}
-        if cursor:
-            params["cursor"] = cursor
+	try:
+		params = {'access_token': access_token}
+		if cursor:
+			params['cursor'] = cursor
 
-        request = TransactionsSyncRequest(**params)
-        response = plaid_client.transactions_sync(request)
-        return response
-    except Exception as e:
-        raise HTTPException(
-            status_code=400,
-            detail=f"Error in transactions sync service: {str(e)}",
-        )
+		request = TransactionsSyncRequest(**params)
+		response = plaid_client.transactions_sync(request)
+		return response
+	except Exception as e:
+		raise HTTPException(
+			status_code=400,
+			detail=f'Error in transactions sync service: {str(e)}',
+		)
 
 
 async def log_transaction(item_id: str):
-    BATCH_SIZE = 25
+	BATCH_SIZE = 25
 
-    try:
-        if settings.app_environment == "dev":
-            plaid_items_table = "dev_plaid_items"
-        else:
-            plaid_items_table = "plaid_items"
+	try:
+		if settings.app_environment == 'dev':
+			plaid_items_table = 'dev_plaid_items'
+		else:
+			plaid_items_table = 'plaid_items'
 
-        response = (
-            supabase_client.table(plaid_items_table)
-            .select("*")
-            .eq("item_id", item_id)
-            .single()
-            .execute()
-        )
-        user_id = response.data["user_id"]
-        cursor = response.data["cursor"]
+		response = (
+			supabase_client.table(plaid_items_table)
+			.select('*')
+			.eq('item_id', item_id)
+			.single()
+			.execute()
+		)
+		user_id = response.data['user_id']
+		cursor = response.data['cursor']
 
-        added = []
-        modified = []
-        removed = []  # Removed transaction ids
-        has_more = True
+		added = []
+		modified = []
+		removed = []  # Removed transaction ids
+		has_more = True
 
-        while has_more:
-            transactions_response = await transactions_sync(
-                response.data["access_token"], cursor
-            )
-            cursor = transactions_response.next_cursor
-            has_more = transactions_response.has_more
+		while has_more:
+			transactions_response = await transactions_sync(
+				response.data['access_token'], cursor
+			)
+			cursor = transactions_response.next_cursor
+			has_more = transactions_response.has_more
 
-            added.extend(transactions_response.added)
-            modified.extend(transactions_response.modified)
-            removed.extend(transactions_response.removed)
+			added.extend(transactions_response.added)
+			modified.extend(transactions_response.modified)
+			removed.extend(transactions_response.removed)
 
-        # Process added transactions in batches
-        for i in range(0, len(added), BATCH_SIZE):
-            batch = added[i : i + BATCH_SIZE]
-            await asyncio.gather(
-                *(process_added_transaction(txn, user_id) for txn in batch)
-            )
+		# Process added transactions in batches
+		for i in range(0, len(added), BATCH_SIZE):
+			batch = added[i : i + BATCH_SIZE]
+			await asyncio.gather(
+				*(process_added_transaction(txn, user_id) for txn in batch)
+			)
 
-        # TODO: Process modified transactions
+		# TODO: Process modified transactions
 
-        # TODO: Process removed transactions
+		# TODO: Process removed transactions
 
-        return {"added": added, "modified": modified, "removed": removed}
-    except Exception as e:
-        raise HTTPException(
-            status_code=400, detail=f"Error in log transaction service: {str(e)}"
-        )
+		return {'added': added, 'modified': modified, 'removed': removed}
+	except Exception as e:
+		raise HTTPException(
+			status_code=400, detail=f'Error in log transaction service: {str(e)}'
+		)
 
 
 async def process_added_transaction(transaction, user_id):
-    try:
-        if transaction.pending:
-            return
+	try:
+		if transaction.pending:
+			return
 
-        transaction_id = transaction.transaction_id
-        amount = transaction.amount
-        date = transaction.date  # When the transaction is posted/confirmed
-        authorized_date = (
-            transaction.authorized_date
-        )  # When the transaction is authorized
-        location_name = transaction.merchant_name
-        address = transaction.location.address
-        city = transaction.location.city
-        state = transaction.location.region
-        zipcode = transaction.location.postal_code
-        country = transaction.location.country
-        latitude = transaction.location.latitude
-        longitude = transaction.location.longitude
+		transaction_id = transaction.transaction_id
+		amount = transaction.amount
+		date = transaction.date  # When the transaction is posted/confirmed
+		authorized_date = (
+			transaction.authorized_date
+		)  # When the transaction is authorized
+		location_name = transaction.merchant_name
+		address = transaction.location.address
+		city = transaction.location.city
+		state = transaction.location.region
+		zipcode = transaction.location.postal_code
+		country = transaction.location.country
+		latitude = transaction.location.latitude
+		longitude = transaction.location.longitude
 
-        response = supabase_client.rpc(
-            "is_partner_location_match",
-            {
-                "p_name": location_name,
-                "p_address": address,
-                "p_city": city,
-                "p_state": state,
-                "p_zipcode": zipcode,
-                "p_country": country,
-                "p_latitude": latitude,
-                "p_longitude": longitude,
-            },
-            get=True,
-        ).execute()
+		response = supabase_client.rpc(
+			'is_partner_location_match',
+			{
+				'p_name': location_name,
+				'p_address': address,
+				'p_city': city,
+				'p_state': state,
+				'p_zipcode': zipcode,
+				'p_country': country,
+				'p_latitude': latitude,
+				'p_longitude': longitude,
+			},
+			get=True,
+		).execute()
 
-        location_id = response.data[0] if response.data else None
+		location_id = response.data[0] if response.data else None
 
-        if location_id:
-            supabase_client.table("transactions").insert(
-                {
-                    "user_id": user_id,
-                    "transaction_id": transaction_id,
-                    "amount": amount,
-                    "authorized_date": authorized_date,
-                    "posted_date": date,
-                    "location_id": location_id,
-                    "location_name": location_name,
-                    "street_address": address,
-                    "city": city,
-                    "state": state,
-                    "zipcode": zipcode,
-                    "country": country,
-                    "latitude": latitude,
-                    "longitude": longitude,
-                }
-            ).execute()
-            await modify_user_balance(user_id, amount)
-        else:
-            logger.info(
-                f"No matching partner location for transaction {transaction_id}"
-            )
-    except Exception as e:
-        logger.error(
-            f"Failed to process transaction {getattr(transaction, 'transaction_id', 'unknown')}: {e}"
-        )
+		if location_id:
+			supabase_client.table('transactions').insert(
+				{
+					'user_id': user_id,
+					'transaction_id': transaction_id,
+					'amount': amount,
+					'authorized_date': authorized_date,
+					'posted_date': date,
+					'location_id': location_id,
+					'location_name': location_name,
+					'street_address': address,
+					'city': city,
+					'state': state,
+					'zipcode': zipcode,
+					'country': country,
+					'latitude': latitude,
+					'longitude': longitude,
+				}
+			).execute()
+			await modify_user_balance(user_id, amount)
+		else:
+			logger.info(
+				f'No matching partner location for transaction {transaction_id}'
+			)
+	except Exception as e:
+		logger.error(
+			f'Failed to process transaction {getattr(transaction, "transaction_id", "unknown")}: {e}'
+		)
 
 
 async def process_removed_transaction(transaction_id: str, user_id: str):
-    return
+	return
 
 
 async def modify_user_balance(user_id: str, amount: float):
-    try:
-        current_balance_response = (
-            supabase_client.table("balances")
-            .select("balance")
-            .eq("id", user_id)
-            .limit(1)
-            .single()
-            .execute()
-        )
-        balance = current_balance_response.data["balance"]
-        supabase_client.table("balances").upsert({"balance": balance + amount}).eq(
-            "id", user_id
-        ).execute()
-        return
-    except Exception as e:
-        raise HTTPException(
-            status_code=400, detail=f"Error in modify user balance service: {str(e)}"
-        )
+	try:
+		current_balance_response = (
+			supabase_client.table('balances')
+			.select('balance')
+			.eq('id', user_id)
+			.limit(1)
+			.single()
+			.execute()
+		)
+		balance = current_balance_response.data['balance']
+		supabase_client.table('balances').upsert({'balance': balance + amount}).eq(
+			'id', user_id
+		).execute()
+		return
+	except Exception as e:
+		raise HTTPException(
+			status_code=400, detail=f'Error in modify user balance service: {str(e)}'
+		)
