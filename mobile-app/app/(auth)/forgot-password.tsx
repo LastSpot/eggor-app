@@ -1,57 +1,60 @@
-import { useEffect, useState } from 'react';
-import { SafeAreaView, View, Text, Alert } from 'react-native';
+import { useState } from 'react';
+import { SafeAreaView, View, Text } from 'react-native';
 import { Link, useRouter } from 'expo-router';
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
 import { ChevronLeft } from 'lucide-react-native';
 import { forgotPassword } from '@/services/auth';
-import { isValidEmail, devEnv } from '@/lib/utils';
+import { isValidEmail } from '@/lib/utils';
+import { useMutation } from '@tanstack/react-query';
 
 export default function ForgotPassword() {
 	const [email, setEmail] = useState('');
-	const [loading, setLoading] = useState(false);
-	const [submitted, setSubmitted] = useState(false);
 	const router = useRouter();
 
 	const isFormValid = (email || '').trim() !== '' && isValidEmail(email);
 
-	const handleForgotPassword = async () => {
-		try {
-			setLoading(true);
-			await forgotPassword(email);
-			setSubmitted(true);
-		} catch (error) {
-			if (devEnv()) {
-				console.error('Error resetting password:', error);
-			}
-			Alert.alert(
-				'Forgot Password failed',
-				error instanceof Error
-					? error.message
-					: 'Forgot Password failed'
-			);
-		} finally {
-			setLoading(false);
-		}
-	};
-
-	useEffect(() => {
-		if (submitted) {
+	const {
+		mutate: forgotPasswordMutation,
+		isPending,
+		isSuccess,
+		isError,
+	} = useMutation({
+		mutationFn: () => forgotPassword(email),
+		onSuccess: () => {
 			setTimeout(() => {
 				router.replace('/login');
 			}, 3000);
-		}
-	}, [submitted, router]);
+		},
+		onError: () => {
+			setTimeout(() => {
+				router.replace('/login');
+			}, 3000);
+		},
+	});
 
-	if (submitted) {
+	if (isSuccess) {
 		return (
 			<SafeAreaView className="flex flex-col flex-1 gap-10 bg-white">
-				<Text className="text-6xl text-black ml-5 font-playfair-semibold mt-10">
+				<Text className="text-6xl text-[#ff0256] ml-5 font-playfair-semibold mt-10">
 					Reset Password Sent
 				</Text>
 				<Text className="text-xl text-black ml-5 font-playfair-semibold">
 					Please check your email for a reset link. Redirecting to
 					login in 3 seconds...
+				</Text>
+			</SafeAreaView>
+		);
+	}
+
+	if (isError) {
+		return (
+			<SafeAreaView className="flex flex-col flex-1 gap-10 bg-white">
+				<Text className="text-6xl text-[#ff0256] ml-5 font-playfair-semibold mt-10">
+					Failed to reset password
+				</Text>
+				<Text className="text-xl text-black ml-5 font-playfair-semibold">
+					Please try again later or contact support.
 				</Text>
 			</SafeAreaView>
 		);
@@ -66,10 +69,10 @@ export default function ForgotPassword() {
 						size="icon"
 						className="active:bg-transparent"
 					>
-						<ChevronLeft size={20} />
+						<ChevronLeft size={20} color="#ff0256" />
 					</Button>
 				</Link>
-				<Text className="text-6xl text-black ml-5 font-playfair-semibold">
+				<Text className="text-6xl text-[#ff0256] ml-5 font-playfair-semibold">
 					Let&apos;s get you back in!
 				</Text>
 			</View>
@@ -93,13 +96,13 @@ export default function ForgotPassword() {
 
 			<View className="items-center">
 				<Button
-					className="w-[380px] mb-10 bg-gray-800 rounded-xl"
+					className="w-[380px] mb-10 bg-[#ff0256] rounded-xl"
 					size="lg"
-					onPress={handleForgotPassword}
-					disabled={!isFormValid || loading}
+					onPress={() => forgotPasswordMutation()}
+					disabled={!isFormValid || isPending}
 				>
 					<Text className="font-semibold text-2xl text-white font-poppins">
-						{loading ? 'INVESTIGATING...' : 'RESET PASSWORD'}
+						{isPending ? 'INVESTIGATING...' : 'RESET PASSWORD'}
 					</Text>
 				</Button>
 			</View>
