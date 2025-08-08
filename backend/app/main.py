@@ -82,7 +82,7 @@ async def custom_rate_limit_exceeded_handler(request: Request, exc: RateLimitExc
 # Sentry Debug Endpoint
 @app.get("/sentry-debug")
 @limiter.limit("1/minute")
-async def trigger_error():
+async def trigger_error(request: Request):
     division_by_zero = 1 / 0
 
 
