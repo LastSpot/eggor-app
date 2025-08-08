@@ -99,6 +99,14 @@ async def homepage(request: Request):
 	return PlainTextResponse('Test Rate Limiter')
 
 
+@app.get('/health', tags=['Health'])
+async def health_check():
+	"""
+	Health check endpoint to verify that the service is up and running.
+	"""
+	return {'status': 'ok'}
+
+
 @app.get('/')
 async def root():
 	return {'message': 'Welcome to Eggor API!'}
