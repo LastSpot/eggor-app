@@ -1,13 +1,15 @@
 # 📚 Project Documentation
 
-Welcome to the **Next.js 15 + Supabase Template** documentation hub. Everything you need to understand, run, and extend this project lives in the `docs` folder.
+Welcome to the documentation hub. Everything you need to understand, run, and extend this project lives in this `docs` folder.
 
-## Index
+This directory contains all the documentation for the web application. Below is a guide to help you navigate the different files.
 
-| Topic                                        | File                             |
-| -------------------------------------------- | -------------------------------- |
-| Project overview & folder structure          | [structure.md](structure.md)     |
-| Common terminal commands & workflows         | [commands.md](commands.md)       |
-| Coding conventions & where-to-put-what guide | [conventions.md](conventions.md) |
+## Documentation Index
+
+| File                                   | Description                                                                                                                            |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| [COMMANDS.md](COMMANDS.md)             | Provides a list of common terminal commands for development, linting, building, and other useful scripts.                              |
+| [CONFIGURATIONS.md](CONFIGURATIONS.md) | Explains how to set up environment variables. It details the different `.env` files and the variables required to run the application. |
+| [DEPLOYMENT.md](DEPLOYMENT.md)         | Outlines the process for deploying the application to production, with a recommendation for Vercel and alternatives.                   |
 
 > Tip: These docs are written so that you can **copy this folder into a fresh repo** and instantly get a well-organised reference for your own project.

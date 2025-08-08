@@ -4,13 +4,12 @@ Below is a curated list of day-to-day commands you will run while working on thi
 
 ## Development
 
-| Purpose                      | Command       |
-| ---------------------------- | ------------- |
-| Start dev server (Turbopack) | `pnpm dev`    |
-| Start dev server (npm)       | `npm run dev` |
-| Lint & type-check            | `pnpm lint`   |
-| Run a **production** build   | `pnpm build`  |
-| Start the built app locally  | `pnpm start`  |
+| Purpose                      | Command      | Environment File   |
+| ---------------------------- | ------------ | ------------------ |
+| Start dev server (Turbopack) | `pnpm dev`   | `.env.development` |
+| Lint & type-check            | `pnpm lint`  |                    |
+| Run a **production** build   | `pnpm build` | `.env.production`  |
+| Start the built app locally  | `pnpm start` | `.env.production`  |
 
 > We recommend using **pnpm** for its workspace support, but the npm/yarn equivalents also work.
 

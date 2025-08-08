@@ -1,40 +1,22 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Eggor Web Application
 
-## Getting Started
+This directory contains the source code for the Eggor web application.
 
-First, run the development server:
+## Overview
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The primary purpose of this application is to handle user-facing features such as password resets and to host legal documents like the Privacy Policy and Terms of Service.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+It serves as a critical component of the Eggor ecosystem, providing essential services that complement the main mobile application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The application is built with a modern and robust technology stack:
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+-   **[Next.js](https://nextjs.org/)**: A React framework for building full-stack web applications.
+-   **[Shadcn UI](https://ui.shadcn.com/)**: A collection of re-usable UI components.
+-   **[Tailwind CSS](https://tailwindcss.com/)**: A utility-first CSS framework for rapid UI development.
+-   **[TanStack Query (React Query)](https://tanstack.com/query/latest)**: A library for data-fetching and state management.
 
 ## Documentation
 
-Full project documentation (structure, commands, conventions, environment templates) lives in [`/docs`](docs). Start there if you're onboarding or looking for guidance.
+For detailed information on commands, configuration, and deployment, please refer to the [**`docs`**](./docs/README.md) directory.
