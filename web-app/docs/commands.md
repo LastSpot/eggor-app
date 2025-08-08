@@ -14,22 +14,6 @@ Below is a curated list of day-to-day commands you will run while working on thi
 
 > We recommend using **pnpm** for its workspace support, but the npm/yarn equivalents also work.
 
-## Supabase
-
-The template expects a Supabase project. Install the CLI once globally:
-
-```bash
-npm install -g supabase
-```
-
-Typical Supabase workflows:
-
-| Purpose                                | Command            |
-| -------------------------------------- | ------------------ |
-| Start local Supabase studio & postgres | `supabase start`   |
-| Stop local services                    | `supabase stop`    |
-| Push SQL migrations                    | `supabase db push` |
-
 ## Formatting & Linting
 
 The project relies on **ESLint** with the Next.js shareable config. Run:

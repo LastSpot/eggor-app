@@ -16,12 +16,13 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
-import { Eye, EyeOff, Loader2, ShieldX, PartyPopper } from 'lucide-react';
+import { Eye, EyeOff, Loader2, PartyPopper } from 'lucide-react';
 import { updatePassword } from '@/lib/auth/actions';
 
 import { useMutation } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
+import { toast } from 'sonner';
 
 const formSchema = z
 	.object({
@@ -59,6 +60,13 @@ export default function ResetPassword() {
 				refresh_token: refreshToken,
 			});
 			setReady(true);
+
+			// Clear the tokens from the URL
+			window.history.replaceState(
+				{},
+				document.title,
+				window.location.pathname + window.location.search
+			);
 		}
 	}, []);
 
@@ -74,10 +82,12 @@ export default function ResetPassword() {
 		mutate: update,
 		isPending,
 		isSuccess,
-		isError,
 	} = useMutation({
 		mutationFn: (values: z.infer<typeof formSchema>) =>
 			updatePassword(values.newPassword),
+		onError: (error) => {
+			toast.error(error.message);
+		},
 	});
 
 	if (isSuccess) {
@@ -90,20 +100,6 @@ export default function ResetPassword() {
 				<h2 className="text-gray-800 font-poppins">
 					You can now login with your new password and close this
 					page.
-				</h2>
-			</div>
-		);
-	}
-	if (isError) {
-		return (
-			<div className="flex flex-col items-center text-center h-screen gap-4 mx-10 mt-40">
-				<ShieldX className="h-10 w-10" color="#ff0256" />
-				<h1 className="text-lg font-semibold font-poppins text-[#ff0256]">
-					We could not reset your password.
-				</h1>
-				<h2 className="text-gray-800 font-poppins">
-					Please try again later. If the problem persists, contact
-					support for assistance.
 				</h2>
 			</div>
 		);
