@@ -1,5 +1,5 @@
 import { supabase } from '@/lib/supabase';
-import { capitalizeFirstLetter } from '@/lib/utils';
+import { capitalizeFirstLetter, devEnv } from '@/lib/utils';
 import { api } from '@/lib/api';
 
 export async function emailRegister(
@@ -52,9 +52,12 @@ export async function updateEmail(email: string) {
 }
 
 export async function forgotPassword(email: string) {
+	const redirectUrl = devEnv()
+		? process.env.EXPO_PUBLIC_API_BASE_URL_DEV
+		: process.env.EXPO_PUBLIC_WEB_URL;
+
 	const { error } = await supabase.auth.resetPasswordForEmail(email, {
-		redirectTo:
-			'https://web.eggor.app/api/auth/callback?next=/reset-password',
+		redirectTo: `${redirectUrl}/reset-password`,
 	});
 	if (error) {
 		throw error;

@@ -1,28 +1,14 @@
-import { Tabs, Redirect, useNavigation, useRouter } from 'expo-router';
+import { Tabs, Redirect, useRouter } from 'expo-router';
 import React, { useEffect, useRef } from 'react';
 import useAuth from '@/hooks/useAuth';
-import {
-	View,
-	TouchableOpacity,
-	Pressable,
-	AppState,
-	Linking,
-	Alert,
-} from 'react-native';
-import {
-	Ionicons,
-	Octicons,
-	MaterialIcons,
-	EvilIcons,
-} from '@expo/vector-icons';
+import { View, Pressable, AppState, Linking, Alert } from 'react-native';
+import { Ionicons, EvilIcons } from '@expo/vector-icons';
 import Icon from '@/components/TabIcon';
 import {
 	createDrawerNavigator,
 	DrawerContentScrollView,
-	DrawerItem,
 	DrawerContentComponentProps,
 } from '@react-navigation/drawer';
-import { DrawerActions } from '@react-navigation/native';
 import { Text } from '@/components/ui/text';
 import { capitalizeFirstLetter } from '@/lib/utils';
 import * as WebBrowser from 'expo-web-browser';
@@ -30,6 +16,7 @@ import { Separator } from '@/components/ui/separator';
 import { signOut } from '@/services/auth';
 import { useLocation } from '@/hooks/useLocation';
 import * as Location from 'expo-location';
+import { useMutation } from '@tanstack/react-query';
 
 const Drawer = createDrawerNavigator();
 
@@ -40,10 +27,12 @@ function CustomDrawerContent(props: DrawerContentComponentProps) {
 	const { user } = useAuth();
 	const router = useRouter();
 
-	const handleSignOut = async () => {
-		await signOut();
-		router.push('/');
-	};
+	const { mutate: signOutMutation } = useMutation({
+		mutationFn: signOut,
+		onSuccess: () => {
+			router.push('/');
+		},
+	});
 
 	return (
 		<DrawerContentScrollView {...props} contentContainerStyle={{ flex: 1 }}>
@@ -127,7 +116,10 @@ function CustomDrawerContent(props: DrawerContentComponentProps) {
 				{/* Bottom section */}
 				<View className="flex flex-col justify-end">
 					{/* Log out button */}
-					<Pressable onPress={handleSignOut} className="py-3 px-4">
+					<Pressable
+						onPress={() => signOutMutation()}
+						className="py-3 px-4"
+					>
 						{({ pressed }) => (
 							<Text
 								className={`font-playfair-semibold text-2xl ${

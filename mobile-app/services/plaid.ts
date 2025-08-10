@@ -1,5 +1,6 @@
 import { supabase } from '@/lib/supabase';
 import { api } from '@/lib/api';
+import { devEnv } from '@/lib/utils';
 
 export const getPlaidLinkToken = async (access_token?: string) => {
 	const path = '/plaid/create-link-token';
@@ -15,8 +16,10 @@ export const getPlaidLinkToken = async (access_token?: string) => {
 
 export const checkLinkSession = async (metadata: any, public_token: string) => {
 	const institution_id = metadata.institution?.id;
+	const plaid_items_table = devEnv() ? 'dev_plaid_items' : 'plaid_items';
+
 	const { data, error } = await supabase
-		.from('plaid_items')
+		.from(plaid_items_table)
 		.select('*')
 		.eq('institution_id', institution_id);
 	if (error) {
@@ -41,8 +44,10 @@ const exchangePublicToken = async (publicToken: string) => {
 };
 
 export const getPlaidAccessToken = async (institution_id: string) => {
+	const plaid_items_table = devEnv() ? 'dev_plaid_items' : 'plaid_items';
+
 	const { data, error } = await supabase
-		.from('plaid_items')
+		.from(plaid_items_table)
 		.select('*')
 		.eq('institution_id', institution_id)
 		.single();
@@ -64,8 +69,10 @@ export async function getPlaidAccounts() {
 }
 
 export const unlinkBank = async (institution_id: string) => {
+	const plaid_items_table = devEnv() ? 'dev_plaid_items' : 'plaid_items';
+
 	const { error } = await supabase
-		.from('plaid_items')
+		.from(plaid_items_table)
 		.delete()
 		.eq('institution_id', institution_id);
 	if (error) {

@@ -6,13 +6,13 @@ import { Input } from '@/components/ui/input';
 import { emailLogin } from '@/services/auth';
 import { Eye, EyeOff, ChevronLeft } from 'lucide-react-native';
 import { Text } from '@/components/ui/text';
-import { capitalizeFirstLetter, isValidEmail, devEnv } from '@/lib/utils';
+import { isValidEmail, devEnv } from '@/lib/utils';
+import { useMutation } from '@tanstack/react-query';
 
 export default function LoginPage() {
 	const [email, setEmail] = useState('');
 	const [password, setPassword] = useState('');
 	const [showPassword, setShowPassword] = useState(false);
-	const [loading, setLoading] = useState(false);
 	const router = useRouter();
 
 	const isFormValid =
@@ -20,25 +20,18 @@ export default function LoginPage() {
 		(password || '').trim() !== '' &&
 		isValidEmail(email);
 
-	const handleLogin = async () => {
-		setLoading(true);
-		try {
-			await emailLogin(email, password);
-			router.replace('/home');
-		} catch (error) {
+	const { mutate: loginMutation, isPending } = useMutation({
+		mutationFn: () => emailLogin(email, password),
+		onSuccess: () => {
+			router.push('/home');
+		},
+		onError: (error: Error) => {
 			if (devEnv()) {
 				console.error('Error logging in:', error);
 			}
-			Alert.alert(
-				'Login failed',
-				error instanceof Error
-					? capitalizeFirstLetter(error.message)
-					: 'An unexpected error occurred'
-			);
-		} finally {
-			setLoading(false);
-		}
-	};
+			Alert.alert('Login failed');
+		},
+	});
 
 	return (
 		<SafeAreaView className="flex flex-col flex-1 gap-10 bg-white">
@@ -111,11 +104,11 @@ export default function LoginPage() {
 				<Button
 					className="w-[380px] mb-10 bg-[#ff2056] rounded-xl"
 					size="lg"
-					onPress={handleLogin}
-					disabled={!isFormValid || loading}
+					onPress={() => loginMutation()}
+					disabled={!isFormValid || isPending}
 				>
 					<Text className="font-semibold text-2xl text-white font-poppins">
-						{loading ? 'HACKING IN...' : 'LOG IN'}
+						{isPending ? 'HACKING IN...' : 'LOG IN'}
 					</Text>
 				</Button>
 
