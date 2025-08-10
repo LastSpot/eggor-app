@@ -3,37 +3,35 @@ from plaid.model.sandbox_transactions_create_request import (
 	SandboxTransactionsCreateRequest,
 )
 from datetime import date
+from fastapi import HTTPException
 
 
 async def create_sandbox_transaction():
-	access_token = 'access-sandbox-9c35a1cf-f71b-4585-adbd-aae4f6166dc4'
+	access_token = 'access-sandbox-cd321cc5-6a6c-49ff-82b3-a3c75f2cbef8'
 
 	request = SandboxTransactionsCreateRequest(
 		access_token=access_token,
 		transactions=[
 			{
 				'amount': 100.50,
-				'date_posted': date.fromisoformat('2025-08-02'),
-				'date_transacted': date.fromisoformat('2025-08-01'),
+				'date_posted': date.fromisoformat('2025-08-08'),
+				'date_transacted': date.fromisoformat('2025-08-06'),
 				'description': 'Tim Hortons',
-				'location': {
-					'address': {
-						'street': '123 Main St',
-						'city': 'Toronto',
-						'state': 'ON',
-						'postal_code': 'M5V 3L9',
-						'country': 'CA',
-					},
-				},
 			},
 			# {
-			#     "amount": -25.75,
-			#     "date_posted": date.fromisoformat("2025-08-02"),
-			#     "date_transacted": date.fromisoformat("2025-08-02"),
-			#     "description": "BestBuy",
-			#     "iso_currency_code": "CAD",
+			# 	'amount': -25.75,
+			# 	'date_posted': date.fromisoformat('2025-08-07'),
+			# 	'date_transacted': date.fromisoformat('2025-08-04'),
+			# 	'description': 'BestBuy',
 			# },
 		],
 	)
-	plaid_client.sandbox_transactions_create(request)
-	return
+
+	try:
+		plaid_client.sandbox_transactions_create(request)
+		return {'message': 'Sandbox transaction created'}
+	except Exception as e:
+		raise HTTPException(
+			status_code=400,
+			detail=f'Error in create sandbox transaction route: {str(e)}',
+		)

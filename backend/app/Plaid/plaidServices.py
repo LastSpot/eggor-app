@@ -9,12 +9,15 @@ from plaid.model.item_public_token_exchange_request import (
 from plaid.model.item_get_request import ItemGetRequest
 from plaid.model.institutions_get_by_id_request import InstitutionsGetByIdRequest
 from plaid.model.accounts_get_request import AccountsGetRequest
+from plaid.model.item_remove_request import ItemRemoveRequest
 from plaid.model.transactions_sync_request import TransactionsSyncRequest
 from fastapi import HTTPException
 from app.core.supabase import supabase_client
 from app.core.config import settings
 import asyncio
 import logging
+import pprint
+from datetime import date
 
 logger = logging.getLogger(__name__)
 
@@ -159,6 +162,45 @@ async def get_accounts(user_id: str):
 		)
 
 
+async def remove_item(user_id: str, institution_id: str):
+	try:
+		if settings.app_environment == 'dev':
+			plaid_items_table = 'dev_plaid_items'
+		else:
+			plaid_items_table = 'plaid_items'
+
+		items_response = (
+			supabase_client.table(plaid_items_table)
+			.select('access_token')
+			.eq('user_id', user_id)
+			.eq('institution_id', institution_id)
+			.limit(1)
+			.single()
+			.execute()
+		)
+
+		if not items_response.data:
+			raise HTTPException(
+				status_code=400,
+				detail=f'Item not found for user {user_id} and institution {institution_id}',
+			)
+
+		access_token = items_response.data['access_token']
+
+		request = ItemRemoveRequest(access_token=access_token)
+		plaid_client.item_remove(request)
+
+		supabase_client.table(plaid_items_table).delete().eq('user_id', user_id).eq(
+			'institution_id', institution_id
+		).execute()
+
+		return
+	except Exception as e:
+		raise HTTPException(
+			status_code=400, detail=f'Error in remove item service: {str(e)}'
+		)
+
+
 async def transactions_sync(access_token: str, cursor: str = None):
 	try:
 		params = {'access_token': access_token}
@@ -188,7 +230,7 @@ async def log_transaction(item_id: str):
 			supabase_client.table(plaid_items_table)
 			.select('*')
 			.eq('item_id', item_id)
-			.single()
+			.maybe_single()
 			.execute()
 		)
 		user_id = response.data['user_id']
@@ -209,6 +251,10 @@ async def log_transaction(item_id: str):
 			added.extend(transactions_response.added)
 			modified.extend(transactions_response.modified)
 			removed.extend(transactions_response.removed)
+
+		supabase_client.table(plaid_items_table).update({'cursor': cursor}).eq(
+			'item_id', item_id
+		).execute()
 
 		# Process added transactions in batches
 		for i in range(0, len(added), BATCH_SIZE):
@@ -235,18 +281,18 @@ async def process_added_transaction(transaction, user_id):
 
 		transaction_id = transaction.transaction_id
 		amount = transaction.amount
-		date = transaction.date  # When the transaction is posted/confirmed
 		authorized_date = (
 			transaction.authorized_date
 		)  # When the transaction is authorized
+		posted_date = transaction.date  # When the transaction is posted/confirmed
 		location_name = transaction.merchant_name
 		address = transaction.location.address
 		city = transaction.location.city
 		state = transaction.location.region
 		zipcode = transaction.location.postal_code
 		country = transaction.location.country
-		latitude = transaction.location.latitude
-		longitude = transaction.location.longitude
+		latitude = transaction.location.lat
+		longitude = transaction.location.lon
 
 		response = supabase_client.rpc(
 			'is_partner_location_match',
@@ -263,7 +309,7 @@ async def process_added_transaction(transaction, user_id):
 			get=True,
 		).execute()
 
-		location_id = response.data[0] if response.data else None
+		location_id = response.data if response.data else None
 
 		if location_id:
 			supabase_client.table('transactions').insert(
@@ -271,8 +317,8 @@ async def process_added_transaction(transaction, user_id):
 					'user_id': user_id,
 					'transaction_id': transaction_id,
 					'amount': amount,
-					'authorized_date': authorized_date,
-					'posted_date': date,
+					'authorized_date': authorized_date.isoformat(),
+					'posted_date': posted_date.isoformat(),
 					'location_id': location_id,
 					'location_name': location_name,
 					'street_address': address,
@@ -304,14 +350,14 @@ async def modify_user_balance(user_id: str, amount: float):
 		current_balance_response = (
 			supabase_client.table('balances')
 			.select('balance')
-			.eq('id', user_id)
+			.eq('user_id', user_id)
 			.limit(1)
 			.single()
 			.execute()
 		)
 		balance = current_balance_response.data['balance']
-		supabase_client.table('balances').upsert({'balance': balance + amount}).eq(
-			'id', user_id
+		supabase_client.table('balances').upsert(
+			{'balance': balance + amount, 'user_id': user_id}, on_conflict='user_id'
 		).execute()
 		return
 	except Exception as e:

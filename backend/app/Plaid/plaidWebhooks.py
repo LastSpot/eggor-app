@@ -26,4 +26,7 @@ async def log_transaction_route(
 
 	await log_transaction(sync_updates_webhook.item_id)
 
-	return {'message': 'Transaction logged'}
+	return {
+		'message': 'Transaction logged',
+		'webhook_code': sync_updates_webhook.webhook_code,
+	}

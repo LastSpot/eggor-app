@@ -4,11 +4,13 @@ from app.Plaid.plaidServices import (
 	create_link_token,
 	exchange_public_token,
 	get_accounts,
+	remove_item,
 )
 from app.Plaid.plaidModels import (
 	CreateLinkToken,
 	ExchangePublicToken,
 	GetAccountsResponse,
+	RemoveItem,
 )
 from app.core.security import validate_user
 from app.core.config import limiter
@@ -63,4 +65,17 @@ async def get_accounts_route(request: Request, user_id: validate_user):
 	except Exception as e:
 		raise HTTPException(
 			status_code=400, detail=f'Error in get accounts route: {str(e)}'
+		)
+
+
+@plaidRouter.post('/unlink-item')
+async def unlink_item_route(
+	request: Request, user_id: validate_user, remove_item_data: RemoveItem
+):
+	try:
+		await remove_item(user_id, remove_item_data.institution_id)
+		return
+	except Exception as e:
+		raise HTTPException(
+			status_code=400, detail=f'Error in unlink item route: {str(e)}'
 		)
