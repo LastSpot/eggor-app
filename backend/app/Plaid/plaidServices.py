@@ -16,8 +16,6 @@ from app.core.supabase import supabase_client
 from app.core.config import settings
 import asyncio
 import logging
-import pprint
-from datetime import date
 
 logger = logging.getLogger(__name__)
 
