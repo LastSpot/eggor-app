@@ -4,7 +4,6 @@ import app.Plaid.plaidServices as ps
 from app.Plaid.plaidServices import process_added_transaction, modify_user_balance
 from app.core.supabase import supabase_client
 import datetime
-import pprint
 
 mock_added_transactions = [
 	{

@@ -17,6 +17,12 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
+To use a specific Python version (via the Python launcher):
+
+```powershell
+py -3.10 -m venv .venv
+```
+
 ### Linux/macOS
 
 To set up the development environment on Linux or macOS:
@@ -27,6 +33,14 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
+
+To use a specific Python version (if installed from the python.org installer):
+
+```bash
+python3.10 -m venv .venv
+```
+
+Replace 3.10 with your installed version (e.g., 3.11, 3.12).
 
 ---
 
