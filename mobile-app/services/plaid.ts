@@ -69,14 +69,14 @@ export async function getPlaidAccounts() {
 }
 
 export const unlinkBank = async (institution_id: string) => {
-	const plaid_items_table = devEnv() ? 'dev_plaid_items' : 'plaid_items';
+	const path = '/plaid/unlink-item';
 
-	const { error } = await supabase
-		.from(plaid_items_table)
-		.delete()
-		.eq('institution_id', institution_id);
-	if (error) {
+	try {
+		await api.post(path, {
+			institution_id,
+		});
+		return;
+	} catch (error) {
 		throw error;
 	}
-	return;
 };

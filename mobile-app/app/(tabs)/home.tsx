@@ -12,9 +12,7 @@ export default function Home() {
 		refetch,
 	} = useQuery({
 		queryKey: ['nearbyLocations'],
-		queryFn: async () => {
-			return await getNearbyLocations(['restaurant']);
-		},
+		queryFn: () => getNearbyLocations(['restaurant']),
 	});
 
 	return (

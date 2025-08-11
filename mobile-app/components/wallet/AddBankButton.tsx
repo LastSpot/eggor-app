@@ -12,17 +12,9 @@ export default function AddBankButton({
 	onSuccess: () => void;
 	loading: boolean;
 }) {
-	const {
-		data: linkToken,
-		isLoading,
-		refetch,
-	} = useQuery({
+	const { data: linkToken, isLoading } = useQuery({
 		queryKey: ['linkToken'],
-		queryFn: async () => {
-			const token = await getPlaidLinkToken();
-			create({ token: token });
-			return token;
-		},
+		queryFn: () => getPlaidLinkToken(),
 	});
 
 	const handleSuccess = async (success: LinkSuccess) => {
@@ -36,15 +28,10 @@ export default function AddBankButton({
 		}
 	};
 
-	const handleExit = async () => {
-		refetch();
-	};
-
 	const handleClick = () => {
-		if (!linkToken) return;
-
 		try {
-			open({ onSuccess: handleSuccess, onExit: handleExit });
+			create({ token: linkToken });
+			open({ onSuccess: handleSuccess });
 		} catch (error) {
 			if (devEnv()) {
 				console.error('Error opening link:', error);

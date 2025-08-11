@@ -71,7 +71,8 @@ function CustomDrawerContent(props: DrawerContentComponentProps) {
 								</Text>
 							)}
 						</Pressable>
-						<Pressable onPress={() => {}} className="py-3 px-4">
+						{/* TODO: implement notifications */}
+						{/* <Pressable onPress={() => {}} className="py-3 px-4">
 							{({ pressed }) => (
 								<Text
 									className={`font-playfair-semibold text-2xl ${
@@ -81,8 +82,9 @@ function CustomDrawerContent(props: DrawerContentComponentProps) {
 									Notifications
 								</Text>
 							)}
-						</Pressable>
-						<Pressable onPress={() => {}} className="py-3 px-4">
+						</Pressable> */}
+						{/* TODO: implement FAQs */}
+						{/* <Pressable onPress={() => {}} className="py-3 px-4">
 							{({ pressed }) => (
 								<Text
 									className={`font-playfair-semibold text-2xl ${
@@ -92,7 +94,7 @@ function CustomDrawerContent(props: DrawerContentComponentProps) {
 									FAQs
 								</Text>
 							)}
-						</Pressable>
+						</Pressable> */}
 						<Pressable
 							onPress={() =>
 								WebBrowser.openBrowserAsync(
@@ -133,9 +135,29 @@ function CustomDrawerContent(props: DrawerContentComponentProps) {
 					{/* Bottom section items */}
 					<View className="flex flex-col gap-2 mt-4">
 						<View className="flex flex-row gap-4 items-center mx-4">
-							<Text className="text-black text-sm">TERMS</Text>
+							<Pressable
+								onPress={() =>
+									WebBrowser.openBrowserAsync(
+										'https://web.eggor.app/terms'
+									)
+								}
+							>
+								<Text className="text-black text-sm">
+									TERMS
+								</Text>
+							</Pressable>
 							<Text className="text-black text-sm">|</Text>
-							<Text className="text-black text-sm">PRIVACY</Text>
+							<Pressable
+								onPress={() =>
+									WebBrowser.openBrowserAsync(
+										'https://web.eggor.app/privacy'
+									)
+								}
+							>
+								<Text className="text-black text-sm">
+									PRIVACY
+								</Text>
+							</Pressable>
 						</View>
 						<View className="flex flex-row gap-4 items-center mx-4">
 							<Text className="text-black text-sm">
