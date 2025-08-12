@@ -16,6 +16,7 @@ from app.core.supabase import supabase_client
 from app.core.config import settings
 import asyncio
 import logging
+from datetime import datetime
 
 logger = logging.getLogger(__name__)
 
@@ -310,11 +311,49 @@ async def process_added_transaction(transaction, user_id):
 		location_id = response.data if response.data else None
 
 		if location_id:
+			response = (
+				supabase_client.table('rates')
+				.select('*')
+				.eq('location_id', location_id)
+				.limit(1)
+				.single()
+				.execute()
+			)
+			cashback_rate = response.data['cashback_rate']
+
+			current_date = datetime.now().weekday()
+			weekday_dict = {
+				0: 'Monday',
+				1: 'Tuesday',
+				2: 'Wednesday',
+				3: 'Thursday',
+				4: 'Friday',
+				5: 'Saturday',
+				6: 'Sunday',
+			}
+			weekday = weekday_dict[current_date]
+
+			rate = next(
+				(
+					entry.get('rate')
+					for entry in cashback_rate
+					if isinstance(entry, dict) and entry.get('weekday') == weekday
+				),
+				None,
+			)
+
+			if rate:
+				cashback_amount = round(amount * (rate / 100), 2)
+			else:
+				cashback_amount = 0
+
 			supabase_client.table('transactions').insert(
 				{
 					'user_id': user_id,
 					'transaction_id': transaction_id,
 					'amount': amount,
+					'cashback_amount': cashback_amount,
+					'cashback_rate': rate,
 					'authorized_date': authorized_date.isoformat(),
 					'posted_date': posted_date.isoformat(),
 					'location_id': location_id,
@@ -337,10 +376,6 @@ async def process_added_transaction(transaction, user_id):
 		logger.error(
 			f'Failed to process transaction {getattr(transaction, "transaction_id", "unknown")}: {e}'
 		)
-
-
-async def process_removed_transaction(transaction_id: str, user_id: str):
-	return
 
 
 async def modify_user_balance(user_id: str, amount: float):
