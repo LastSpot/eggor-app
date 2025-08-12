@@ -12,17 +12,22 @@ import { Image } from 'expo-image';
 import { Text } from '@/components/ui/text';
 import { useEffect, useRef, useState } from 'react';
 import { capitalizeFirstLetter } from '@/lib/utils';
-import {
-	EggFried,
-	CircleDollarSign,
-	Utensils,
-	MapPin,
-} from 'lucide-react-native';
+import { EggFried, Utensils, MapPin, ChevronDown } from 'lucide-react-native';
 import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
 import RestaurantAtmosphereSkeleton from './RestaurantAtmosphereSkeleton';
 import ImageError from '@/components/image/ImageError';
 import { CashbackRate } from '@/types/CashbackRate';
+import {
+	Collapsible,
+	CollapsibleTrigger,
+	CollapsibleContent,
+} from '@/components/ui/collapsible';
+import Animated, {
+	useSharedValue,
+	useAnimatedStyle,
+	withTiming,
+} from 'react-native-reanimated';
 
 const { width: screenWidth } = Dimensions.get('window');
 
@@ -59,6 +64,20 @@ export default function RestaurantModalContent({
 	const [atmosphereImageError, setAtmosphereImageError] = useState(
 		atmosphere_images.map(() => false)
 	);
+	const [openCashbackRates, setOpenCashbackRates] = useState(false);
+	const rotation = useSharedValue(0);
+
+	const animatedStyle = useAnimatedStyle(() => {
+		return {
+			transform: [{ rotate: `${rotation.value}deg` }],
+		};
+	});
+
+	useEffect(() => {
+		rotation.value = withTiming(openCashbackRates ? -180 : 0, {
+			duration: 300,
+		});
+	}, [openCashbackRates, rotation]);
 
 	useEffect(() => {
 		const allImages = [...foods_images, ...atmosphere_images];
@@ -287,35 +306,67 @@ export default function RestaurantModalContent({
 						</TouchableOpacity>
 					</View> */}
 				</View>
-				{/* Cashback rate */}
 				<Separator className="my-5 bg-gray-200 h-[3px]" />
+				{/* Cashback rate */}
+				<View className="flex flex-col px-4 gap-2">
+					<Text className="text-black font-playfair-semibold text-xl">
+						Cashback Rate
+					</Text>
+					<Collapsible
+						open={openCashbackRates}
+						onOpenChange={setOpenCashbackRates}
+					>
+						<CollapsibleTrigger>
+							<View className="flex flex-row justify-between items-center border-0 shadow-sm bg-[#ff2056] rounded-lg p-4 m-2">
+								<View className="flex flex-row gap-4 items-center">
+									<Text className="font-bold text-sm">
+										{cashback_rate}%
+									</Text>
+									<Text className="font-bold text-sm">
+										TODAY
+									</Text>
+								</View>
+								<View className="flex flex-row gap-4 items-center">
+									<Text className="font-bold text-sm">
+										VIEW ALL WEEKDAYS
+									</Text>
+									<Animated.View style={animatedStyle}>
+										<ChevronDown size={24} color="white" />
+									</Animated.View>
+								</View>
+							</View>
+						</CollapsibleTrigger>
+						<CollapsibleContent>
+							{cashback_rates?.map((rate, index) => (
+								<View
+									key={index}
+									className="flex flex-row justify-between items-center border-0 shadow-sm bg-white rounded-lg p-4 m-2"
+								>
+									<View className="flex flex-row gap-4 items-center">
+										<Text className="font-bold text-sm text-black">
+											{rate.rate}%
+										</Text>
+										<Text className="font-bold text-sm text-black">
+											{rate.weekday}
+										</Text>
+									</View>
+								</View>
+							))}
+						</CollapsibleContent>
+					</Collapsible>
+				</View>
+				<Separator className="my-5 bg-gray-200 h-[3px]" />
+				{/* Basic info */}
 				<View className="flex flex-col px-4">
 					<View className="flex flex-row gap-4 items-center">
-						<CircleDollarSign
-							size={24}
-							strokeWidth={1.5}
-							color="black"
-						/>
-						<View>
-							<Text className="text-black text-playfair-semibold">
-								Cashback Rate
-							</Text>
-							<Text className="text-black text-playfair-semibold">
-								{cashback_rate}%
-							</Text>
-						</View>
-					</View>
-					<Separator className="my-2 bg-gray-200 h-[1px]" />
-					<View className="flex flex-row gap-4 items-center">
 						<Utensils size={24} strokeWidth={1.5} color="black" />
-						<View>
-							<Text className="text-black text-playfair-semibold">
+						<View className="flex flex-col gap-1 justify-center">
+							<Text className="text-black font-playfair-semibold text-xl">
 								Cuisine
 							</Text>
-							<Text className="text-black text-playfair-semibold">
+							<Text className="text-black font-poppins text-lg mb-2">
 								{capitalizeFirstLetter(restaurant.tags[0])}
 							</Text>
-							<Text></Text>
 						</View>
 					</View>
 					<Separator className="my-2 bg-gray-200 h-[1px]" />
@@ -326,11 +377,11 @@ export default function RestaurantModalContent({
 					>
 						<MapPin size={24} strokeWidth={1.5} color="black" />
 						<View>
-							<Text className="text-black text-playfair-semibold">
+							<Text className="text-black font-playfair-semibold text-xl">
 								Address
 							</Text>
-							<Text className="text-playfair-semibold text-[#ff2056]">
-								{capitalizeFirstLetter(restaurant.address)}
+							<Text className="font-poppins text-[#ff2056]">
+								{restaurant.address}
 							</Text>
 							<Text className="text-xs text-gray-500 mt-1">
 								Tap to get directions
