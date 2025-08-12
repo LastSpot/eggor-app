@@ -14,7 +14,7 @@ export default function Search() {
 	// const [isLoading, setIsLoading] = useState(false);
 	const { query } = useLocalSearchParams();
 
-	const { data: locations, isLoading } = useQuery({
+	const { data: locations, isFetching } = useQuery({
 		queryKey: ['locations', query],
 		queryFn: () => searchLocations(query ? (query as string) : ''),
 	});
@@ -29,7 +29,7 @@ export default function Search() {
 				<View className="absolute top-0 left-0 right-0 bottom-0">
 					<RestaurantList
 						restaurants={locations}
-						isLoading={isLoading}
+						isLoading={isFetching}
 					/>
 				</View>
 			)}

@@ -3,24 +3,18 @@ import { getPlaidAccounts } from '@/services/plaid';
 import { useQuery } from '@tanstack/react-query';
 import BankCollapse from '@/components/wallet/BankCollapse';
 import { Text } from '@/components/ui/text';
-import { PlaidItem } from '@/types/Plaid';
 import AddBankButton from '@/components/wallet/AddBankButton';
 import { SearchX, Landmark } from 'lucide-react-native';
 import { getBalance } from '@/services/balance';
 import { Separator } from '@/components/ui/separator';
 
-type WalletData = {
-	accounts: PlaidItem[];
-	balance: number;
-};
-
 export default function Wallet() {
 	const {
 		data: walletData,
-		isLoading,
+		isFetching,
 		error,
 		refetch,
-	} = useQuery<WalletData>({
+	} = useQuery({
 		queryKey: ['walletData'],
 		queryFn: async () => {
 			const [accounts, balance] = await Promise.all([
@@ -37,7 +31,7 @@ export default function Wallet() {
 				className="flex flex-col flex-1 bg-white p-2"
 				refreshControl={
 					<RefreshControl
-						refreshing={isLoading}
+						refreshing={isFetching}
 						onRefresh={refetch}
 						tintColor="#ff2056" // iOS loading wheel color - rose
 						colors={['#ff2056', '#e01c4a']} // Android loading wheel colors - rose shades
@@ -50,7 +44,7 @@ export default function Wallet() {
 						Rewards Balance
 					</Text>
 					<Text className="text-4xl text-white">
-						{isLoading ? '$0' : `$${walletData?.balance}`}
+						{isFetching ? '$0' : `$${walletData?.balance}`}
 					</Text>
 				</View>
 				<View className="flex flex-col mt-5 mb-5 gap-4 px-2">
@@ -65,20 +59,22 @@ export default function Wallet() {
 								accounts. Please check back later!
 							</Text>
 						</View>
-					) : isLoading ? (
+					) : isFetching ? (
 						<Text className="font-semibold">
 							Getting your accounts...
 						</Text>
 					) : walletData?.accounts &&
 					  walletData?.accounts.length > 0 ? (
-						walletData?.accounts.map((account, index) => (
-							<BankCollapse
-								key={`${account.item_id}-${index}`}
-								item={account}
-								loading={isLoading}
-								onSuccess={refetch}
-							/>
-						))
+						walletData?.accounts.map(
+							(account: any, index: number) => (
+								<BankCollapse
+									key={`${account.item_id}-${index}`}
+									item={account}
+									loading={isFetching}
+									onSuccess={refetch}
+								/>
+							)
+						)
 					) : (
 						<View className="flex items-center justify-center py-10 px-8 gap-4">
 							<Landmark size={48} color="#ff2056" />
@@ -94,7 +90,7 @@ export default function Wallet() {
 					linked bank institutions by modifying them above!
 				</Text>
 				<Separator className="my-2" />
-				<AddBankButton loading={isLoading} onSuccess={refetch} />
+				<AddBankButton loading={isFetching} onSuccess={refetch} />
 				<Text className="text-gray-500 text-center">
 					Note: always select all the accounts you want to connect
 					regardless of session.

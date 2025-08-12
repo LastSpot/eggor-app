@@ -10,6 +10,7 @@ import { getCashbackRate } from '@/services/rates';
 import useAuth from '@/hooks/useAuth';
 import { devEnv } from '@/lib/utils';
 import { useQuery, useMutation } from '@tanstack/react-query';
+import { CashbackRate } from '@/types/CashbackRate';
 
 interface RestaurantModalProps {
 	restaurant: any;
@@ -27,13 +28,6 @@ interface RestaurantModalProps {
 	hideCard?: boolean;
 }
 
-type ModalData = {
-	isCheckedIn: boolean;
-	foodImages: string[];
-	atmosphereImages: string[];
-	cashbackRate: number;
-};
-
 export default function RestaurantModal({
 	restaurant,
 	visible = false,
@@ -49,8 +43,8 @@ export default function RestaurantModal({
 		refetch,
 	} = useQuery({
 		queryKey: ['modalData', restaurant.id],
-		queryFn: async (): Promise<ModalData> => {
-			const [isCheckedIn, { food_urls, atmosphere_urls }, cashbackRate] =
+		queryFn: async () => {
+			const [isCheckedIn, { food_urls, atmosphere_urls }, cashbackRates] =
 				await Promise.all([
 					recentlyCheckedIn(restaurant.id),
 					getLocationImages(
@@ -59,11 +53,30 @@ export default function RestaurantModal({
 					),
 					getCashbackRate(restaurant.id),
 				]);
+
+			const weekdays = [
+				'Sunday',
+				'Monday',
+				'Tuesday',
+				'Wednesday',
+				'Thursday',
+				'Friday',
+				'Saturday',
+			];
+			const currentWeekday = new Date().getDay();
+			const currentWeekdayName = weekdays[currentWeekday];
+
+			const todaysRate =
+				(cashbackRates as CashbackRate[])?.find(
+					(rate) => rate.weekday === currentWeekdayName
+				)?.rate ?? 0;
+
 			return {
 				isCheckedIn,
 				foodImages: food_urls,
 				atmosphereImages: atmosphere_urls,
-				cashbackRate,
+				cashbackRate: todaysRate,
+				cashbackRates,
 			};
 		},
 	});
@@ -192,6 +205,7 @@ export default function RestaurantModal({
 					foods_images={modalData?.foodImages ?? []}
 					atmosphere_images={modalData?.atmosphereImages ?? []}
 					cashback_rate={modalData?.cashbackRate ?? 0}
+					cashback_rates={modalData?.cashbackRates ?? []}
 				/>
 			</Modal>
 

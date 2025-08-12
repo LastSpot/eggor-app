@@ -22,6 +22,7 @@ import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
 import RestaurantAtmosphereSkeleton from './RestaurantAtmosphereSkeleton';
 import ImageError from '@/components/image/ImageError';
+import { CashbackRate } from '@/types/CashbackRate';
 
 const { width: screenWidth } = Dimensions.get('window');
 
@@ -33,6 +34,7 @@ export default function RestaurantModalContent({
 	foods_images,
 	atmosphere_images,
 	cashback_rate,
+	cashback_rates,
 }: {
 	restaurant: any;
 	isCheckedIn: boolean;
@@ -41,6 +43,7 @@ export default function RestaurantModalContent({
 	foods_images: string[];
 	atmosphere_images: string[];
 	cashback_rate: number;
+	cashback_rates: CashbackRate[];
 }) {
 	const scrollViewRef = useRef<ScrollView>(null);
 	const [currentIndex, setCurrentIndex] = useState(0);
