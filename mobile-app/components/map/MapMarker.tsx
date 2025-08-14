@@ -17,7 +17,7 @@ export default function MapMarker({
 		queryKey: ['cashbackRate', location?.id],
 		queryFn: async () => {
 			const cashbackRates = await getCashbackRate(location?.id);
-			if (!cashbackRates) return 0;
+			if (!cashbackRates) return '0';
 
 			const weekdays = [
 				'Sunday',
@@ -34,7 +34,7 @@ export default function MapMarker({
 			const todaysRate =
 				(cashbackRates as CashbackRate[])?.find(
 					(rate) => rate.weekday === currentWeekdayName
-				)?.rate ?? 0;
+				)?.rate ?? '0';
 
 			return todaysRate;
 		},

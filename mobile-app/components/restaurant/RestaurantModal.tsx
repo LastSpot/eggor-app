@@ -69,7 +69,7 @@ export default function RestaurantModal({
 			const todaysRate =
 				(cashbackRates as CashbackRate[])?.find(
 					(rate) => rate.weekday === currentWeekdayName
-				)?.rate ?? 0;
+				)?.rate ?? '0';
 
 			return {
 				isCheckedIn,
@@ -102,39 +102,6 @@ export default function RestaurantModal({
 	useEffect(() => {
 		setIsModalVisible(visible);
 	}, [visible]);
-	// 	const getLocationInfo = async () => {
-	// 		try {
-	// 			setIsLoading(true);
-	// 			const [
-	// 				isCheckedIn,
-	// 				{ food_urls, atmosphere_urls },
-	// 				cashbackRate,
-	// 			] = await Promise.all([
-	// 				recentlyCheckedIn(restaurant.id),
-	// 				getLocationImages(
-	// 					restaurant.food_images,
-	// 					restaurant.atmosphere_images
-	// 				),
-	// 				getCashbackRate(restaurant.id),
-	// 			]);
-	// 			setIsCheckedIn(isCheckedIn);
-	// 			setFoodImages(food_urls);
-	// 			setAtmosphereImages(atmosphere_urls);
-	// 			setCashbackRate(cashbackRate);
-	// 		} catch (error) {
-	// 			// TODO: Handle error
-	// 			if (devEnv()) {
-	// 				console.error(
-	// 					`Error for restaurant modal ${restaurant.name}`
-	// 				);
-	// 				console.error(error);
-	// 			}
-	// 		} finally {
-	// 			setIsLoading(false);
-	// 		}
-	// 	};
-	// 	getLocationInfo();
-	// }, [restaurant]);
 
 	const handleCheckIn = useCallback(() => {
 		performCheckIn();
@@ -204,7 +171,7 @@ export default function RestaurantModal({
 					isLoading={isBusy}
 					foods_images={modalData?.foodImages ?? []}
 					atmosphere_images={modalData?.atmosphereImages ?? []}
-					cashback_rate={modalData?.cashbackRate ?? 0}
+					cashback_rate={modalData?.cashbackRate ?? '0'}
 					cashback_rates={modalData?.cashbackRates ?? []}
 				/>
 			</Modal>
@@ -218,7 +185,7 @@ export default function RestaurantModal({
 						handleCheckIn={handleCheckIn}
 						isLoading={isBusy}
 						displayImage={modalData?.foodImages[0] ?? ''}
-						cashback_rate={modalData?.cashbackRate ?? 0}
+						cashback_rate={modalData?.cashbackRate ?? '0'}
 					/>
 				</Pressable>
 			)}
