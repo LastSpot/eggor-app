@@ -1,4 +1,4 @@
 export type CashbackRate = {
-	rate: number;
+	rate: string;
 	weekday: string;
 };

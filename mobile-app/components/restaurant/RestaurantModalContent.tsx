@@ -47,7 +47,7 @@ export default function RestaurantModalContent({
 	isLoading: boolean;
 	foods_images: string[];
 	atmosphere_images: string[];
-	cashback_rate: number;
+	cashback_rate: string;
 	cashback_rates: CashbackRate[];
 }) {
 	const scrollViewRef = useRef<ScrollView>(null);
