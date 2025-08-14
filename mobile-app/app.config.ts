@@ -13,7 +13,7 @@ const defineConfig = (_: ConfigContext): ExpoConfig => ({
 		image: './assets/img/EGGOR-ICON-BG-TRANSPARENT.png',
 		imageWidth: 200,
 		resizeMode: 'contain',
-		backgroundColor: '#ff4d88',
+		backgroundColor: '#ffffff',
 	},
 	ios: {
 		supportsTablet: true,
