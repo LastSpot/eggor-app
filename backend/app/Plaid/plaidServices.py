@@ -232,6 +232,12 @@ async def log_transaction(item_id: str):
 			.maybe_single()
 			.execute()
 		)
+		if not response.data:
+			raise HTTPException(
+				status_code=400,
+				detail=f'Item not found for item_id {item_id}',
+			)
+
 		user_id = response.data['user_id']
 		cursor = response.data['cursor']
 

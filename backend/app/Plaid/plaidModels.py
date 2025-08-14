@@ -42,6 +42,7 @@ class SyncUpdatesWebhook(BaseModel):
 	item_id: str
 	webhook_code: str
 	webhook_type: str
+	environment: str
 
 
 class RemoveItem(BaseModel):
