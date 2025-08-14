@@ -16,7 +16,7 @@
 		},
 		"ios": {
 			"supportsTablet": true,
-			"bundleIdentifier": "app.eggor.eggor",
+			"bundleIdentifier": "app.hongtdholding.eggor",
 			"infoPlist": {
 				"NSLocationWhenInUseUsageDescription": "We need your location to show you on the map and find nearby places."
 			}
