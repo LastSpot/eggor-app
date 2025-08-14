@@ -286,10 +286,10 @@ async def process_added_transaction(transaction, user_id):
 
 		transaction_id = transaction.transaction_id
 		amount = transaction.amount
-		authorized_date = (
-			transaction.authorized_date
-		)  # When the transaction is authorized
-		posted_date = transaction.date  # When the transaction is posted/confirmed
+		# When the transaction is authorized
+		authorized_date = transaction.authorized_date.isoformat()
+		# When the transaction is posted/confirmed
+		posted_date = transaction.date.isoformat()
 		location_name = transaction.merchant_name
 		address = transaction.location.address
 		city = transaction.location.city
@@ -299,7 +299,7 @@ async def process_added_transaction(transaction, user_id):
 		latitude = transaction.location.lat
 		longitude = transaction.location.lon
 
-		response = supabase_client.rpc(
+		location_response = supabase_client.rpc(
 			'is_partner_location_match',
 			{
 				'p_name': location_name,
@@ -314,10 +314,10 @@ async def process_added_transaction(transaction, user_id):
 			get=True,
 		).execute()
 
-		location_id = response.data if response.data else None
+		location_id = location_response.data if location_response.data else None
 
 		if location_id:
-			response = (
+			rate_response = (
 				supabase_client.table('rates')
 				.select('*')
 				.eq('location_id', location_id)
@@ -325,7 +325,7 @@ async def process_added_transaction(transaction, user_id):
 				.single()
 				.execute()
 			)
-			cashback_rate = response.data['cashback_rate']
+			cashback_rate = rate_response.data['cashback_rate']
 
 			current_date = datetime.now().weekday()
 			weekday_dict = {
@@ -349,8 +349,10 @@ async def process_added_transaction(transaction, user_id):
 			)
 
 			if rate:
+				rate = int(rate)
 				cashback_amount = round(amount * (rate / 100), 2)
 			else:
+				rate = 0
 				cashback_amount = 0
 
 			supabase_client.table('transactions').insert(
@@ -360,8 +362,8 @@ async def process_added_transaction(transaction, user_id):
 					'amount': amount,
 					'cashback_amount': cashback_amount,
 					'cashback_rate': rate,
-					'authorized_date': authorized_date.isoformat(),
-					'posted_date': posted_date.isoformat(),
+					'authorized_date': authorized_date,
+					'posted_date': posted_date,
 					'location_id': location_id,
 					'location_name': location_name,
 					'street_address': address,
