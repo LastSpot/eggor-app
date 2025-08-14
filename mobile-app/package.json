@@ -33,7 +33,6 @@
     "@rneui/base": "^4.0.0-rc.8",
     "@rneui/themed": "^4.0.0-rc.8",
     "@rnmapbox/maps": "^10.1.40",
-    "@sentry/react-native": "^6.19.0",
     "@supabase/supabase-js": "^2.50.2",
     "@tanstack/react-query": "^5.84.1",
     "axios": "^1.10.0",
