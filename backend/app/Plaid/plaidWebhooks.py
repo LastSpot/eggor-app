@@ -6,6 +6,7 @@ from app.Plaid.plaidModels import (
 from app.Plaid.plaidServices import (
 	log_transaction,
 )
+from app.core.config import settings
 
 
 plaidWebhooksRouter = APIRouter()
@@ -23,6 +24,12 @@ async def log_transaction_route(
 		return {
 			'message': f'Not interested in this webhook - {sync_updates_webhook.webhook_code}'
 		}
+
+	if (
+		settings.app_environment == 'prod'
+		and sync_updates_webhook.environment != 'production'
+	):
+		return {'message': 'Not a production webhook'}
 
 	await log_transaction(sync_updates_webhook.item_id)
 
