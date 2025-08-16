@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { ExpoConfig, ConfigContext } from 'expo/config';
 
 const defineConfig = (_: ConfigContext): ExpoConfig => ({
@@ -31,8 +32,8 @@ const defineConfig = (_: ConfigContext): ExpoConfig => ({
 			'android.permission.FOREGROUND_SERVICE',
 		],
 		adaptiveIcon: {
-			foregroundImage: './assets/img/EGGOR-FULL-LOGO-BG-TRANSPARENT.png',
-			backgroundColor: '#fef2f2',
+			foregroundImage: './assets/img/EGGOR-ICON-BG-TRANSPARENT.png',
+			backgroundColor: '#ffffff',
 		},
 		edgeToEdgeEnabled: true,
 		package: 'app.hongtdholding.eggor',
@@ -44,15 +45,6 @@ const defineConfig = (_: ConfigContext): ExpoConfig => ({
 	},
 	plugins: [
 		'expo-router',
-		[
-			'expo-splash-screen',
-			{
-				image: './assets/img/EGGOR-ICON-BG-TRANSPARENT.png',
-				imageWidth: 200,
-				resizeMode: 'contain',
-				backgroundColor: '#ff4d88',
-			},
-		],
 		[
 			'expo-location',
 			{
@@ -83,8 +75,7 @@ const defineConfig = (_: ConfigContext): ExpoConfig => ({
 			'@rnmapbox/maps',
 			{
 				RNMapboxMapsVersion: '11.13.4',
-				RNMapboxMapsDownloadToken:
-					'sk.eyJ1IjoibGF6eWRlYnQiLCJhIjoiY21kcmp2Y2I5MGk3aTJqb2N4a3A0azBiYyJ9.z0Seo1cQcY10t9anJBIAUA',
+				RNMapboxMapsDownloadToken: process.env.MAPBOX_SECRET_TOKEN,
 			},
 		],
 	],
@@ -96,10 +87,6 @@ const defineConfig = (_: ConfigContext): ExpoConfig => ({
 		eas: {
 			projectId: '9b8e4f61-d980-4ed0-b062-9c27bf9755d8',
 		},
-		EXPO_PUBLIC_SUPABASE_URL: process.env.EXPO_PUBLIC_SUPABASE_URL,
-		EXPO_PUBLIC_SUPABASE_KEY: process.env.EXPO_PUBLIC_SUPABASE_KEY,
-		EXPO_PUBLIC_MAPBOX_PUBLIC_TOKEN:
-			process.env.EXPO_PUBLIC_MAPBOX_PUBLIC_TOKEN,
 	},
 });
 
