@@ -5,7 +5,7 @@ const defineConfig = (_: ConfigContext): ExpoConfig => ({
 	slug: 'eggor',
 	version: '1.0.1',
 	orientation: 'portrait',
-	icon: './assets/img/EGGOR-FULL-LOGO-BG-TRANSPARENT.png',
+	icon: './assets/img/EGGOR-ICON-BG-TRANSPARENT.png',
 	scheme: 'eggor',
 	userInterfaceStyle: 'automatic',
 	newArchEnabled: true,

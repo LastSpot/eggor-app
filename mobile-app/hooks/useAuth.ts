@@ -1,43 +1,60 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect } from 'react';
 import { Session } from '@supabase/supabase-js';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { supabase } from '@/lib/supabase';
 
-export default function useAuth() {
-	const [session, setSession] = useState<Session | null>(null);
-	const [initializing, setInitializing] = useState(true);
+const AUTH_SESSION_QUERY_KEY = ['auth', 'session'] as const;
 
-	const getSession = useCallback(async () => {
+async function fetchSession(): Promise<Session | null> {
+	try {
 		const {
 			data: { session },
+			error,
 		} = await supabase.auth.getSession();
-		setSession(session);
-		setInitializing(false);
-	}, []);
+		if (error) {
+			// Clear any bad tokens and local state
+			await supabase.auth.signOut();
+			return null;
+		}
+		return session ?? null;
+	} catch {
+		// Ensure local session is cleared on unexpected errors
+		await supabase.auth.signOut();
+		return null;
+	}
+}
+
+export default function useAuth() {
+	const queryClient = useQueryClient();
+
+	const { data: session, isLoading } = useQuery({
+		queryKey: AUTH_SESSION_QUERY_KEY,
+		queryFn: fetchSession,
+	});
 
 	useEffect(() => {
-		// Get the current session on mount
-		getSession();
-
-		// Listen for future auth state changes
+		// Keep React Query cache in sync with Supabase auth changes
 		const {
 			data: { subscription },
 		} = supabase.auth.onAuthStateChange((_event, newSession) => {
-			setSession(newSession);
+			queryClient.setQueryData(
+				AUTH_SESSION_QUERY_KEY,
+				newSession ?? null
+			);
 		});
+		return () => subscription.unsubscribe();
+	}, [queryClient]);
 
-		// Cleanup on unmount
-		return () => {
-			subscription.unsubscribe();
-		};
-	}, [getSession]);
-
-	const signOut = async () => await supabase.auth.signOut();
+	const signOut = async () => {
+		await supabase.auth.signOut();
+		queryClient.setQueryData(AUTH_SESSION_QUERY_KEY, null);
+	};
 
 	return {
 		user: session?.user ?? null,
 		accessToken: session?.access_token ?? null,
-		initializing,
+		initializing: isLoading,
 		signOut,
 	};
 }

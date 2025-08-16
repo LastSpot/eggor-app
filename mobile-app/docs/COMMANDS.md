@@ -14,13 +14,27 @@ npm install
 npx expo start
 ```
 
-### Run on iOS Simulator
+### iOS Simulator (Expo Run)
+
+Builds the native iOS app and opens the Simulator.
+
+-   **Default**:
 
 ```bash
 npx expo run:ios
 ```
 
-Builds the native iOS app and opens the Simulator.
+-   **Choose device interactively**:
+
+```bash
+npx expo run:ios --device
+```
+
+-   **Clean build (no cache)**:
+
+```bash
+npx expo run:ios --no-build-cache
+```
 
 ### Environment secrets (EAS)
 

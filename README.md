@@ -1,4 +1,4 @@
-# 🥚 Eggor Project
+# Eggor Project
 
 Welcome to the official repository for the Eggor cashback application. This monorepo contains the source code for the entire platform, which is divided into three main components: a backend service, a mobile application, and a web application.
 

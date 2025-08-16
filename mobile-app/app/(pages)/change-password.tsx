@@ -43,7 +43,7 @@ export default function ChangePassword() {
 			<SafeAreaView className="flex flex-col flex-1 bg-white">
 				<View className="flex flex-col flex-1 items-center justify-center gap-4 mx-5">
 					<PartyPopper size={80} color="#ff2056" strokeWidth={1.5} />
-					<Text className="text-2xl font-poppins text-gray-500">
+					<Text className="text-2xl font-poppins text-gray-500 text-center">
 						Password updated successfully
 					</Text>
 					<Text className="text-md font-poppins text-gray-500 text-center">

@@ -1,5 +1,12 @@
 import { useState } from 'react';
-import { SafeAreaView, View, Text } from 'react-native';
+import {
+	SafeAreaView,
+	View,
+	Text,
+	ScrollView,
+	KeyboardAvoidingView,
+	Platform,
+} from 'react-native';
 import { Link, useRouter } from 'expo-router';
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
@@ -61,51 +68,64 @@ export default function ForgotPassword() {
 	}
 
 	return (
-		<SafeAreaView className="flex flex-col flex-1 gap-10 bg-white">
-			<View className="flex flex-col items-start gap-8">
-				<Link href="/login" asChild>
-					<Button
-						variant="ghost"
-						size="icon"
-						className="active:bg-transparent"
-					>
-						<ChevronLeft size={20} color="#ff0256" />
-					</Button>
-				</Link>
-				<Text className="text-6xl text-[#ff0256] ml-5 font-playfair-semibold">
-					Let&apos;s get you back in!
-				</Text>
-			</View>
-
-			<View className="gap-12 m-4">
-				<View className="flex flex-col gap-4">
-					<Text className="text-xl font-semibold text-black font-playfair">
-						Enter your email
-					</Text>
-					<Input
-						placeholder="Email"
-						value={email}
-						onChangeText={setEmail}
-						autoCapitalize="none"
-						autoComplete="email"
-						keyboardType="email-address"
-						className="bg-white border-0 shadow-sm rounded-md text-black p-6 min-h-[60px] h-auto"
-					/>
-				</View>
-			</View>
-
-			<View className="items-center">
-				<Button
-					className="w-[380px] mb-10 bg-[#ff0256] rounded-xl"
-					size="lg"
-					onPress={() => forgotPasswordMutation()}
-					disabled={!isFormValid || isPending}
+		<SafeAreaView className="flex-1 bg-white">
+			<KeyboardAvoidingView
+				behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+				className="flex-1"
+			>
+				<ScrollView
+					contentContainerStyle={{ flexGrow: 1 }}
+					keyboardShouldPersistTaps="handled"
+					keyboardDismissMode="on-drag"
 				>
-					<Text className="font-semibold text-2xl text-white font-poppins">
-						{isPending ? 'INVESTIGATING...' : 'RESET PASSWORD'}
-					</Text>
-				</Button>
-			</View>
+					<View className="flex flex-col items-start gap-8">
+						<Link href="/login" asChild>
+							<Button
+								variant="ghost"
+								size="icon"
+								className="active:bg-transparent"
+							>
+								<ChevronLeft size={20} color="#ff0256" />
+							</Button>
+						</Link>
+						<Text className="text-6xl text-[#ff0256] ml-5 font-playfair-semibold">
+							Let&apos;s get you back in!
+						</Text>
+					</View>
+
+					<View className="flex gap-12 mx-5">
+						<View className="flex flex-col gap-4">
+							<Text className="text-xl font-semibold text-black font-playfair">
+								Enter your email
+							</Text>
+							<Input
+								placeholder="Email"
+								value={email}
+								onChangeText={setEmail}
+								autoCapitalize="none"
+								autoComplete="email"
+								keyboardType="email-address"
+								className="bg-white border-0 shadow-sm rounded-md text-black p-6 min-h-[60px]"
+							/>
+						</View>
+					</View>
+
+					<View className="flex gap-4 items-center mt-12">
+						<Button
+							className="w-[80%] mx-4 bg-[#ff0256] rounded-xl"
+							size="lg"
+							onPress={() => forgotPasswordMutation()}
+							disabled={!isFormValid || isPending}
+						>
+							<Text className="font-semibold text-2xl text-white font-poppins">
+								{isPending
+									? 'INVESTIGATING...'
+									: 'RESET PASSWORD'}
+							</Text>
+						</Button>
+					</View>
+				</ScrollView>
+			</KeyboardAvoidingView>
 		</SafeAreaView>
 	);
 }

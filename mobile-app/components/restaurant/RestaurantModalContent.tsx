@@ -111,84 +111,79 @@ export default function RestaurantModalContent({
 
 	// Handle open map
 	const handleOpenMap = async () => {
-		const address = encodeURIComponent(restaurant.address);
-
-		// Define map options with their URLs and names
-		const mapOptions = [
-			{
-				name: 'Google Maps',
-				url: `https://www.google.com/maps/search/?api=1&query=${address}`,
-				scheme: 'comgooglemaps://',
-			},
-			{
-				name: 'Apple Maps',
-				url: `http://maps.apple.com/?q=${address}`,
-				scheme: 'maps://',
-			},
-			{
-				name: 'Waze',
-				url: `https://waze.com/ul?q=${address}`,
-				scheme: 'waze://',
-			},
-		];
-
-		// Filter available apps
-		const availableOptions: typeof mapOptions = [];
-		for (const option of mapOptions) {
-			try {
-				const canOpen = await Linking.canOpenURL(option.scheme);
-				if (canOpen || option.name === 'Google Maps') {
-					// Always include Google Maps as fallback (web version)
-					availableOptions.push(option);
-				}
-			} catch (error) {
-				console.error(error);
-				// If we can't check, include the web version
-				if (option.name === 'Google Maps') {
-					availableOptions.push(option);
-				}
-			}
+		const rawAddress = (restaurant?.address ?? '').toString().trim();
+		if (!rawAddress) {
+			Alert.alert('Address unavailable');
+			return;
 		}
 
-		const openMapApp = (url: string) => {
-			Linking.openURL(url).catch((err) =>
-				console.error('Error opening map:', err)
-			);
-		};
+		const address = encodeURIComponent(rawAddress);
+		const googleWebUrl = `https://www.google.com/maps/search/?api=1&query=${address}`;
 
 		if (Platform.OS === 'ios') {
-			// Use ActionSheet on iOS
-			const options = availableOptions.map((option) => option.name);
-			options.push('Cancel');
+			const options = ['Google Maps', 'Apple Maps', 'Cancel'];
+			const cancelButtonIndex = 2;
 
 			ActionSheetIOS.showActionSheetWithOptions(
-				{
-					options,
-					cancelButtonIndex: options.length - 1,
-				},
+				{ options, cancelButtonIndex },
 				(buttonIndex) => {
-					if (buttonIndex < availableOptions.length) {
-						openMapApp(availableOptions[buttonIndex].url);
+					if (buttonIndex === 0) {
+						// Google Maps (Web)
+						Linking.openURL(googleWebUrl).catch((err) => {
+							console.error(
+								'Failed to open Google Maps (web):',
+								err
+							);
+							Alert.alert('Unable to open Google Maps');
+						});
+						return;
+					}
+
+					if (buttonIndex === 1) {
+						// Apple Maps (App), fallback to Apple Maps web URL
+						const tryOpenApple = async () => {
+							const appleAppUrl = `maps://?q=${address}`;
+							const appleWebUrl = `http://maps.apple.com/?q=${address}`;
+							try {
+								const supported = await Linking.canOpenURL(
+									appleAppUrl
+								);
+								if (supported) {
+									await Linking.openURL(appleAppUrl);
+									return;
+								}
+								await Linking.openURL(appleWebUrl);
+							} catch (appleErr) {
+								console.error(
+									'Failed to open Apple Maps:',
+									appleErr
+								);
+								Alert.alert('Unable to open Apple Maps');
+							}
+						};
+						void tryOpenApple();
 					}
 				}
 			);
-		} else {
-			// Use Alert on Android
-			const buttons = availableOptions.map((option) => ({
-				text: option.name,
-				onPress: () => openMapApp(option.url),
-			}));
+			return;
+		}
 
-			buttons.push({
-				text: 'Cancel',
-				onPress: () => {},
-			});
-
-			Alert.alert(
-				'Choose a map',
-				'Select which app to use for directions',
-				buttons
-			);
+		// Non-iOS platforms: open Google Maps in the browser
+		try {
+			await Linking.openURL(googleWebUrl);
+		} catch (err) {
+			console.error('Failed to open Google Maps (web):', err);
+			// As a conservative fallback, try an alternative Google Maps URL
+			const fallbackUrl = `http://maps.google.com/?q=${address}`;
+			try {
+				await Linking.openURL(fallbackUrl);
+			} catch (fallbackErr) {
+				console.error(
+					'Failed to open fallback Google Maps URL:',
+					fallbackErr
+				);
+				Alert.alert('Unable to open maps');
+			}
 		}
 	};
 
@@ -204,64 +199,77 @@ export default function RestaurantModalContent({
 					style={{ height: 250 }}
 					onMomentumScrollEnd={handleScroll}
 				>
-					{foods_images.map((image, index) => (
+					{foods_images.length > 0 ? (
+						foods_images.map((image, index) => (
+							<View
+								key={index}
+								style={{
+									width: screenWidth,
+									height: 250,
+								}}
+							>
+								{foodImageError[index] ? (
+									<ImageError />
+								) : (
+									<>
+										{foodImageLoading[index] && (
+											<RestaurantAtmosphereSkeleton
+												width={screenWidth}
+												height={250}
+											/>
+										)}
+										<Image
+											source={image}
+											priority={
+												index === 0 ? 'high' : 'normal'
+											}
+											style={{
+												width: screenWidth,
+												height: 250,
+											}}
+											contentFit="cover"
+											transition={300}
+											onLoad={() => {
+												const newLoadingState = [
+													...foodImageLoading,
+												];
+												newLoadingState[index] = false;
+												setFoodImageLoading(
+													newLoadingState
+												);
+											}}
+											onError={() => {
+												const newLoadingState = [
+													...foodImageLoading,
+												];
+												newLoadingState[index] = false;
+												setFoodImageLoading(
+													newLoadingState
+												);
+
+												const newErrorState = [
+													...foodImageError,
+												];
+												newErrorState[index] = true;
+												setFoodImageError(
+													newErrorState
+												);
+											}}
+										/>
+									</>
+								)}
+							</View>
+						))
+					) : (
 						<View
-							key={index}
 							style={{
 								width: screenWidth,
 								height: 250,
 							}}
 						>
-							{foodImageError[index] ? (
-								<ImageError />
-							) : (
-								<>
-									{foodImageLoading[index] && (
-										<RestaurantAtmosphereSkeleton
-											width={screenWidth}
-											height={250}
-										/>
-									)}
-									<Image
-										source={image}
-										priority={
-											index === 0 ? 'high' : 'normal'
-										}
-										style={{
-											width: screenWidth,
-											height: 250,
-										}}
-										contentFit="cover"
-										transition={300}
-										onLoad={() => {
-											const newLoadingState = [
-												...foodImageLoading,
-											];
-											newLoadingState[index] = false;
-											setFoodImageLoading(
-												newLoadingState
-											);
-										}}
-										onError={() => {
-											const newLoadingState = [
-												...foodImageLoading,
-											];
-											newLoadingState[index] = false;
-											setFoodImageLoading(
-												newLoadingState
-											);
-
-											const newErrorState = [
-												...foodImageError,
-											];
-											newErrorState[index] = true;
-											setFoodImageError(newErrorState);
-										}}
-									/>
-								</>
-							)}
+							<ImageError />
 						</View>
-					))}
+					)}
 				</ScrollView>
 				{/* Dots indicator */}
 				<View className="flex-row justify-center py-2">
@@ -319,15 +327,15 @@ export default function RestaurantModalContent({
 						<CollapsibleTrigger>
 							<View className="flex flex-row justify-between items-center border-0 shadow-sm bg-[#ff2056] rounded-lg p-4 m-2">
 								<View className="flex flex-row gap-4 items-center">
-									<Text className="font-bold text-sm">
+									<Text className="font-bold text-sm text-white">
 										{cashback_rate}%
 									</Text>
-									<Text className="font-bold text-sm">
+									<Text className="font-bold text-sm text-white">
 										TODAY
 									</Text>
 								</View>
 								<View className="flex flex-row gap-4 items-center">
-									<Text className="font-bold text-sm">
+									<Text className="font-bold text-sm text-white">
 										VIEW ALL WEEKDAYS
 									</Text>
 									<Animated.View style={animatedStyle}>
@@ -380,7 +388,12 @@ export default function RestaurantModalContent({
 							<Text className="text-black font-playfair-semibold text-xl">
 								Address
 							</Text>
-							<Text className="font-poppins text-[#ff2056]">
+							<Text
+								className="font-poppins text-[#ff2056] w-[80%]"
+								numberOfLines={2}
+								ellipsizeMode="tail"
+								adjustsFontSizeToFit
+							>
 								{restaurant.address}
 							</Text>
 							<Text className="text-xs text-gray-500 mt-1">
@@ -390,79 +403,96 @@ export default function RestaurantModalContent({
 					</TouchableOpacity>
 				</View>
 				{/* Atmosphere */}
-				<Separator className="my-3 bg-gray-200 h-[2px]" />
-				<View className="flex flex-col px-4 mt-2 mb-2 gap-4">
-					<Text className="text-playfair text-lg">Atmosphere</Text>
-					<ScrollView
-						horizontal={true}
-						showsHorizontalScrollIndicator={false}
-						className="rounded-lg overflow-hidden"
-					>
-						{atmosphere_images.map((image, index) => (
-							<View
-								key={index}
-								style={{
-									width: 250,
-									height: 200,
-									marginRight: 2,
-								}}
+				{atmosphere_images.length > 0 ? (
+					<>
+						<Separator className="my-3 bg-gray-200 h-[2px]" />
+						<View className="flex flex-col px-4 mt-2 mb-2 gap-4">
+							<Text className="text-playfair text-lg">
+								Atmosphere
+							</Text>
+							<ScrollView
+								horizontal={true}
+								showsHorizontalScrollIndicator={false}
+								className="rounded-lg overflow-hidden"
 							>
-								{atmosphereImageError[index] ? (
-									<ImageError />
-								) : (
-									<>
-										{atmosphereImageLoading[index] && (
-											<RestaurantAtmosphereSkeleton
-												width={250}
-												height={200}
-												borderRadius={4}
-											/>
-										)}
-										<Image
-											source={image}
-											contentFit="cover"
-											priority={
-												index < 2 ? 'high' : 'normal'
-											}
-											style={{
-												width: 250,
-												height: 200,
-												marginRight: 2,
-												borderRadius: 4,
-											}}
-											onLoad={() => {
-												const newLoadingState = [
-													...atmosphereImageLoading,
-												];
-												newLoadingState[index] = false;
-												setAtmosphereImageLoading(
-													newLoadingState
-												);
-											}}
-											onError={() => {
-												const newLoadingState = [
-													...atmosphereImageLoading,
-												];
-												newLoadingState[index] = false;
-												setAtmosphereImageLoading(
-													newLoadingState
-												);
+								{atmosphere_images.map((image, index) => (
+									<View
+										key={index}
+										style={{
+											width: 250,
+											height: 200,
+											marginRight: 2,
+										}}
+									>
+										{atmosphereImageError[index] ? (
+											<ImageError />
+										) : (
+											<>
+												{atmosphereImageLoading[
+													index
+												] && (
+													<RestaurantAtmosphereSkeleton
+														width={250}
+														height={200}
+														borderRadius={4}
+													/>
+												)}
+												<Image
+													source={image}
+													contentFit="cover"
+													priority={
+														index < 2
+															? 'high'
+															: 'normal'
+													}
+													style={{
+														width: 250,
+														height: 200,
+														marginRight: 2,
+														borderRadius: 4,
+													}}
+													onLoad={() => {
+														const newLoadingState =
+															[
+																...atmosphereImageLoading,
+															];
+														newLoadingState[index] =
+															false;
+														setAtmosphereImageLoading(
+															newLoadingState
+														);
+													}}
+													onError={() => {
+														const newLoadingState =
+															[
+																...atmosphereImageLoading,
+															];
+														newLoadingState[index] =
+															false;
+														setAtmosphereImageLoading(
+															newLoadingState
+														);
 
-												const newErrorState = [
-													...atmosphereImageError,
-												];
-												newErrorState[index] = true;
-												setAtmosphereImageError(
-													newErrorState
-												);
-											}}
-										/>
-									</>
-								)}
-							</View>
-						))}
-					</ScrollView>
-				</View>
+														const newErrorState = [
+															...atmosphereImageError,
+														];
+														newErrorState[index] =
+															true;
+														setAtmosphereImageError(
+															newErrorState
+														);
+													}}
+												/>
+											</>
+										)}
+									</View>
+								))}
+							</ScrollView>
+						</View>
+					</>
+				) : (
+					<></>
+				)}
 				{/* TODO: Add opening hours */}
 				{/* Opening Hours */}
 				{/* <Separator className="my-3 bg-gray-200 h-[3px]" />

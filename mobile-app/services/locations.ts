@@ -39,7 +39,7 @@ export async function getNearbyLocations(categories: string[]) {
 		p_lat: latitude,
 		p_lon: longitude,
 		p_limit: 25,
-		p_radius: 1600, // Adjust for max distance, 1600m = 1.6km = 1 mile
+		p_radius: 800, // Adjust for max distance, 1600m = 1.6km = 1 mile
 		p_categories: categories,
 	});
 

@@ -1,5 +1,5 @@
-import { Stack } from 'expo-router';
-import React, { useEffect } from 'react';
+import { Drawer } from 'expo-router/drawer';
+import React, { useEffect, useState } from 'react';
 import 'react-native-reanimated';
 import '../global.css';
 import { PortalHost } from '@rn-primitives/portal';
@@ -14,9 +14,13 @@ import {
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import useAuth from '@/hooks/useAuth';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-
-const queryClient = new QueryClient();
+import {
+	QueryClient,
+	QueryClientProvider,
+	focusManager,
+} from '@tanstack/react-query';
+import { AppState } from 'react-native';
+import AppDrawerContent from '@/components/navigation/AppDrawerContent';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -25,8 +29,27 @@ SplashScreen.setOptions({
 	fade: true,
 });
 
-export default function RootLayout() {
+function AppRoot() {
 	const { initializing } = useAuth();
+
+	if (initializing) {
+		return null;
+	}
+
+	return (
+		<Drawer
+			screenOptions={{
+				headerShown: false,
+				drawerType: 'front',
+				drawerPosition: 'right',
+			}}
+			drawerContent={(props) => <AppDrawerContent {...props} />}
+		/>
+	);
+}
+
+export default function RootLayout() {
+	const [queryClient] = useState(() => new QueryClient());
 	const [loaded, error] = useFonts({
 		Poppins_400Regular,
 		Poppins_500Medium,
@@ -40,18 +63,22 @@ export default function RootLayout() {
 		}
 	}, [loaded, error]);
 
-	if (!loaded || error || initializing) {
+	useEffect(() => {
+		// Bridge React Native AppState to React Query focus manager
+		focusManager.setFocused(AppState.currentState === 'active');
+		const subscription = AppState.addEventListener('change', (status) => {
+			focusManager.setFocused(status === 'active');
+		});
+		return () => subscription.remove();
+	}, []);
+
+	if (!loaded && !error) {
 		return null;
 	}
 
 	return (
 		<QueryClientProvider client={queryClient}>
-			<Stack screenOptions={{ headerShown: false }}>
-				<Stack.Screen name="(auth)" />
-				<Stack.Screen name="(tabs)" />
-				<Stack.Screen name="(pages)" />
-				<Stack.Screen name="+not-found" />
-			</Stack>
+			<AppRoot />
 			<PortalHost />
 		</QueryClientProvider>
 	);

@@ -1,12 +1,11 @@
-import { View } from 'react-native';
+import { View, AppState, AppStateStatus } from 'react-native';
 import { Text } from '@/components/ui/text';
 import RestaurantDisplaySkeleton from './RestaurantDisplaySkeleton';
 import RestaurantModal from './RestaurantModal';
 import { SearchX } from 'lucide-react-native';
 import * as Location from 'expo-location';
 import { useQuery } from '@tanstack/react-query';
-import { useFocusEffect } from 'expo-router';
-import { useCallback } from 'react';
+import { useEffect } from 'react';
 
 interface NearbyRestaurantsProps {
 	locations: any[];
@@ -28,11 +27,21 @@ export default function NearbyRestaurants({
 		},
 	});
 
-	useFocusEffect(
-		useCallback(() => {
-			refetch();
-		}, [refetch])
-	);
+	useEffect(() => {
+		const handleAppStateChange = (nextState: AppStateStatus) => {
+			if (nextState === 'active') {
+				refetch();
+			}
+		};
+
+		const subscription = AppState.addEventListener(
+			'change',
+			handleAppStateChange
+		);
+		return () => {
+			subscription.remove();
+		};
+	}, [refetch]);
 
 	return (
 		<View className="flex flex-col border-t-1 w-full px-4 bg-white">
@@ -40,7 +49,7 @@ export default function NearbyRestaurants({
 				Nearby Restaurants
 			</Text>
 			{isLoading ? (
-				<View className="flex flex-col gap-5 mt-4">
+				<View className="flex flex-col gap-5 mt-4 items-center justify-center">
 					<RestaurantDisplaySkeleton />
 					<RestaurantDisplaySkeleton />
 				</View>

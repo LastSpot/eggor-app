@@ -5,6 +5,7 @@ import {
 	useWindowDimensions,
 } from 'react-native';
 import Mapbox, { UserLocation, LocationPuck, Camera } from '@rnmapbox/maps';
+import * as Location from 'expo-location';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Locate, Plus, Minus } from 'lucide-react-native';
 import MapPoints from './MapPoints';
@@ -24,6 +25,7 @@ export default function Map({ locations }: { locations: any[] }) {
 	const [userLocation, setUserLocation] = useState<[number, number] | null>(
 		null
 	);
+	const [hasLocationPermission, setHasLocationPermission] = useState(false);
 	const [mapReady, setMapReady] = useState(false);
 	const cameraRef = useRef<Camera>(null);
 	const hasCenteredRef = useRef(false);
@@ -33,6 +35,28 @@ export default function Map({ locations }: { locations: any[] }) {
 	useEffect(() => {
 		setZoomLevel(userLocation ? 14 : 12);
 	}, [userLocation]);
+
+	useEffect(() => {
+		let isMounted = true;
+		(async () => {
+			try {
+				const current = await Location.getForegroundPermissionsAsync();
+				if (!current.granted && current.canAskAgain) {
+					const requested =
+						await Location.requestForegroundPermissionsAsync();
+					if (isMounted)
+						setHasLocationPermission(!!requested.granted);
+				} else {
+					if (isMounted) setHasLocationPermission(!!current.granted);
+				}
+			} catch {
+				if (isMounted) setHasLocationPermission(false);
+			}
+		})();
+		return () => {
+			isMounted = false;
+		};
+	}, []);
 
 	const centerOnUserLocation = useCallback(() => {
 		if (userLocation && cameraRef.current) {
@@ -97,19 +121,21 @@ export default function Map({ locations }: { locations: any[] }) {
 						animationMode="flyTo"
 						animationDuration={1000}
 					/>
-					<UserLocation
-						visible={true}
-						showsUserHeadingIndicator={true}
-						minDisplacement={0}
-						onUpdate={(location) => {
-							if (location?.coords) {
-								setUserLocation([
-									location.coords.longitude,
-									location.coords.latitude,
-								]);
-							}
-						}}
-					/>
+					{hasLocationPermission && (
+						<UserLocation
+							visible={true}
+							showsUserHeadingIndicator={true}
+							minDisplacement={0}
+							onUpdate={(location) => {
+								if (location?.coords) {
+									setUserLocation([
+										location.coords.longitude,
+										location.coords.latitude,
+									]);
+								}
+							}}
+						/>
+					)}
 					{userLocation && (
 						<LocationPuck
 							visible={true}

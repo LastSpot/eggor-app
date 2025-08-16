@@ -40,7 +40,7 @@ export default function Checkins() {
 			<ScrollView>
 				<View className="flex flex-col mx-5 mt-2 justify-center">
 					{isLoading ? (
-						<View className="flex flex-col items-center justify-center gap-5">
+						<View className="flex flex-col items-center justify-center gap-5 mt-2">
 							<Skeleton className="h-[100px] w-[350px] mx-4 rounded-lg" />
 						</View>
 					) : checkins && checkins.length > 0 ? (

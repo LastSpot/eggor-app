@@ -36,8 +36,8 @@ export default function WelcomeScreen() {
 					</Text>
 				</View>
 				<Link href="/email-register" asChild>
-					<Button className="w-[300px] mb-10 active:bg-none">
-						<Text>Get Started</Text>
+					<Button className="w-[300px] native:!h-auto !h-auto px-5 py-3 items-center justify-center text-center mb-10 active:bg-none">
+						<Text className="text-white">Get Started</Text>
 					</Button>
 				</Link>
 			</SafeAreaView>

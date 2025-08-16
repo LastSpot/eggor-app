@@ -15,18 +15,19 @@ export const api = axios.create({
 });
 
 api.interceptors.request.use(async (config: InternalAxiosRequestConfig) => {
-	const {
-		data: { session },
-		error,
-	} = await supabase.auth.getSession();
-	if (error) {
-		return Promise.reject(error);
+	try {
+		const {
+			data: { session },
+			error,
+		} = await supabase.auth.getSession();
+		if (error || !session?.access_token) {
+			// Gracefully proceed without auth header when no valid session exists
+			return config;
+		}
+		config.headers.Authorization = `Bearer ${session.access_token}`;
+		return config;
+	} catch {
+		// On any unexpected error, proceed without auth header to avoid surfacing errors in UI
+		return config;
 	}
-	if (!session?.access_token) {
-		const noSessionError = new Error('No active user session found.');
-		noSessionError.name = 'No Session Error';
-		return Promise.reject(noSessionError);
-	}
-	config.headers.Authorization = `Bearer ${session?.access_token}`;
-	return config;
 });

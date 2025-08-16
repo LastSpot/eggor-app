@@ -8,6 +8,7 @@ import { useCallback } from 'react';
 export default function Home() {
 	const {
 		data: nearbyLocations,
+		isLoading,
 		isFetching,
 		error,
 		refetch,
@@ -26,7 +27,7 @@ export default function Home() {
 			<ScrollView
 				refreshControl={
 					<RefreshControl
-						refreshing={isFetching}
+						refreshing={isLoading}
 						onRefresh={onRefresh}
 						tintColor="#ff2056" // iOS loading wheel color - rose
 						colors={['#ff2056', '#e01c4a']} // Android loading wheel colors - rose shades

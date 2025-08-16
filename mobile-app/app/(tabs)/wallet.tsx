@@ -40,11 +40,15 @@ export default function Wallet() {
 				}
 			>
 				<View className="flex flex-col gap-4 border-0 bg-[#ff2056] shadow-sm flex-1 mx-5 rounded-2xl p-6 pb-10">
-					<Text className="text-4xl font-playfair-semibold">
+					<Text className="text-4xl font-playfair-semibold text-white">
 						Rewards Balance
 					</Text>
 					<Text className="text-4xl text-white">
-						{isFetching ? '$0' : `$${walletData?.balance}`}
+						{isFetching
+							? '$0'
+							: walletData
+							? `$${walletData?.balance}`
+							: '$0'}
 					</Text>
 				</View>
 				<View className="flex flex-col mt-5 mb-5 gap-4 px-2">
