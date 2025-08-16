@@ -79,7 +79,7 @@ export default function ChangePassword() {
 							onChangeText={(text) => setPassword(text)}
 							autoComplete="password"
 							secureTextEntry={!showPassword}
-							className="bg-white border-0 shadow-sm rounded-md text-black p-6 min-h-[60px] h-auto"
+							className="bg-white border-0 shadow-sm rounded-md text-black p-6 min-h-[70px]"
 						/>
 						<Pressable
 							className="absolute right-6 top-5 bottom-0 justify-center items-center"
@@ -124,7 +124,7 @@ export default function ChangePassword() {
 						autoCapitalize="none"
 						autoComplete="password"
 						secureTextEntry={true}
-						className="bg-white border-0 shadow-sm rounded-md text-black p-6 min-h-[60px] h-auto"
+						className="bg-white border-0 shadow-sm rounded-md text-black p-6 min-h-[70px]"
 					/>
 					<Text className="text-sm font-poppins text-gray-500">
 						Must match the password above.

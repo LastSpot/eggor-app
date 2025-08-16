@@ -1,12 +1,13 @@
 import { View, FlatList, SafeAreaView } from 'react-native';
 import RestaurantDisplaySkeleton from './RestaurantDisplaySkeleton';
 import RestaurantModal from './RestaurantModal';
+import { Location } from '@/types/Location';
 
 export default function RestaurantList({
 	restaurants,
 	isLoading,
 }: {
-	restaurants: any[];
+	restaurants: Location[];
 	isLoading: boolean;
 }) {
 	return (

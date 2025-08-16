@@ -1,5 +1,6 @@
 import { supabase } from '@/lib/supabase';
 import * as Location from 'expo-location';
+import type { Location as AppLocation, ImageRef } from '@/types/Location';
 
 async function getUserLocation() {
 	const { status } = await Location.requestForegroundPermissionsAsync();
@@ -28,7 +29,9 @@ async function getUserLocation() {
 	}
 }
 
-export async function getNearbyLocations(categories: string[]) {
+export async function getNearbyLocations(
+	categories: string[]
+): Promise<AppLocation[]> {
 	const { latitude, longitude } = await getUserLocation();
 
 	if (!latitude || !longitude) {
@@ -51,10 +54,10 @@ export async function getNearbyLocations(categories: string[]) {
 		return [];
 	}
 
-	return data;
+	return data as AppLocation[];
 }
 
-export async function searchLocations(query: string) {
+export async function searchLocations(query: string): Promise<AppLocation[]> {
 	const { data, error } = await supabase.rpc('search_locations', {
 		p_query: query,
 		p_similarity_threshold: 0.2,
@@ -63,13 +66,13 @@ export async function searchLocations(query: string) {
 		console.error('Search locations error:', error);
 		throw error;
 	}
-	return data;
+	return (data ?? []) as AppLocation[];
 }
 
 export async function getLocationImages(
-	food_images: any[],
-	atmosphere_images: any[]
-) {
+	food_images: ImageRef[],
+	atmosphere_images: ImageRef[]
+): Promise<{ food_urls: string[]; atmosphere_urls: string[] }> {
 	const food_images_urls = await Promise.all(
 		food_images.map(async (image) => {
 			const { data } = supabase.storage

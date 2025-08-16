@@ -3,12 +3,13 @@ import { Text } from '@/components/ui/text';
 import RestaurantDisplaySkeleton from './RestaurantDisplaySkeleton';
 import RestaurantModal from './RestaurantModal';
 import { SearchX } from 'lucide-react-native';
-import * as Location from 'expo-location';
+import * as ExpoLocation from 'expo-location';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
+import { Location } from '@/types/Location';
 
 interface NearbyRestaurantsProps {
-	locations: any[];
+	locations: Location[];
 	isLoading: boolean;
 	error: boolean;
 }
@@ -22,7 +23,7 @@ export default function NearbyRestaurants({
 		queryKey: ['locationPermission'],
 		queryFn: async () => {
 			const { status } =
-				await Location.requestForegroundPermissionsAsync();
+				await ExpoLocation.requestForegroundPermissionsAsync();
 			return status === 'granted';
 		},
 	});

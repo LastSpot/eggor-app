@@ -3,6 +3,7 @@ import { MarkerView } from '@rnmapbox/maps';
 import { useQuery } from '@tanstack/react-query';
 import { getCashbackRate } from '@/services/rates';
 import { CashbackRate } from '@/types/CashbackRate';
+import { Location } from '@/types/Location';
 
 export default function MapMarker({
 	coord,
@@ -10,13 +11,13 @@ export default function MapMarker({
 	setSelected,
 }: {
 	coord: [number, number];
-	location: any;
-	setSelected: (location: any) => void;
+	location: Location;
+	setSelected: (location: Location) => void;
 }) {
 	const { data: todaysRate } = useQuery({
-		queryKey: ['cashbackRate', location?.id],
+		queryKey: ['cashbackRate', String(location?.id)],
 		queryFn: async () => {
-			const cashbackRates = await getCashbackRate(location?.id);
+			const cashbackRates = await getCashbackRate(String(location?.id));
 			if (!cashbackRates) return '0';
 
 			const weekdays = [

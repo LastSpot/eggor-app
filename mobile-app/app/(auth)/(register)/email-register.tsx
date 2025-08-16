@@ -91,7 +91,7 @@ export default function EmailRegister() {
 						<Text className="text-gray-500">
 							Already have an account?{' '}
 						</Text>
-						<Link href="/login">
+						<Link href="/login" asChild>
 							<Text className="text-lg font-playfair-semibold text-gray-800">
 								Log in
 							</Text>

@@ -96,15 +96,15 @@ export default function LoginPage() {
 									className="bg-white border-0 shadow-sm rounded-md text-black p-6 min-h-[70px]"
 								/>
 								<Pressable
-									className="absolute right-6 top-5 bottom-0 justify-center items-center"
+									className="absolute right-6 top-8 bottom-0 justify-center items-center"
 									onPress={() =>
 										setShowPassword(!showPassword)
 									}
 								>
 									{showPassword ? (
-										<EyeOff size={18} />
+										<EyeOff size={22} />
 									) : (
-										<Eye size={18} />
+										<Eye size={22} />
 									)}
 								</Pressable>
 							</View>

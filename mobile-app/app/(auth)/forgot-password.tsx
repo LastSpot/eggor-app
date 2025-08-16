@@ -105,7 +105,7 @@ export default function ForgotPassword() {
 								autoCapitalize="none"
 								autoComplete="email"
 								keyboardType="email-address"
-								className="bg-white border-0 shadow-sm rounded-md text-black p-6 min-h-[60px]"
+								className="bg-white border-0 shadow-sm rounded-md text-black p-6 min-h-[70px]"
 							/>
 						</View>
 					</View>

@@ -5,10 +5,11 @@ import {
 	useWindowDimensions,
 } from 'react-native';
 import Mapbox, { UserLocation, LocationPuck, Camera } from '@rnmapbox/maps';
-import * as Location from 'expo-location';
+import * as ExpoLocation from 'expo-location';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Locate, Plus, Minus } from 'lucide-react-native';
 import MapPoints from './MapPoints';
+import { Location as AppLocation } from '@/types/Location';
 
 const MAPBOX_PUBLIC_TOKEN = process.env.EXPO_PUBLIC_MAPBOX_PUBLIC_TOKEN;
 
@@ -21,7 +22,7 @@ const defaultLocation = {
 	// Prudential Center: 42.347211182800606, -71.08167484610387
 };
 
-export default function Map({ locations }: { locations: any[] }) {
+export default function Map({ locations }: { locations: AppLocation[] }) {
 	const [userLocation, setUserLocation] = useState<[number, number] | null>(
 		null
 	);
@@ -40,10 +41,11 @@ export default function Map({ locations }: { locations: any[] }) {
 		let isMounted = true;
 		(async () => {
 			try {
-				const current = await Location.getForegroundPermissionsAsync();
+				const current =
+					await ExpoLocation.getForegroundPermissionsAsync();
 				if (!current.granted && current.canAskAgain) {
 					const requested =
-						await Location.requestForegroundPermissionsAsync();
+						await ExpoLocation.requestForegroundPermissionsAsync();
 					if (isMounted)
 						setHasLocationPermission(!!requested.granted);
 				} else {

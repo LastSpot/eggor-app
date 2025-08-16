@@ -7,7 +7,7 @@ export default function BankAccountCard({
 	color,
 }: {
 	account: PlaidAccount;
-	color: string;
+	color?: string | null;
 }) {
 	return (
 		<View

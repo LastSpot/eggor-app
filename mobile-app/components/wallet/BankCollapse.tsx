@@ -1,5 +1,5 @@
 import { View, Image, TouchableOpacity } from 'react-native';
-import { PlaidItem } from '@/types/Plaid';
+import { PlaidItem, PlaidAccount } from '../../types/Plaid';
 import {
 	Collapsible,
 	CollapsibleTrigger,
@@ -81,7 +81,7 @@ export default function BankCollapse({
 				</View>
 			</View>
 			<CollapsibleContent className="flex flex-col gap-2">
-				{item.accounts.map((account, index) => (
+				{item.accounts.map((account: PlaidAccount, index: number) => (
 					<BankAccountCard
 						key={`${account.account_id}-${index}`}
 						account={account}

@@ -9,21 +9,30 @@ import { isValidEmail } from '@/lib/utils';
 import { updateEmail } from '@/services/auth';
 import { Button } from '@/components/ui/button';
 import { ChevronRight } from 'lucide-react-native';
+import { useMutation } from '@tanstack/react-query';
 
 export default function ManageAccount() {
 	const router = useRouter();
 	const { user } = useAuth();
 	const [email, setEmail] = useState('');
-	const [validChange, setValidChange] = useState(false);
-	const [isLoading, setIsLoading] = useState(false);
+	const [oldEmail, setOldEmail] = useState('');
+
+	const { mutate: updateEmailMutation, isPending } = useMutation({
+		mutationFn: updateEmail,
+		onSuccess: () => {
+			router.back();
+			Alert.alert('Email updated successfully');
+		},
+	});
 
 	useEffect(() => {
 		if (user?.email) {
 			setEmail(user.email);
+			setOldEmail(user.email);
 		}
 	}, [user]);
 
-	const validCheck = isValidEmail(email as string);
+	const validCheck = isValidEmail(email as string) && email !== oldEmail;
 
 	return (
 		<SafeAreaView className="flex flex-col flex-1 bg-white">
@@ -59,11 +68,13 @@ export default function ManageAccount() {
 						<Button
 							className="w-full bg-[#ff2056] rounded-xl mt-10 items-center justify-center"
 							size="lg"
-							onPress={() => {}}
-							disabled={!validChange || isLoading}
+							onPress={() => {
+								updateEmailMutation(email);
+							}}
+							disabled={!validCheck || isPending}
 						>
 							<Text className="font-semibold text-2xl text-white font-poppins">
-								{isLoading ? 'SAVING...' : 'SAVE CHANGES'}
+								{isPending ? 'SAVING...' : 'SAVE CHANGES'}
 							</Text>
 						</Button>
 					</View>

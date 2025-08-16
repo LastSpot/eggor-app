@@ -3,6 +3,7 @@ import { Image } from 'expo-image';
 import { Button } from '@/components/ui/button';
 import { capitalizeFirstLetter } from '@/lib/utils';
 import { Text } from '@/components/ui/text';
+import { Location } from '@/types/Location';
 
 const eggor_icon = require('@/assets/img/EGGOR-ICON-BG-TRANSPARENT.png');
 
@@ -14,7 +15,7 @@ export default function RestaurantDisplayCard({
 	displayImage,
 	cashback_rate,
 }: {
-	restaurant: any;
+	restaurant: Location;
 	isCheckedIn: boolean;
 	handleCheckIn: () => void;
 	isLoading: boolean;
@@ -61,7 +62,7 @@ export default function RestaurantDisplayCard({
 					<Text className="text-white font-bold text-sm">
 						{cashback_rate}%
 					</Text>
-					<Text className="text-white font-medium text-[8px]">
+					<Text className="text-white font-medium text-[6px]">
 						REWARDS
 					</Text>
 				</View>

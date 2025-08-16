@@ -11,9 +11,10 @@ import useAuth from '@/hooks/useAuth';
 import { devEnv } from '@/lib/utils';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { CashbackRate } from '@/types/CashbackRate';
+import { Location } from '@/types/Location';
 
 interface RestaurantModalProps {
-	restaurant: any;
+	restaurant: Location;
 	/**
 	 * Control the modal visibility from outside. If omitted, the component will manage its own state.
 	 */
@@ -42,16 +43,16 @@ export default function RestaurantModal({
 		isLoading,
 		refetch,
 	} = useQuery({
-		queryKey: ['modalData', restaurant.id],
+		queryKey: ['modalData', String(restaurant.id)],
 		queryFn: async () => {
 			const [isCheckedIn, { food_urls, atmosphere_urls }, cashbackRates] =
 				await Promise.all([
-					recentlyCheckedIn(restaurant.id),
+					recentlyCheckedIn(String(restaurant.id)),
 					getLocationImages(
 						restaurant.food_images,
 						restaurant.atmosphere_images
 					),
-					getCashbackRate(restaurant.id),
+					getCashbackRate(String(restaurant.id)),
 				]);
 
 			const weekdays = [
@@ -86,7 +87,7 @@ export default function RestaurantModal({
 			if (!user?.id) {
 				throw new Error('User is not authenticated.');
 			}
-			return insertCheckin(user.id, restaurant.id);
+			return insertCheckin(user.id, String(restaurant.id));
 		},
 		onSuccess: () => {
 			refetch();

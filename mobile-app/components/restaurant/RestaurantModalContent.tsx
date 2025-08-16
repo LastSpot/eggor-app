@@ -7,6 +7,8 @@ import {
 	Platform,
 	Alert,
 	ActionSheetIOS,
+	NativeSyntheticEvent,
+	NativeScrollEvent,
 } from 'react-native';
 import { Image } from 'expo-image';
 import { Text } from '@/components/ui/text';
@@ -28,6 +30,7 @@ import Animated, {
 	useAnimatedStyle,
 	withTiming,
 } from 'react-native-reanimated';
+import { Location } from '@/types/Location';
 
 const { width: screenWidth } = Dimensions.get('window');
 
@@ -41,7 +44,7 @@ export default function RestaurantModalContent({
 	cashback_rate,
 	cashback_rates,
 }: {
-	restaurant: any;
+	restaurant: Location;
 	isCheckedIn: boolean;
 	handleCheckIn: () => void;
 	isLoading: boolean;
@@ -103,7 +106,7 @@ export default function RestaurantModalContent({
 	}, [foods_images.length]);
 
 	// Handle scroll through food images
-	const handleScroll = (event: any) => {
+	const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
 		const contentOffset = event.nativeEvent.contentOffset;
 		const currentIndex = Math.round(contentOffset.x / screenWidth);
 		setCurrentIndex(currentIndex);

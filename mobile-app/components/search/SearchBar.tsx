@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { Search, Funnel } from 'lucide-react-native';
+import { Search } from 'lucide-react-native';
 
 import { Input } from '../ui/input';
 

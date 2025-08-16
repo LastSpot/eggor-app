@@ -7,6 +7,7 @@ import AddBankButton from '@/components/wallet/AddBankButton';
 import { SearchX, Landmark } from 'lucide-react-native';
 import { getBalance } from '@/services/balance';
 import { Separator } from '@/components/ui/separator';
+import { PlaidItem } from '@/types/Plaid';
 
 export default function Wallet() {
 	const {
@@ -67,12 +68,11 @@ export default function Wallet() {
 						<Text className="font-semibold">
 							Getting your accounts...
 						</Text>
-					) : walletData?.accounts &&
-					  walletData?.accounts.length > 0 ? (
+					) : walletData?.accounts.length > 0 ? (
 						walletData?.accounts.map(
-							(account: any, index: number) => (
+							(account: PlaidItem, index: number) => (
 								<BankCollapse
-									key={`${account.item_id}-${index}`}
+									key={`${account.institution_id}-${index}`}
 									item={account}
 									loading={isFetching}
 									onSuccess={refetch}

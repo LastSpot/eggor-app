@@ -10,8 +10,6 @@ import { useQuery } from '@tanstack/react-query';
 
 export default function Search() {
 	const [displayMap, setDisplayMap] = useState(true);
-	// const [locations, setLocations] = useState<any[]>([]);
-	// const [isLoading, setIsLoading] = useState(false);
 	const { query } = useLocalSearchParams();
 
 	const { data: locations, isFetching } = useQuery({
@@ -22,13 +20,13 @@ export default function Search() {
 	return (
 		<View className="flex-1">
 			{/* Keep map mounted at all times to avoid re-initialization */}
-			<Map locations={locations} />
+			<Map locations={locations || []} />
 
 			{/* Overlay the list only when needed */}
 			{!displayMap && (
 				<View className="absolute top-0 left-0 right-0 bottom-0">
 					<RestaurantList
-						restaurants={locations}
+						restaurants={locations || []}
 						isLoading={isFetching}
 					/>
 				</View>

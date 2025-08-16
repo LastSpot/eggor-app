@@ -1,9 +1,10 @@
 import RestaurantModal from '../restaurant/RestaurantModal';
 import { useState } from 'react';
 import MapMarker from './MapMarker';
+import { Location } from '@/types/Location';
 
-export default function MapPoints({ locations }: { locations: any[] }) {
-	const [selected, setSelected] = useState<any | null>(null);
+export default function MapPoints({ locations }: { locations: Location[] }) {
+	const [selected, setSelected] = useState<Location | null>(null);
 
 	if (!locations || locations.length === 0) return null;
 
@@ -20,7 +21,7 @@ export default function MapPoints({ locations }: { locations: any[] }) {
 				/>
 			)}
 
-			{locations.map((location, index) => {
+			{locations.map((location: Location, index: number) => {
 				const id = index;
 				const coord: [number, number] = [
 					location.longitude,
