@@ -571,15 +571,14 @@ export default function RestaurantModalContent({
 					disabled={isCheckedIn || isLoading}
 				>
 					<EggFried size={16} color="white" />
-					{isCheckedIn ? (
-						<Text className="text-white font-semibold !text-[10px]">
-							CHECKED IN
-						</Text>
-					) : (
-						<Text className="text-white font-semibold !text-[10px]">
-							CHECK IN TO EARN {cashback_rate}% CASHBACK
-						</Text>
-					)}
+					<Text
+						className="text-white font-semibold !text-[10px]"
+						style={{ lineHeight: 16 }}
+					>
+						{isCheckedIn
+							? 'CHECKED IN'
+							: `CHECK IN TO EARN ${cashback_rate}% CASHBACK`}
+					</Text>
 				</Button>
 			</View>
 		</View>

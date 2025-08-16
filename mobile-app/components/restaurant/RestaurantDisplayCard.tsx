@@ -107,26 +107,18 @@ export default function RestaurantDisplayCard({
 				</View>
 
 				{/* Activate Button */}
-				{isCheckedIn ? (
-					<Button
-						className="bg-[#ff2056] rounded-full py-3 items-center"
-						disabled
+				<Button
+					className="bg-[#ff2056] rounded-full py-3"
+					onPress={handleCheckIn}
+					disabled={isLoading || isCheckedIn}
+				>
+					<Text
+						className="text-white font-semibold text-center"
+						style={{ lineHeight: 16 }}
 					>
-						<Text className="text-white font-semibold">
-							CHECKED IN
-						</Text>
-					</Button>
-				) : (
-					<Button
-						className="bg-[#ff2056] rounded-full py-3 items-center"
-						onPress={handleCheckIn}
-						disabled={isLoading}
-					>
-						<Text className="text-white font-semibold">
-							CHECK IN
-						</Text>
-					</Button>
-				)}
+						{isCheckedIn ? 'CHECKED IN' : 'CHECK IN'}
+					</Text>
+				</Button>
 			</View>
 		</View>
 	);
