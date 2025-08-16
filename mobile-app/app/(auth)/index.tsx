@@ -36,9 +36,9 @@ export default function WelcomeScreen() {
 					</Text>
 				</View>
 				<Link href="/email-register" asChild>
-					<Button className="w-[300px] native:!h-auto !h-auto px-5 py-3 items-center justify-center mb-10 active:bg-none">
+					<Button className="w-[300px] native:!h-auto !h-auto px-5 py-3 items-center justify-center mb-10 active:bg-none bg-white">
 						<Text
-							className="text-white text-center"
+							className="text-black text-center"
 							style={{ lineHeight: 16 }}
 						>
 							Get Started

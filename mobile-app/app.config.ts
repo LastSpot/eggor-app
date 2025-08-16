@@ -22,6 +22,7 @@ const defineConfig = (_: ConfigContext): ExpoConfig => ({
 		infoPlist: {
 			NSLocationWhenInUseUsageDescription:
 				'We need your location to show you on the map and find nearby places.',
+			ITSAppUsesNonExemptEncryption: false,
 		},
 	},
 	android: {
