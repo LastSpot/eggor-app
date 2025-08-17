@@ -1,7 +1,10 @@
-from app.core.supabase import supabase_client
-from fastapi.security import OAuth2PasswordBearer
-from fastapi import Depends, HTTPException, status
 from typing import Annotated
+
+from fastapi import Depends, HTTPException, status
+from fastapi.security import OAuth2PasswordBearer
+
+from app.core.supabase import supabase_client
+
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl='login')
 

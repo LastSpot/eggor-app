@@ -1,8 +1,10 @@
 import logging
 from logging.handlers import RotatingFileHandler
-import sys
 import os
+import sys
+
 import app.core.config as config
+
 
 LOG_LEVEL = os.getenv('LOG_LEVEL', 'INFO').upper()
 LOG_FILE = 'logs/app.log'

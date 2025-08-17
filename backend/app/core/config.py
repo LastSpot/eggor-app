@@ -1,4 +1,5 @@
 from functools import lru_cache
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from slowapi import Limiter
 from slowapi.util import get_remote_address
@@ -17,7 +18,9 @@ class Settings(BaseSettings):
 	plaid_sandbox_secret: str
 	plaid_production_secret: str
 
-	model_config = SettingsConfigDict(env_file='.env', env_file_encoding='utf-8')
+	model_config = SettingsConfigDict(
+		env_file='.env.development', env_file_encoding='utf-8'
+	)
 
 
 @lru_cache

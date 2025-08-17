@@ -1,18 +1,16 @@
 from fastapi import APIRouter, Request
-from app.core.config import limiter
-from app.Plaid.plaidModels import (
+
+from app.core.config import limiter, settings
+from app.plaid.schemas import (
 	SyncUpdatesWebhook,
 )
-from app.Plaid.plaidServices import (
-	log_transaction,
-)
-from app.core.config import settings
+from app.transactions.services import log_transaction
 
 
-plaidWebhooksRouter = APIRouter()
+plaid_webhooks_router = APIRouter()
 
 
-@plaidWebhooksRouter.post('/log-transaction')
+@plaid_webhooks_router.post('/log-transaction')
 @limiter.exempt
 async def log_transaction_route(
 	request: Request, sync_updates_webhook: SyncUpdatesWebhook
@@ -36,4 +34,5 @@ async def log_transaction_route(
 	return {
 		'message': 'Transaction logged',
 		'webhook_code': sync_updates_webhook.webhook_code,
+		'item_id': sync_updates_webhook.item_id,
 	}
