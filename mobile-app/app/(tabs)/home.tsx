@@ -38,7 +38,7 @@ export default function Home() {
 				<View className="flex flex-col items-center gap-2 bg-white">
 					<SearchBar />
 					<NearbyRestaurants
-						locations={nearbyLocations}
+						locations={nearbyLocations || []}
 						isLoading={isFetching}
 						error={error ? true : false}
 					/>

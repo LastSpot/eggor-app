@@ -19,7 +19,7 @@ export async function emailRegister(
 	if (error) {
 		throw error;
 	}
-	await supabase.from('balance').insert({
+	await supabase.from('balances').insert({
 		user_id: data.user?.id,
 		balance: 0,
 	});

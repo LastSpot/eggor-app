@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import BankCollapse from '@/components/wallet/BankCollapse';
 import { Text } from '@/components/ui/text';
 import AddBankButton from '@/components/wallet/AddBankButton';
-import { SearchX, Landmark } from 'lucide-react-native';
+import { SearchX, Landmark, EggFried } from 'lucide-react-native';
 import { getBalance } from '@/services/balance';
 import { Separator } from '@/components/ui/separator';
 import { PlaidItem } from '@/types/Plaid';
@@ -13,7 +13,7 @@ export default function Wallet() {
 	const {
 		data: walletData,
 		isFetching,
-		error,
+		isError,
 		refetch,
 	} = useQuery({
 		queryKey: ['walletData'],
@@ -53,7 +53,7 @@ export default function Wallet() {
 					</Text>
 				</View>
 				<View className="flex flex-col mt-5 mb-5 gap-4 px-2">
-					{error ? (
+					{isError ? (
 						<View className="flex items-center justify-center py-10 px-8 gap-4">
 							<SearchX size={48} color="#9ca3af" />
 							<Text className="text-2xl font-playfair-semibold text-gray-500 text-center">
@@ -65,10 +65,13 @@ export default function Wallet() {
 							</Text>
 						</View>
 					) : isFetching ? (
-						<Text className="font-semibold">
-							Getting your accounts...
-						</Text>
-					) : walletData?.accounts.length > 0 ? (
+						<View className="flex items-center justify-center py-10 px-8 gap-4">
+							<EggFried size={48} color="#9ca3af" />
+							<Text className="text-2xl font-playfair-semibold text-gray-500 text-center">
+								Getting your accounts...
+							</Text>
+						</View>
+					) : walletData && walletData?.accounts?.length > 0 ? (
 						walletData?.accounts.map(
 							(account: PlaidItem, index: number) => (
 								<BankCollapse
@@ -80,7 +83,7 @@ export default function Wallet() {
 							)
 						)
 					) : (
-						<View className="flex items-center justify-center py-10 px-8 gap-4">
+						<View className="flex items-center justify-center py-10 px-8 gap-4 mt-10">
 							<Landmark size={48} color="#ff2056" />
 							<Text className="text-2xl font-playfair-semibold text-gray-500 text-center">
 								Add a bank account to get started
