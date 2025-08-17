@@ -1,6 +1,8 @@
 import { supabase } from '@/lib/supabase';
 import { api } from '@/lib/api';
 import { devEnv } from '@/lib/utils';
+import type { LinkSuccess } from 'react-native-plaid-link-sdk';
+import type { PlaidItem } from '@/types/Plaid';
 
 export const getPlaidLinkToken = async (access_token?: string) => {
 	const path = '/plaid/create-link-token';
@@ -14,7 +16,10 @@ export const getPlaidLinkToken = async (access_token?: string) => {
 	}
 };
 
-export const checkLinkSession = async (metadata: any, public_token: string) => {
+export const checkLinkSession = async (
+	metadata: LinkSuccess['metadata'],
+	public_token: string
+) => {
 	const institution_id = metadata.institution?.id;
 	const plaid_items_table = devEnv() ? 'dev_plaid_items' : 'plaid_items';
 
@@ -57,11 +62,11 @@ export const getPlaidAccessToken = async (institution_id: string) => {
 	return data.access_token;
 };
 
-export async function getPlaidAccounts() {
+export async function getPlaidAccounts(): Promise<PlaidItem[]> {
 	const path = '/plaid/get-accounts';
 
 	try {
-		const response = await api.get(path);
+		const response = await api.get<PlaidItem[]>(path);
 		return response.data;
 	} catch (error) {
 		throw error;

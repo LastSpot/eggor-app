@@ -1,13 +1,13 @@
 import { supabase } from '@/lib/supabase';
 
-export const getBalance = async () => {
+export const getBalance = async (): Promise<number> => {
 	const { data, error } = await supabase
 		.from('balances')
 		.select('balance')
 		.limit(1)
-		.single();
+		.maybeSingle();
 	if (error) {
 		throw error;
 	}
-	return data.balance;
+	return (data?.balance as number) ?? 0;
 };

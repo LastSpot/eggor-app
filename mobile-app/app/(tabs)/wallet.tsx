@@ -13,7 +13,7 @@ export default function Wallet() {
 	const {
 		data: walletData,
 		isFetching,
-		error,
+		isError,
 		refetch,
 	} = useQuery({
 		queryKey: ['walletData'],
@@ -53,7 +53,7 @@ export default function Wallet() {
 					</Text>
 				</View>
 				<View className="flex flex-col mt-5 mb-5 gap-4 px-2">
-					{error ? (
+					{isError ? (
 						<View className="flex items-center justify-center py-10 px-8 gap-4">
 							<SearchX size={48} color="#9ca3af" />
 							<Text className="text-2xl font-playfair-semibold text-gray-500 text-center">
@@ -68,7 +68,7 @@ export default function Wallet() {
 						<Text className="font-semibold">
 							Getting your accounts...
 						</Text>
-					) : walletData?.accounts.length > 0 ? (
+					) : walletData && walletData?.accounts?.length > 0 ? (
 						walletData?.accounts.map(
 							(account: PlaidItem, index: number) => (
 								<BankCollapse
