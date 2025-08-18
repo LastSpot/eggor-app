@@ -69,7 +69,7 @@ fastapi run
 For custom server configurations using uvicorn directly (example with uvicorn):
 
 ```bash
-uvicorn main:app --host 0.0.0.0 --reload
+uvicorn app.main:app --host 0.0.0.0 --reload
 ```
 
 ### Exposing Local Server with Ngrok
