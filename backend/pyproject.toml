@@ -86,3 +86,26 @@ docstring-code-format = false
 # This only has an effect when the `docstring-code-format` setting is
 # enabled.
 docstring-code-line-length = "dynamic"
+
+[tool.pytest.ini_options]
+# Fail if your code (app.*) emits deprecations, but ignore noisy third-party ones
+filterwarnings = [
+	"error::DeprecationWarning:app\\..*",
+	"error::PendingDeprecationWarning:app\\..*",
+	"error::FutureWarning:app\\..*",
+
+	"ignore::DeprecationWarning:fastapi.*",
+	"ignore::DeprecationWarning:starlette.*",
+	"ignore::DeprecationWarning:pydantic.*",
+	"ignore::DeprecationWarning:httpx.*",
+	"ignore::DeprecationWarning:httpcore.*",
+	"ignore::DeprecationWarning:anyio.*",
+	"ignore::DeprecationWarning:uvicorn.*",
+	"ignore::DeprecationWarning:sentry_sdk.*",
+	"ignore::DeprecationWarning:plaid.*",
+	"ignore::DeprecationWarning:supabase.*",
+	"ignore::DeprecationWarning:slowapi.*",
+]
+
+# Recommended to avoid asyncio warnings with pytest-asyncio + pytest 8
+asyncio_mode = "auto"

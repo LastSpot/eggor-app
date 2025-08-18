@@ -180,10 +180,9 @@ async def remove_item(user_id: str, institution_id: str):
 		)
 
 		if not items_response.data:
-			raise HTTPException(
-				status_code=400,
-				detail=f'Item not found for user {user_id} and institution {institution_id}',
-			)
+			return {
+				'message': f'Item not found for user {user_id} and institution {institution_id}',
+			}
 
 		access_token = items_response.data['access_token']
 
