@@ -70,9 +70,9 @@ export default function RestaurantDisplayCard({
 
 			{/* Content */}
 			<View className="flex flex-row justify-between items-center p-4">
-				<View className="flex flex-col gap-2 justify-center">
+				<View className="flex flex-col gap-2 justify-center flex-1">
 					{/* Restaurant Name and Logo */}
-					<View className="flex flex-row gap-2 items-center">
+					<View className="flex flex-row gap-2 items-center min-w-0">
 						<Image
 							source={{ uri: restaurant.logo_url }}
 							className="w-8 h-8 rounded-2xl"
@@ -86,7 +86,11 @@ export default function RestaurantDisplayCard({
 								borderRadius: 8,
 							}}
 						/>
-						<Text className="text-lg font-playfair-semibold text-black">
+						<Text
+							className="text-lg font-playfair-semibold text-black flex-1"
+							numberOfLines={1}
+							ellipsizeMode="tail"
+						>
 							{restaurant.name}
 						</Text>
 					</View>
@@ -109,7 +113,7 @@ export default function RestaurantDisplayCard({
 
 				{/* Activate Button */}
 				<Button
-					className="bg-[#ff2056] rounded-full py-3"
+					className="bg-[#ff2056] rounded-full py-3 shrink-0"
 					onPress={handleCheckIn}
 					disabled={isLoading || isCheckedIn}
 				>

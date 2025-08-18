@@ -31,11 +31,8 @@ export default function Map({ locations }: { locations: AppLocation[] }) {
 	const cameraRef = useRef<Camera>(null);
 	const hasCenteredRef = useRef(false);
 	const { width, height } = useWindowDimensions();
-	const [zoomLevel, setZoomLevel] = useState(12);
-
-	useEffect(() => {
-		setZoomLevel(userLocation ? 14 : 12);
-	}, [userLocation]);
+	const [showNames, setShowNames] = useState(false);
+	const lastZoomRef = useRef<number>(10);
 
 	useEffect(() => {
 		let isMounted = true;
@@ -64,19 +61,25 @@ export default function Map({ locations }: { locations: AppLocation[] }) {
 		if (userLocation && cameraRef.current) {
 			cameraRef.current.setCamera({
 				centerCoordinate: userLocation,
-				zoomLevel: zoomLevel,
+				zoomLevel: 14,
 				animationDuration: 1000,
 				heading: 0,
 			});
 		}
-	}, [userLocation, zoomLevel]);
+	}, [userLocation]);
 
 	const zoomIn = () => {
-		setZoomLevel(zoomLevel + 1);
+		cameraRef.current?.setCamera({
+			zoomLevel: (lastZoomRef.current ?? 10) + 1,
+			animationDuration: 300,
+		});
 	};
 
 	const zoomOut = () => {
-		setZoomLevel(zoomLevel - 1);
+		cameraRef.current?.setCamera({
+			zoomLevel: (lastZoomRef.current ?? 10) - 1,
+			animationDuration: 300,
+		});
 	};
 
 	useEffect(() => {
@@ -100,6 +103,14 @@ export default function Map({ locations }: { locations: AppLocation[] }) {
 					scrollEnabled={true}
 					rotateEnabled={true}
 					onDidFinishLoadingMap={() => setMapReady(true)}
+					onCameraChanged={(e) => {
+						const z = e.properties.zoom ?? lastZoomRef.current;
+						lastZoomRef.current = z;
+						const shouldShow = z >= 14;
+						setShowNames((prev) =>
+							prev !== shouldShow ? shouldShow : prev
+						);
+					}}
 					gestureSettings={{
 						doubleTapToZoomInEnabled: true,
 						doubleTouchToZoomOutEnabled: true,
@@ -119,7 +130,6 @@ export default function Map({ locations }: { locations: AppLocation[] }) {
 							],
 							zoomLevel: 10,
 						}}
-						zoomLevel={zoomLevel}
 						animationMode="flyTo"
 						animationDuration={1000}
 					/>
@@ -145,7 +155,12 @@ export default function Map({ locations }: { locations: AppLocation[] }) {
 							puckBearing="heading"
 						/>
 					)}
-					{mapReady && <MapPoints locations={locations} />}
+					{mapReady && (
+						<MapPoints
+							locations={locations}
+							showNames={showNames}
+						/>
+					)}
 				</Mapbox.MapView>
 
 				<View className="absolute flex-col bottom-5 right-5 bg-transparent gap-2">

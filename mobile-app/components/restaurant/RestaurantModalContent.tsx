@@ -174,17 +174,12 @@ export default function RestaurantModalContent({
 		// Non-iOS platforms: open Google Maps in the browser
 		try {
 			await Linking.openURL(googleWebUrl);
-		} catch (err) {
-			console.error('Failed to open Google Maps (web):', err);
+		} catch {
 			// As a conservative fallback, try an alternative Google Maps URL
 			const fallbackUrl = `http://maps.google.com/?q=${address}`;
 			try {
 				await Linking.openURL(fallbackUrl);
-			} catch (fallbackErr) {
-				console.error(
-					'Failed to open fallback Google Maps URL:',
-					fallbackErr
-				);
+			} catch {
 				Alert.alert('Unable to open maps');
 			}
 		}
@@ -289,13 +284,19 @@ export default function RestaurantModalContent({
 				</View>
 				{/* Restaurant name and tags */}
 				<View className="flex flex-col px-4 gap-1">
-					<Text className="text-4xl font-playfair-semibold text-black">
+					<Text
+						className="text-4xl font-playfair-semibold text-black"
+						numberOfLines={2}
+						ellipsizeMode="tail"
+					>
 						{restaurant.name}
 					</Text>
-					<Text className="font-poppins text-gray-500">
-						{/* $$$ |{' '} */}
-						{capitalizeFirstLetter(restaurant.tags.join(', '))}
-					</Text>
+					{restaurant.tags.length > 0 && (
+						<Text className="font-poppins text-gray-500">
+							{/* $$$ |{' '} */}
+							{capitalizeFirstLetter(restaurant.tags.join(', '))}
+						</Text>
+					)}
 					{/* TODO: Add reviews and menu button */}
 					{/* <View className="flex flex-row items-center justify-between">
 						<View className="flex flex-row items-center gap-2">
@@ -369,33 +370,42 @@ export default function RestaurantModalContent({
 				<Separator className="my-5 bg-gray-200 h-[3px]" />
 				{/* Basic info */}
 				<View className="flex flex-col px-4">
-					<View className="flex flex-row gap-4 items-center">
-						<Utensils size={24} strokeWidth={1.5} color="black" />
-						<View className="flex flex-col gap-1 justify-center">
-							<Text className="text-black font-playfair-semibold text-xl">
-								Cuisine
-							</Text>
-							<Text className="text-black font-poppins text-lg mb-2">
-								{capitalizeFirstLetter(restaurant.tags[0])}
-							</Text>
-						</View>
-					</View>
-					<Separator className="my-2 bg-gray-200 h-[1px]" />
+					{restaurant.tags.length > 0 && (
+						<>
+							<View className="flex flex-row gap-4 items-center">
+								<Utensils
+									size={24}
+									strokeWidth={1.5}
+									color="black"
+								/>
+								<View className="flex flex-col gap-1 justify-center">
+									<Text className="text-black font-playfair-semibold text-xl">
+										Cuisine
+									</Text>
+									<Text className="text-black font-poppins text-lg mb-2">
+										{capitalizeFirstLetter(
+											restaurant.tags[0]
+										)}
+									</Text>
+								</View>
+							</View>
+							<Separator className="my-2 bg-gray-200 h-[1px]" />
+						</>
+					)}
+
 					<TouchableOpacity
 						className="flex flex-row gap-4 items-center"
 						onPress={handleOpenMap}
 						activeOpacity={0.7}
 					>
 						<MapPin size={24} strokeWidth={1.5} color="black" />
-						<View>
+						<View className="flex-1">
 							<Text className="text-black font-playfair-semibold text-xl">
 								Address
 							</Text>
 							<Text
 								className="font-poppins text-[#ff2056] w-[80%]"
 								numberOfLines={2}
-								ellipsizeMode="tail"
-								adjustsFontSizeToFit
 							>
 								{restaurant.address}
 							</Text>
@@ -406,7 +416,7 @@ export default function RestaurantModalContent({
 					</TouchableOpacity>
 				</View>
 				{/* Atmosphere */}
-				{atmosphere_images.length > 0 ? (
+				{atmosphere_images.length > 0 && (
 					<>
 						<Separator className="my-3 bg-gray-200 h-[2px]" />
 						<View className="flex flex-col px-4 mt-2 mb-2 gap-4">
@@ -493,8 +503,6 @@ export default function RestaurantModalContent({
 							</ScrollView>
 						</View>
 					</>
-				) : (
-					<></>
 				)}
 				{/* TODO: Add opening hours */}
 				{/* Opening Hours */}

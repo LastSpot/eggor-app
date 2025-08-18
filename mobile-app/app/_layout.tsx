@@ -42,6 +42,7 @@ function AppRoot() {
 				headerShown: false,
 				drawerType: 'front',
 				drawerPosition: 'right',
+				swipeEnabled: false,
 			}}
 			drawerContent={(props) => <AppDrawerContent {...props} />}
 		/>

@@ -15,13 +15,11 @@ async function getUserLocation() {
 		const userLocation = await Location.getCurrentPositionAsync({
 			accuracy: Location.Accuracy.Balanced,
 		});
-		// console.log("User location:", userLocation);
 		return {
 			latitude: userLocation.coords.latitude,
 			longitude: userLocation.coords.longitude,
 		};
-	} catch (error) {
-		console.error('Error getting user location:', error);
+	} catch {
 		return {
 			latitude: null,
 			longitude: null,
@@ -63,8 +61,7 @@ export async function searchLocations(query: string): Promise<AppLocation[]> {
 		p_similarity_threshold: 0.2,
 	});
 	if (error) {
-		console.error('Search locations error:', error);
-		throw error;
+		throw new Error('Search locations error');
 	}
 	return (data ?? []) as AppLocation[];
 }
