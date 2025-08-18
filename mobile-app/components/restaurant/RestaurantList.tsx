@@ -14,7 +14,7 @@ export default function RestaurantList({
 		<SafeAreaView className="flex-1 bg-white">
 			<View className="flex-1 mt-[70px]">
 				{isLoading ? (
-					<View className="flex flex-col gap-5 mt-4 px-4">
+					<View className="flex flex-col gap-5 mt-4 items-center justify-center">
 						<RestaurantDisplaySkeleton />
 						<RestaurantDisplaySkeleton />
 					</View>
