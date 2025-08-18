@@ -13,7 +13,7 @@ mock_added_transactions = [
 		'account_id': '4Doe9Ra8GDIoBl397mm8T4AJBKARXacJWQ3jR',
 		'account_owner': None,
 		'amount': 100.5,
-		'authorized_date': datetime.date(2025, 8, 6),
+		'authorized_date': datetime.date(2025, 8, 15),
 		'authorized_datetime': None,
 		'category': None,
 		'category_id': None,
@@ -29,7 +29,7 @@ mock_added_transactions = [
 				'website': 'starbucks.com',
 			}
 		],
-		'date': datetime.date(2025, 8, 8),
+		'date': datetime.date(2025, 8, 17),
 		'datetime': None,
 		'iso_currency_code': 'USD',
 		'location': {
@@ -84,7 +84,10 @@ def to_obj(x):
 
 @pytest.mark.asyncio
 async def test_process_added_transaction(monkeypatch, test_user_id):
-	monkeypatch.setattr(ts, 'modify_user_balance', lambda *args: None)
+	async def noop_modify_user_balance(user_id, amount):
+		return
+
+	monkeypatch.setattr(ts, 'modify_user_balance', noop_modify_user_balance)
 
 	transaction = to_obj(mock_added_transactions[0])
 	user_id = test_user_id
@@ -109,6 +112,8 @@ async def test_process_added_transaction(monkeypatch, test_user_id):
 	supabase_client.table('transactions').delete().eq(
 		'transaction_id', transaction.transaction_id
 	).execute()
+
+	assert response, 'Transaction not found'
 
 	assert response.data['transaction_id'] == transaction.transaction_id, (
 		'Transaction ID does not match'

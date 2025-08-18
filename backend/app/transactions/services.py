@@ -1,16 +1,65 @@
 import asyncio
-from datetime import datetime
 import logging
 
 from fastapi import HTTPException
 
 from app.balances.services import modify_user_balance
+from app.checkin.services import get_checkin
 from app.core.config import settings
 from app.core.supabase import supabase_client
+from app.locations.services import location_match
 from app.plaid.services import transactions_sync
+from app.rates.services import get_rate, get_today_rate
+from app.transactions.schemas import TransactionInsert
 
 
 logger = logging.getLogger(__name__)
+
+
+async def insert_transaction(
+	user_id: str,
+	transaction_id: str,
+	amount: float,
+	cashback_amount: float,
+	cashback_rate: int,
+	authorized_date: str,
+	posted_date: str,
+	location_id: str,
+	location_name: str,
+	street_address: str,
+	city: str,
+	state: str,
+	zipcode: str,
+	country: str,
+	latitude: float,
+	longitude: float,
+):
+	try:
+		supabase_client.table('transactions').insert(
+			{
+				'user_id': user_id,
+				'transaction_id': transaction_id,
+				'amount': amount,
+				'cashback_amount': cashback_amount,
+				'cashback_rate': cashback_rate,
+				'authorized_date': authorized_date,
+				'posted_date': posted_date,
+				'location_id': location_id,
+				'location_name': location_name,
+				'street_address': street_address,
+				'city': city,
+				'state': state,
+				'zipcode': zipcode,
+				'country': country,
+				'latitude': latitude,
+				'longitude': longitude,
+			}
+		).execute()
+		return
+	except Exception as e:
+		raise HTTPException(
+			status_code=400, detail=f'Error in insert transaction service: {str(e)}'
+		)
 
 
 async def log_transaction(item_id: str):
@@ -76,7 +125,7 @@ async def log_transaction(item_id: str):
 		)
 
 
-async def process_added_transaction(transaction, user_id):
+async def process_added_transaction(transaction: TransactionInsert, user_id: str):
 	try:
 		if transaction.pending:
 			return
@@ -96,88 +145,61 @@ async def process_added_transaction(transaction, user_id):
 		latitude = transaction.location.lat
 		longitude = transaction.location.lon
 
-		location_response = supabase_client.rpc(
-			'is_partner_location_match',
-			{
-				'p_name': location_name,
-				'p_address': address,
-				'p_city': city,
-				'p_state': state,
-				'p_zipcode': zipcode,
-				'p_country': country,
-				'p_latitude': latitude,
-				'p_longitude': longitude,
-			},
-			get=True,
-		).execute()
+		location_response = await location_match(
+			location_name,
+			address,
+			city,
+			state,
+			zipcode,
+			country,
+			latitude,
+			longitude,
+		)
 
-		location_id = location_response.data if location_response.data else None
+		location_id = location_response if location_response else None
 
 		if location_id:
-			rate_response = (
-				supabase_client.table('rates')
-				.select('*')
-				.eq('location_id', location_id)
-				.limit(1)
-				.single()
-				.execute()
-			)
-			cashback_rate = rate_response.data['cashback_rate']
+			checkin_response = await get_checkin(user_id, location_id, authorized_date)
+			if not checkin_response:
+				return {
+					'message': f'User {user_id} has not checked in to location with id: {location_id}, on {authorized_date}.'
+				}
 
-			current_date = datetime.now().weekday()
-			weekday_dict = {
-				0: 'Monday',
-				1: 'Tuesday',
-				2: 'Wednesday',
-				3: 'Thursday',
-				4: 'Friday',
-				5: 'Saturday',
-				6: 'Sunday',
-			}
-			weekday = weekday_dict[current_date]
+			rate_response = await get_rate(location_id)
+			cashback_rate = rate_response['cashback_rate']
 
-			rate = next(
-				(
-					entry.get('rate')
-					for entry in cashback_rate
-					if isinstance(entry, dict) and entry.get('weekday') == weekday
-				),
-				None,
-			)
+			rate = get_today_rate(cashback_rate)
 
 			if rate:
-				rate = int(rate)
 				cashback_amount = round(amount * (rate / 100), 2)
 			else:
-				rate = 0
 				cashback_amount = 0
 
-			supabase_client.table('transactions').insert(
-				{
-					'user_id': user_id,
-					'transaction_id': transaction_id,
-					'amount': amount,
-					'cashback_amount': cashback_amount,
-					'cashback_rate': rate,
-					'authorized_date': authorized_date,
-					'posted_date': posted_date,
-					'location_id': location_id,
-					'location_name': location_name,
-					'street_address': address,
-					'city': city,
-					'state': state,
-					'zipcode': zipcode,
-					'country': country,
-					'latitude': latitude,
-					'longitude': longitude,
-				}
-			).execute()
+			await insert_transaction(
+				user_id,
+				transaction_id,
+				amount,
+				cashback_amount,
+				rate,
+				authorized_date,
+				posted_date,
+				location_id,
+				location_name,
+				address,
+				city,
+				state,
+				zipcode,
+				country,
+				latitude,
+				longitude,
+			)
 			await modify_user_balance(user_id, amount)
 		else:
-			logger.info(
-				f'No matching partner location for transaction {transaction_id}'
-			)
+			return {
+				'message': f'No matching partner location for transaction with id: {transaction_id}.'
+			}
 	except Exception as e:
-		logger.error(
-			f'Failed to process transaction {getattr(transaction, "transaction_id", "unknown")}: {e}'
+		raise HTTPException(
+			status_code=400,
+			detail=f'Error in process added transaction service: {str(e)}',
 		)
