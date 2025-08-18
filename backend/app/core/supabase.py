@@ -3,6 +3,7 @@ from supabase.client import ClientOptions
 
 from app.core.config import settings
 
+
 supabase_client = create_client(
 	settings.supabase_url,
 	settings.supabase_service_key,

@@ -1,13 +1,15 @@
 from fastapi import APIRouter, HTTPException, Request
-from app.User.userServices import log_in, delete_user
-from app.User.userModels import UserLogIn
-from app.core.security import validate_user
+
 from app.core.config import limiter
+from app.core.security import validate_user
+from app.users.schemas import UserLogIn
+from app.users.services import delete_user, log_in
 
-userRouter = APIRouter()
+
+user_router = APIRouter()
 
 
-@userRouter.post('/log-in')
+@user_router.post('/log-in')
 @limiter.limit('1/minute')
 async def log_in_route(request: Request, user_credentials: UserLogIn):
 	try:
@@ -17,7 +19,7 @@ async def log_in_route(request: Request, user_credentials: UserLogIn):
 		raise HTTPException(status_code=400, detail=f'Error in log in route: {str(e)}')
 
 
-@userRouter.delete('/delete')
+@user_router.delete('/delete')
 @limiter.limit('5/minute')
 async def delete_user_route(request: Request, user_id: validate_user):
 	try:

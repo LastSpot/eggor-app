@@ -1,6 +1,8 @@
-from app.core.config import settings
 import plaid
 from plaid.api import plaid_api
+
+from app.core.config import settings
+
 
 if settings.app_environment == 'prod':
 	environment = plaid.Environment.Production

@@ -1,7 +1,8 @@
-from app.core.supabase import supabase_client
 from fastapi import HTTPException
-from app.Plaid.plaidServices import remove_item
+
 from app.core.config import settings
+from app.core.supabase import supabase_client
+from app.plaid.services import remove_item
 
 
 async def log_in(email: str, password: str):

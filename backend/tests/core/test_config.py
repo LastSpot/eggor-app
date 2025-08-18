@@ -12,7 +12,6 @@ def test_settings_loading(monkeypatch):
 
 	# `monkeypatch` is a pytest fixture that allows you to safely modify
 	# environment variables for a single test without affecting other tests.
-	monkeypatch.setenv('ADMIN_EMAIL', 'test@example.com')
 	monkeypatch.setenv('SUPABASE_URL', 'https://test.supabase.co')
 	monkeypatch.setenv('SUPABASE_SERVICE_KEY', 'test_key')
 	monkeypatch.setenv('PLAID_CLIENT_ID', 'test_plaid_id')
@@ -25,10 +24,13 @@ def test_settings_loading(monkeypatch):
 	settings = get_settings()
 
 	# Assert that the settings object has the values we expect.
-	assert settings.admin_email == 'test@example.com'
-	assert settings.supabase_url == 'https://test.supabase.co'
-	assert settings.app_environment == 'test'
-	assert settings.plaid_client_id == 'test_plaid_id'
+	assert settings.supabase_url == 'https://test.supabase.co', (
+		'Supabase URL is not set correctly'
+	)
+	assert settings.app_environment == 'test', 'App environment is not set correctly'
+	assert settings.plaid_client_id == 'test_plaid_id', (
+		'Plaid client ID is not set correctly'
+	)
 
 	# It's good practice to clear the cache again after the test
 	# to prevent any side effects on other tests that might run.

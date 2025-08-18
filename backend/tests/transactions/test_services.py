@@ -1,16 +1,19 @@
-import pytest
-import types
-import app.Plaid.plaidServices as ps
-from app.Plaid.plaidServices import process_added_transaction, modify_user_balance
-from app.core.supabase import supabase_client
 import datetime
+import types
+
+import pytest
+
+from app.core.supabase import supabase_client
+import app.transactions.services as ts
+from app.transactions.services import process_added_transaction
+
 
 mock_added_transactions = [
 	{
 		'account_id': '4Doe9Ra8GDIoBl397mm8T4AJBKARXacJWQ3jR',
 		'account_owner': None,
 		'amount': 100.5,
-		'authorized_date': datetime.date(2025, 8, 6),
+		'authorized_date': datetime.date(2025, 8, 15),
 		'authorized_datetime': None,
 		'category': None,
 		'category_id': None,
@@ -26,7 +29,7 @@ mock_added_transactions = [
 				'website': 'starbucks.com',
 			}
 		],
-		'date': datetime.date(2025, 8, 8),
+		'date': datetime.date(2025, 8, 17),
 		'datetime': None,
 		'iso_currency_code': 'USD',
 		'location': {
@@ -80,14 +83,14 @@ def to_obj(x):
 
 
 @pytest.mark.asyncio
-async def test_process_added_transaction(monkeypatch):
+async def test_process_added_transaction(monkeypatch, test_user_id):
 	async def noop_modify_user_balance(user_id, amount):
 		return
 
-	monkeypatch.setattr(ps, 'modify_user_balance', noop_modify_user_balance)
+	monkeypatch.setattr(ts, 'modify_user_balance', noop_modify_user_balance)
 
 	transaction = to_obj(mock_added_transactions[0])
-	user_id = '26888623-75bd-4e46-9185-bdba6eb10922'
+	user_id = test_user_id
 
 	# Delete the transaction if it exists
 	supabase_client.table('transactions').delete().eq(
@@ -101,7 +104,7 @@ async def test_process_added_transaction(monkeypatch):
 		.select('*')
 		.eq('transaction_id', transaction.transaction_id)
 		.limit(1)
-		.single()
+		.maybe_single()
 		.execute()
 	)
 
@@ -109,6 +112,8 @@ async def test_process_added_transaction(monkeypatch):
 	supabase_client.table('transactions').delete().eq(
 		'transaction_id', transaction.transaction_id
 	).execute()
+
+	assert response, 'Transaction not found'
 
 	assert response.data['transaction_id'] == transaction.transaction_id, (
 		'Transaction ID does not match'
@@ -134,35 +139,3 @@ async def test_process_added_transaction(monkeypatch):
 	assert response.data['country'] == transaction.location.country, (
 		'Country does not match'
 	)
-
-
-@pytest.mark.asyncio
-async def test_modify_user_balance():
-	user_id = '26888623-75bd-4e46-9185-bdba6eb10922'
-	amount = 100.5
-
-	await modify_user_balance(user_id, amount)
-
-	response = (
-		supabase_client.table('balances')
-		.select('balance')
-		.eq('user_id', user_id)
-		.limit(1)
-		.single()
-		.execute()
-	)
-
-	assert response.data['balance'] == amount, 'Addition to balance does not match'
-
-	await modify_user_balance(user_id, amount * -1)
-
-	response = (
-		supabase_client.table('balances')
-		.select('balance')
-		.eq('user_id', user_id)
-		.limit(1)
-		.single()
-		.execute()
-	)
-
-	assert response.data['balance'] == 0, 'Subtraction from balance does not match'

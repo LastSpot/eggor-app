@@ -1,12 +1,13 @@
 from fastapi import APIRouter, HTTPException, Request
+
 from app.core.config import limiter
-from app.Plaid.Sandbox.plaidSandboxServices import create_sandbox_transaction
+from app.plaid.sandbox.services import create_sandbox_transaction
 
 
-plaidSandboxWebhooksRouter = APIRouter()
+plaid_sandbox_webhooks_router = APIRouter()
 
 
-@plaidSandboxWebhooksRouter.post('/create-transaction')
+@plaid_sandbox_webhooks_router.post('/create-transaction')
 @limiter.exempt
 async def create_sandbox_transaction_route(request: Request):
 	try:

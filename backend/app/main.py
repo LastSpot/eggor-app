@@ -1,22 +1,20 @@
+import logging
+
 from fastapi import Depends, FastAPI, Request
-from starlette.responses import FileResponse, JSONResponse, PlainTextResponse
-
-from app.core.config import settings, limiter
-
-from app.Plaid.plaidRoutes import plaidRouter
-from app.User.userRoutes import userRouter
-from app.Plaid.plaidWebhooks import plaidWebhooksRouter
-from app.Plaid.Sandbox.plaidSandboxWebhooks import plaidSandboxWebhooksRouter
-
+import sentry_sdk
 from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
+from starlette.responses import FileResponse, JSONResponse, PlainTextResponse
 
-import logging
-import sentry_sdk
-
+from app.core.config import limiter, settings
 from app.core.logging_config import setup_logging
-from app.core.security import get_current_user
 from app.core.middleware import LoggingMiddleware
+from app.core.security import get_current_user
+from app.plaid.routes import plaid_router
+from app.plaid.sandbox.webhooks import plaid_sandbox_webhooks_router
+from app.plaid.webhooks import plaid_webhooks_router
+from app.users.routes import user_router
+
 
 setup_logging()
 logger = logging.getLogger(__name__)
@@ -51,17 +49,17 @@ app.add_middleware(SlowAPIMiddleware)
 
 
 app.include_router(
-	plaidRouter,
+	plaid_router,
 	prefix='/plaid',
 	tags=['Plaid'],
 	dependencies=[Depends(get_current_user)],
 )
-app.include_router(userRouter, prefix='/user', tags=['User Auth'])
+app.include_router(user_router, prefix='/user', tags=['User Auth'])
 app.include_router(
-	plaidWebhooksRouter, prefix='/plaid/webhooks', tags=['Plaid Webhooks']
+	plaid_webhooks_router, prefix='/plaid/webhooks', tags=['Plaid Webhooks']
 )
 app.include_router(
-	plaidSandboxWebhooksRouter,
+	plaid_sandbox_webhooks_router,
 	prefix='/plaid/sandbox/webhooks',
 	tags=['Plaid Sandbox Webhooks'],
 )

@@ -1,24 +1,27 @@
+from typing import List, Optional
+
 from fastapi import APIRouter, HTTPException, Request
-from typing import Optional, List
-from app.Plaid.plaidServices import (
-	create_link_token,
-	exchange_public_token,
-	get_accounts,
-	remove_item,
-)
-from app.Plaid.plaidModels import (
+
+from app.core.config import limiter
+from app.core.security import validate_user
+from app.plaid.schemas import (
 	CreateLinkToken,
 	ExchangePublicToken,
 	GetAccountsResponse,
 	RemoveItem,
 )
-from app.core.security import validate_user
-from app.core.config import limiter
+from app.plaid.services import (
+	create_link_token,
+	exchange_public_token,
+	get_accounts,
+	remove_item,
+)
 
-plaidRouter = APIRouter()
+
+plaid_router = APIRouter()
 
 
-@plaidRouter.post('/create-link-token')
+@plaid_router.post('/create-link-token')
 async def create_link_token_route(
 	request: Request,
 	user_id: validate_user,
@@ -39,7 +42,7 @@ async def create_link_token_route(
 		)
 
 
-@plaidRouter.post('/exchange-public-token')
+@plaid_router.post('/exchange-public-token')
 @limiter.limit('10/minute')
 async def exchange_public_token_route(
 	request: Request,
@@ -57,7 +60,7 @@ async def exchange_public_token_route(
 		)
 
 
-@plaidRouter.get('/get-accounts', response_model=List[GetAccountsResponse])
+@plaid_router.get('/get-accounts', response_model=List[GetAccountsResponse])
 async def get_accounts_route(request: Request, user_id: validate_user):
 	try:
 		response = await get_accounts(user_id)
@@ -68,7 +71,7 @@ async def get_accounts_route(request: Request, user_id: validate_user):
 		)
 
 
-@plaidRouter.post('/unlink-item')
+@plaid_router.post('/unlink-item')
 async def unlink_item_route(
 	request: Request, user_id: validate_user, remove_item_data: RemoveItem
 ):
