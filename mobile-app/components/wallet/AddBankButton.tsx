@@ -1,7 +1,7 @@
 import { Text } from 'react-native';
 import { Button } from '@/components/ui/button';
 import { getPlaidLinkToken, checkLinkSession } from '@/services/plaid';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { LinkSuccess, create, open } from 'react-native-plaid-link-sdk';
 import { devEnv } from '@/lib/utils';
 
@@ -12,9 +12,8 @@ export default function AddBankButton({
 	onSuccess: () => void;
 	loading: boolean;
 }) {
-	const { data: linkToken, isLoading } = useQuery({
-		queryKey: ['linkToken'],
-		queryFn: () => getPlaidLinkToken(),
+	const { mutateAsync: fetchLinkToken, isPending } = useMutation({
+		mutationFn: () => getPlaidLinkToken(),
 	});
 
 	const handleSuccess = async (success: LinkSuccess) => {
@@ -28,9 +27,11 @@ export default function AddBankButton({
 		}
 	};
 
-	const handleClick = () => {
+	const handleClick = async () => {
 		try {
-			create({ token: linkToken });
+			const token = await fetchLinkToken();
+			if (!token) return;
+			create({ token });
 			open({ onSuccess: handleSuccess });
 		} catch (error) {
 			if (devEnv()) {
@@ -42,11 +43,13 @@ export default function AddBankButton({
 	return (
 		<Button
 			onPress={handleClick}
-			className="mt-10 bg-[#ff2056] rounded-3xl mb-10 p-2 mx-5"
-			disabled={isLoading || !linkToken || loading}
+			className="mt-10 bg-[#ff2056] rounded-3xl mb-10 p-2 mx-5 min-h-[50px]"
+			disabled={isPending || loading}
 		>
-			<Text className="text-white text-xl font-playfair-semibold">
-				{isLoading || loading ? 'Loading...' : 'Add bank account'}
+			<Text className="text-white text-xl font-poppins-medium text-center">
+				{isPending || loading
+					? 'Connecting to bank...'
+					: 'Add bank account'}
 			</Text>
 		</Button>
 	);
