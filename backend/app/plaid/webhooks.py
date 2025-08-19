@@ -1,12 +1,14 @@
 import logging
 
 from fastapi import APIRouter, Request
+from rq import Retry
 
 from app.core.config import limiter, settings
 from app.plaid.schemas import (
 	SyncUpdatesWebhook,
 )
-from app.transactions.services import log_transaction
+from app.tasks.jobs import log_transaction_job
+from app.tasks.queue import transactions_queue
 
 
 plaid_webhooks_router = APIRouter()
@@ -45,10 +47,15 @@ async def log_transaction_route(
 		)
 		return response_payload
 
-	await log_transaction(sync_updates_webhook.item_id)
+	transactions_queue.enqueue(
+		log_transaction_job,
+		sync_updates_webhook.item_id,
+		retry=Retry(max=5, interval=[10, 30, 60, 300, 900]),
+		result_ttl=3600,
+	)
 
 	response_payload = {
-		'message': 'Transaction logged',
+		'message': 'Transaction logging queued',
 		'webhook_code': sync_updates_webhook.webhook_code,
 		'item_id': sync_updates_webhook.item_id,
 	}

@@ -17,9 +17,9 @@ class Settings(BaseSettings):
 	plaid_sandbox_secret: str
 	plaid_production_secret: str
 
-	model_config = SettingsConfigDict(
-		env_file='.env.development', env_file_encoding='utf-8'
-	)
+	redis_url: str
+
+	model_config = SettingsConfigDict(env_file='.env', env_file_encoding='utf-8')
 
 
 @lru_cache
