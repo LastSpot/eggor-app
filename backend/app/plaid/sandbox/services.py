@@ -9,7 +9,7 @@ from app.core.plaid import plaid_client
 
 
 async def create_sandbox_transaction():
-	access_token = 'access-sandbox-cd321cc5-6a6c-49ff-82b3-a3c75f2cbef8'
+	access_token = 'access-sandbox-16b1f205-b888-4c09-8ad4-3c2c242da72f'
 
 	request = SandboxTransactionsCreateRequest(
 		access_token=access_token,
