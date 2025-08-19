@@ -10,11 +10,7 @@ logger = logging.getLogger(__name__)
 
 
 def create_redis_connection():
-	return Redis.from_url(
-		settings.redis_url,
-		ssl=settings.redis_url.startswith('rediss://'),
-		ssl_cert_reqs=None,
-	)
+	return Redis.from_url(settings.redis_url)
 
 
 redis_conn = create_redis_connection()
