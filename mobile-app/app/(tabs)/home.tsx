@@ -1,4 +1,11 @@
-import { View, SafeAreaView, RefreshControl, ScrollView } from 'react-native';
+import {
+	View,
+	SafeAreaView,
+	RefreshControl,
+	ScrollView,
+	TouchableWithoutFeedback,
+	Keyboard,
+} from 'react-native';
 import { useQuery } from '@tanstack/react-query';
 import SearchBar from '@/components/home/SearchBar';
 import NearbyRestaurants from '@/components/restaurant/NearbyRestaurants';
@@ -23,27 +30,29 @@ export default function Home() {
 	}, [refetch]);
 
 	return (
-		<SafeAreaView className="flex flex-col flex-1 bg-white">
-			<ScrollView
-				refreshControl={
-					<RefreshControl
-						refreshing={isLoading}
-						onRefresh={onRefresh}
-						tintColor="#ff2056" // iOS loading wheel color - rose
-						colors={['#ff2056', '#e01c4a']} // Android loading wheel colors - rose shades
-						progressBackgroundColor="#ff2056" // Android background - light rose
-					/>
-				}
-			>
-				<View className="flex flex-col items-center gap-2 bg-white">
-					<SearchBar />
-					<NearbyRestaurants
-						locations={nearbyLocations || []}
-						isLoading={isFetching}
-						error={error ? true : false}
-					/>
-				</View>
-			</ScrollView>
-		</SafeAreaView>
+		<TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
+			<SafeAreaView className="flex flex-col flex-1 bg-white">
+				<ScrollView
+					refreshControl={
+						<RefreshControl
+							refreshing={isLoading}
+							onRefresh={onRefresh}
+							tintColor="#ff2056" // iOS loading wheel color - rose
+							colors={['#ff2056', '#e01c4a']} // Android loading wheel colors - rose shades
+							progressBackgroundColor="#ff2056" // Android background - light rose
+						/>
+					}
+				>
+					<View className="flex flex-col items-center gap-2 bg-white">
+						<SearchBar />
+						<NearbyRestaurants
+							locations={nearbyLocations || []}
+							isLoading={isFetching}
+							error={error ? true : false}
+						/>
+					</View>
+				</ScrollView>
+			</SafeAreaView>
+		</TouchableWithoutFeedback>
 	);
 }

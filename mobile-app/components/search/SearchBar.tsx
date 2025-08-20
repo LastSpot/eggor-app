@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { Search } from 'lucide-react-native';
+import { Search, X } from 'lucide-react-native';
 
 import { Input } from '../ui/input';
 
@@ -74,7 +74,15 @@ export default function SearchBar() {
 				autoComplete="off"
 				onChangeText={handleSearchChange}
 			/>
-			{/* <Funnel size={20} color="black" /> */}
+			{searchText && (
+				<X
+					size={20}
+					color="black"
+					onPress={() => handleSearchChange('')}
+					className="mr-2"
+					pointerEvents="auto"
+				/>
+			)}
 		</View>
 	);
 }

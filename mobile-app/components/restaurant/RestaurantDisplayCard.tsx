@@ -113,7 +113,7 @@ export default function RestaurantDisplayCard({
 
 				{/* Activate Button */}
 				<Button
-					className="bg-[#ff2056] rounded-full py-3 shrink-0"
+					className="bg-[#ff2056] rounded-full py-3"
 					onPress={handleCheckIn}
 					disabled={isLoading || isCheckedIn}
 				>

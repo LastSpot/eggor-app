@@ -116,7 +116,7 @@ export default function RestaurantModal({
 	const isBusy = isLoading || isPending;
 
 	return (
-		<View className="flex-1 bg-white">
+		<View className="bg-white">
 			<Modal
 				animationType="slide"
 				transparent={false}
@@ -179,7 +179,10 @@ export default function RestaurantModal({
 
 			{/* When hideCard is true, we omit the card that normally triggers the modal */}
 			{!hideCard && (
-				<Pressable onPress={() => setIsModalVisible(true)}>
+				<Pressable
+					onPress={() => setIsModalVisible(true)}
+					className="w-full"
+				>
 					<RestaurantDisplayCard
 						restaurant={restaurant}
 						isCheckedIn={modalData?.isCheckedIn ?? false}
