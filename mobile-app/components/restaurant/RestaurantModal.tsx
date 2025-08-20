@@ -1,7 +1,7 @@
 import { View, Modal, Pressable } from 'react-native';
 import { useCallback, useState, useEffect } from 'react';
 import RestaurantModalContent from './RestaurantModalContent';
-import { ChevronDown } from 'lucide-react-native';
+import { ChevronDown, Share } from 'lucide-react-native';
 import { Button } from '@/components/ui/button';
 import RestaurantDisplayCard from './RestaurantDisplayCard';
 import { insertCheckin, recentlyCheckedIn } from '@/services/check-in';
@@ -12,6 +12,7 @@ import { devEnv } from '@/lib/utils';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { CashbackRate } from '@/types/CashbackRate';
 import { Location } from '@/types/Location';
+import FavoriteButton from '@/components/buttons/FavoriteButton';
 
 interface RestaurantModalProps {
 	restaurant: Location;
@@ -135,7 +136,7 @@ export default function RestaurantModal({
 					</Button>
 					<View className="flex-row gap-2">
 						{/* TODO: Add share and favorite buttons */}
-						{/* <Button
+						<Button
 							variant="ghost"
 							size="icon"
 							className="bg-white rounded-full shadow-sm"
@@ -147,22 +148,7 @@ export default function RestaurantModal({
 						>
 							<Share size={14} color="black" />
 						</Button>
-						<Button
-							variant="ghost"
-							size="icon"
-							className="bg-white rounded-full shadow-sm"
-							onPress={() => {
-								console.log(
-									`Add to favorites ${restaurant.name}`
-								);
-								setIsFavorite(!isFavorite);
-							}}
-						>
-							<Heart
-								size={18}
-								color={isFavorite ? 'red' : 'black'}
-							/>
-						</Button> */}
+						<FavoriteButton restaurant={restaurant} />
 					</View>
 				</View>
 				<RestaurantModalContent

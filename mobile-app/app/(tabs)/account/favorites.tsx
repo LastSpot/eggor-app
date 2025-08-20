@@ -7,27 +7,21 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useFocusEffect } from 'expo-router';
 import { useCallback } from 'react';
 import { Heart } from 'lucide-react-native';
-
-type PastPurchase = {
-	id: string;
-	created_at: string;
-	locations: {
-		name: string;
-		address: string;
-	};
-	amount: number;
-};
+import useAuth from '@/hooks/useAuth';
+import { Favorite } from '@/types/Favorite';
 
 export default function Favorites() {
+	const { user } = useAuth();
 	const {
 		data: favorites,
 		isLoading,
 		refetch,
-	} = useQuery<PastPurchase[]>({
+	} = useQuery({
 		queryKey: ['favorites'],
 		queryFn: async () => {
-			return getFavorites();
+			return getFavorites(user?.id ?? '');
 		},
+		enabled: !!user?.id,
 	});
 
 	useFocusEffect(
@@ -45,20 +39,12 @@ export default function Favorites() {
 							<Skeleton className="h-[100px] w-[350px] mx-4 rounded-lg" />
 						</View>
 					) : favorites && favorites.length > 0 ? (
-						favorites.map((favorite) => (
+						favorites.map((favorite: Favorite) => (
 							<View
-								key={favorite.id}
+								key={favorite.location_id}
 								className="flex flex-col border-0 shadow-sm bg-white rounded-lg p-4 m-2"
 							>
-								<Text className="text-black text-sm">
-									{formatDate(favorite.created_at)}
-								</Text>
-								<Text className="text-black text-lg font-playfair-semibold">
-									{favorite.locations.name}
-								</Text>
-								<Text className="text-black text-sm">
-									{favorite.locations.address}
-								</Text>
+								<Text>{favorite.locations[0].name}</Text>
 							</View>
 						))
 					) : (

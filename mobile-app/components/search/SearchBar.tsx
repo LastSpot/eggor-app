@@ -48,7 +48,7 @@ export default function SearchBar() {
 			} else {
 				router.setParams({ query: '' });
 			}
-		}, 350);
+		}, 300);
 	};
 
 	// Cleanup timeout on unmount
