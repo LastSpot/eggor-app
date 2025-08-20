@@ -14,6 +14,7 @@ import {
 	Pressable,
 	SafeAreaView,
 	ScrollView,
+	TouchableOpacity,
 	View,
 } from 'react-native';
 
@@ -108,10 +109,15 @@ export default function LoginPage() {
 							</View>
 
 							<View className='mt-6 flex-row justify-start'>
-								<Link href='/forgot-password'>
-									<Text className='font-poppins text-sm text-gray-500'>
-										FORGOT PASSWORD?
-									</Text>
+								<Link
+									href='/forgot-password'
+									asChild
+								>
+									<TouchableOpacity>
+										<Text className='font-poppins text-sm text-gray-500'>
+											FORGOT PASSWORD?
+										</Text>
+									</TouchableOpacity>
 								</Link>
 							</View>
 						</View>
@@ -131,10 +137,15 @@ export default function LoginPage() {
 
 						<View className='flex-row items-center justify-center gap-1'>
 							<Text className='text-gray-500'>Don&apos;t have an account? </Text>
-							<Link href='/email-register'>
-								<Text className='font-playfair-semibold text-lg text-gray-800'>
-									Register
-								</Text>
+							<Link
+								href='/email-register'
+								asChild
+							>
+								<TouchableOpacity>
+									<Text className='font-playfair-semibold text-lg text-gray-800'>
+										Register
+									</Text>
+								</TouchableOpacity>
 							</Link>
 						</View>
 					</View>

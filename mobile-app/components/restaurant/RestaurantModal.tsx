@@ -13,6 +13,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Modal, Pressable, View } from 'react-native';
 import RestaurantDisplayCard from './RestaurantDisplayCard';
 import RestaurantModalContent from './RestaurantModalContent';
+import ShareButton from '../buttons/ShareButton';
 
 interface RestaurantModalProps {
 	restaurant: Location;
@@ -44,12 +45,12 @@ export default function RestaurantModal({
 		isLoading,
 		refetch,
 	} = useQuery({
-		queryKey: ['modalData', String(restaurant.id)],
+		queryKey: ['modalData', restaurant.id],
 		queryFn: async () => {
 			const [isCheckedIn, { food_urls, atmosphere_urls }, cashbackRates] = await Promise.all([
-				recentlyCheckedIn(String(restaurant.id)),
+				recentlyCheckedIn(restaurant.id),
 				getLocationImages(restaurant.food_images, restaurant.atmosphere_images),
-				getCashbackRate(String(restaurant.id)),
+				getCashbackRate(restaurant.id),
 			]);
 
 			const weekdays = [
@@ -129,25 +130,13 @@ export default function RestaurantModal({
 						onPress={closeModal}
 					>
 						<ChevronDown
-							size={14}
+							size={18}
 							color='black'
 						/>
 					</Button>
 					<View className='flex-row gap-2'>
 						{/* TODO: Add share and favorite buttons */}
-						{/* <Button
-							variant='ghost'
-							size='icon'
-							className='rounded-full bg-white shadow-sm'
-							onPress={() => {
-								console.log(`Share location ${restaurant.name}`);
-							}}
-						>
-							<Share
-								size={14}
-								color='black'
-							/>
-						</Button> */}
+						<ShareButton restaurant={restaurant} />
 						<FavoriteButton restaurant={restaurant} />
 					</View>
 				</View>

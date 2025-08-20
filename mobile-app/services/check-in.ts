@@ -10,7 +10,7 @@ export const insertCheckin = async (user_id: string, location_id: string) => {
 	}
 };
 
-export const recentlyCheckedIn = async (location_id: string) => {
+export const recentlyCheckedIn = async (location_id: number) => {
 	const { data, error } = await supabase
 		.from('check-in')
 		.select('checked_in_at') // only fetch the timestamp

@@ -3,7 +3,7 @@ import { isValidEmail } from '@/lib/utils';
 import { Link } from 'expo-router';
 import { ChevronLeft } from 'lucide-react-native';
 import { useContext } from 'react';
-import { SafeAreaView, ScrollView, Text, View } from 'react-native';
+import { SafeAreaView, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
 
@@ -93,9 +93,11 @@ export default function EmailRegister() {
 							href='/login'
 							asChild
 						>
-							<Text className='font-playfair-semibold text-lg text-gray-800'>
-								Log in
-							</Text>
+							<TouchableOpacity>
+								<Text className='font-playfair-semibold text-lg text-gray-800'>
+									Log in
+								</Text>
+							</TouchableOpacity>
 						</Link>
 					</View>
 				</View>

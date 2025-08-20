@@ -1,6 +1,6 @@
 import { supabase } from '@/lib/supabase';
 
-export const getCashbackRate = async (location_id: string) => {
+export const getCashbackRate = async (location_id: number) => {
 	const { data, error } = await supabase
 		.from('rates')
 		.select('cashback_rate')

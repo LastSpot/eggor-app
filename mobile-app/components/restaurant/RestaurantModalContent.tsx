@@ -23,6 +23,7 @@ import {
 } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import RestaurantAtmosphereSkeleton from './RestaurantAtmosphereSkeleton';
+import ViewMenuButton from '../buttons/ViewMenuButton';
 
 const { width: screenWidth } = Dimensions.get('window');
 
@@ -255,32 +256,17 @@ export default function RestaurantModalContent({
 					>
 						{restaurant.name}
 					</Text>
-					{restaurant.tags.length > 0 && (
-						<Text className='font-poppins text-gray-500'>
-							{/* $$$ |{' '} */}
-							{capitalizeFirstLetter(restaurant.tags.join(', '))}
-						</Text>
-					)}
-					{/* TODO: Add reviews and menu button */}
-					{/* <View className="flex flex-row items-center justify-between">
-						<View className="flex flex-row items-center gap-2">
-							<View className="flex flex-row items-center gap-2 border px-2 rounded-md border-gray-300">
-								<EggFried size={12} color="#ff2056" />
-								<Text className="font-poppins text-black text-sm">
-									4.4
+					<View className='flex flex-row items-center justify-between'>
+						<View className='flex flex-row items-center gap-2'>
+							{restaurant.tags.length > 0 && (
+								<Text className='font-poppins text-gray-500'>
+									{/* $$$ |{' '} */}
+									{capitalizeFirstLetter(restaurant.tags.join(', '))}
 								</Text>
-							</View>
-							<Text className="font-poppins text-gray-500 text-sm">
-								500 Reviews
-							</Text>
+							)}
 						</View>
-						<TouchableOpacity className="flex flex-row items-center gap-2">
-							<Text className="text-black font-semibold text-[10px]">
-								VIEW MENU
-							</Text>
-							<SquareMenu size={16} color="black" />
-						</TouchableOpacity>
-					</View> */}
+						<ViewMenuButton location_id={restaurant.id} />
+					</View>
 				</View>
 				<Separator className='my-5 h-[3px] bg-gray-200' />
 				{/* Cashback rate */}
