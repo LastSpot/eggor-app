@@ -1,26 +1,16 @@
+import AppDrawerContent from '@/components/navigation/AppDrawerContent';
+import useAuth from '@/hooks/useAuth';
+import { Playfair_400Regular, Playfair_600SemiBold } from '@expo-google-fonts/playfair';
+import { Poppins_400Regular, Poppins_500Medium } from '@expo-google-fonts/poppins';
+import { PortalHost } from '@rn-primitives/portal';
+import { QueryClient, QueryClientProvider, focusManager } from '@tanstack/react-query';
+import { useFonts } from 'expo-font';
 import { Drawer } from 'expo-router/drawer';
+import * as SplashScreen from 'expo-splash-screen';
 import React, { useEffect, useState } from 'react';
+import { AppState } from 'react-native';
 import 'react-native-reanimated';
 import '../global.css';
-import { PortalHost } from '@rn-primitives/portal';
-import {
-	Poppins_400Regular,
-	Poppins_500Medium,
-} from '@expo-google-fonts/poppins';
-import {
-	Playfair_400Regular,
-	Playfair_600SemiBold,
-} from '@expo-google-fonts/playfair';
-import { useFonts } from 'expo-font';
-import * as SplashScreen from 'expo-splash-screen';
-import useAuth from '@/hooks/useAuth';
-import {
-	QueryClient,
-	QueryClientProvider,
-	focusManager,
-} from '@tanstack/react-query';
-import { AppState } from 'react-native';
-import AppDrawerContent from '@/components/navigation/AppDrawerContent';
 
 SplashScreen.preventAutoHideAsync();
 

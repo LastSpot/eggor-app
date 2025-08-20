@@ -20,7 +20,7 @@ export default function RestaurantAtmosphereSkeleton({
 				position: 'absolute',
 			}}
 		>
-			<Skeleton className="w-full h-full" />
+			<Skeleton className="h-full w-full" />
 		</View>
 	);
 }

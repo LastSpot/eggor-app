@@ -1,10 +1,10 @@
-import { View } from 'react-native';
 import { Search, X } from 'lucide-react-native';
+import { View } from 'react-native';
 
 import { Input } from '../ui/input';
 
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export default function SearchBar() {
 	const { query } = useLocalSearchParams();
@@ -62,13 +62,16 @@ export default function SearchBar() {
 
 	return (
 		<View
-			className="flex flex-row items-center bg-white border-0 shadow-sm rounded-full text-black px-4 py-1 mt-2 justify-between mx-3"
+			className="mx-3 mt-2 flex flex-row items-center justify-between rounded-full border-0 bg-white px-4 py-1 text-black shadow-sm"
 			pointerEvents="auto"
 		>
-			<Search size={20} color="black" />
+			<Search
+				size={20}
+				color="black"
+			/>
 			<Input
 				placeholder='Try "Chinese" or "Pizza"'
-				className="text-black bg-white text-lg font-playfair-semibold"
+				className="bg-white font-playfair-semibold text-lg text-black"
 				style={{ flex: 1, borderWidth: 0 }}
 				value={searchText || ''} // Ensure never undefined
 				autoComplete="off"

@@ -1,12 +1,8 @@
+import { api } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
 import { capitalizeFirstLetter, devEnv } from '@/lib/utils';
-import { api } from '@/lib/api';
 
-export async function emailRegister(
-	name: string,
-	email: string,
-	password: string
-) {
+export async function emailRegister(name: string, email: string, password: string) {
 	const { data, error } = await supabase.auth.signUp({
 		email,
 		password,

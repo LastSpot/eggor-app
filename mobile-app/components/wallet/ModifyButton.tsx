@@ -1,8 +1,8 @@
 import { Button } from '@/components/ui/button';
-import { getPlaidLinkToken, getPlaidAccessToken } from '@/services/plaid';
-import { create, open } from 'react-native-plaid-link-sdk';
-import { SquarePen } from 'lucide-react-native';
 import { devEnv } from '@/lib/utils';
+import { getPlaidAccessToken, getPlaidLinkToken } from '@/services/plaid';
+import { SquarePen } from 'lucide-react-native';
+import { create, open } from 'react-native-plaid-link-sdk';
 
 export default function ModifyButton({
 	institution_id,

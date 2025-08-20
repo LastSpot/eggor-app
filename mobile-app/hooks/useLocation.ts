@@ -1,9 +1,10 @@
-import { useState, useEffect, useCallback } from 'react';
 import * as Location from 'expo-location';
+import { useCallback, useEffect, useState } from 'react';
 
 export function useLocation() {
-	const [permissionStatus, setPermissionStatus] =
-		useState<Location.PermissionStatus | null>(null);
+	const [permissionStatus, setPermissionStatus] = useState<Location.PermissionStatus | null>(
+		null,
+	);
 
 	const checkPermissions = useCallback(async () => {
 		const { status } = await Location.getForegroundPermissionsAsync();

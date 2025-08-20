@@ -1,17 +1,13 @@
-import { View, Image, TouchableOpacity } from 'react-native';
-import { PlaidItem, PlaidAccount } from '../../types/Plaid';
-import {
-	Collapsible,
-	CollapsibleTrigger,
-	CollapsibleContent,
-} from '@/components/ui/collapsible';
-import { Landmark, ChevronUp, ChevronDown } from 'lucide-react-native';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { Text } from '@/components/ui/text';
+import Color from 'color';
+import { ChevronDown, ChevronUp, Landmark } from 'lucide-react-native';
 import { useState } from 'react';
+import { Image, TouchableOpacity, View } from 'react-native';
+import { PlaidAccount, PlaidItem } from '../../types/Plaid';
 import BankAccountCard from './BankAccountCard';
 import ModifyButton from './ModifyButton';
 import UnlinkButton from './UnlinkDialog';
-import Color from 'color';
-import { Text } from '@/components/ui/text';
 
 export default function BankCollapse({
 	item,
@@ -25,13 +21,14 @@ export default function BankCollapse({
 	const [isOpen, setIsOpen] = useState(true);
 
 	return (
-		<Collapsible open={isOpen} onOpenChange={setIsOpen}>
+		<Collapsible
+			open={isOpen}
+			onOpenChange={setIsOpen}
+		>
 			<View
-				className="flex flex-row items-center justify-between gap-4 border-2 rounded-full p-4 mb-2"
+				className="mb-2 flex flex-row items-center justify-between gap-4 rounded-full border-2 p-4"
 				style={{
-					borderColor: item.institution_color
-						? item.institution_color
-						: '#ff2056',
+					borderColor: item.institution_color ? item.institution_color : '#ff2056',
 					backgroundColor: Color(item.institution_color ?? '#ff2056')
 						.lighten(0.9)
 						.hex(),
@@ -72,9 +69,15 @@ export default function BankCollapse({
 					<CollapsibleTrigger asChild>
 						<TouchableOpacity className="size-8">
 							{isOpen ? (
-								<ChevronUp className="size-4" color="black" />
+								<ChevronUp
+									className="size-4"
+									color="black"
+								/>
 							) : (
-								<ChevronDown className="size-4" color="black" />
+								<ChevronDown
+									className="size-4"
+									color="black"
+								/>
 							)}
 						</TouchableOpacity>
 					</CollapsibleTrigger>

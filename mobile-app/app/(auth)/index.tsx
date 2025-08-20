@@ -1,8 +1,8 @@
-import { SafeAreaView, ImageBackground, View } from 'react-native';
-import { Text } from '@/components/ui/text';
 import { Button } from '@/components/ui/button';
-import { Link, Redirect } from 'expo-router';
+import { Text } from '@/components/ui/text';
 import useAuth from '@/hooks/useAuth';
+import { Link, Redirect } from 'expo-router';
+import { ImageBackground, SafeAreaView, View } from 'react-native';
 
 const BackgroundImage = require('@/assets/img/fine-dining.jpeg');
 
@@ -23,22 +23,19 @@ export default function WelcomeScreen() {
 			className="flex-1"
 			resizeMode="cover"
 		>
-			<SafeAreaView className="flex flex-col flex-1 items-center justify-between text-white font-poppins">
-				<View className="flex flex-col mt-20 items-center justify-center">
-					<Text className="text-white text-7xl font-bold mb-5">
-						EGGOR
-					</Text>
-					<Text className="text-white text-xl font-bold">
-						WHERE GREAT DINING,
-					</Text>
-					<Text className="text-white text-xl font-bold">
-						MEETS GREAT REWARDS
-					</Text>
+			<SafeAreaView className="flex flex-1 flex-col items-center justify-between font-poppins text-white">
+				<View className="mt-20 flex flex-col items-center justify-center">
+					<Text className="mb-5 text-7xl font-bold text-white">EGGOR</Text>
+					<Text className="text-xl font-bold text-white">WHERE GREAT DINING,</Text>
+					<Text className="text-xl font-bold text-white">MEETS GREAT REWARDS</Text>
 				</View>
-				<Link href="/email-register" asChild>
-					<Button className="w-[300px] native:!h-auto !h-auto px-5 py-3 items-center justify-center mb-10 active:bg-none bg-white">
+				<Link
+					href="/email-register"
+					asChild
+				>
+					<Button className="native:!h-auto mb-10 !h-auto w-[300px] items-center justify-center bg-white px-5 py-3 active:bg-none">
 						<Text
-							className="text-black text-center"
+							className="text-center text-black"
 							style={{ lineHeight: 16 }}
 						>
 							Get Started

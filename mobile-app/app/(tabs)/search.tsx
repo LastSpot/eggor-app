@@ -1,17 +1,12 @@
-import {
-	View,
-	TouchableOpacity,
-	TouchableWithoutFeedback,
-	Keyboard,
-} from 'react-native';
-import SearchBar from '@/components/search/SearchBar';
 import Map from '@/components/map/Map';
-import { useState } from 'react';
-import { Map as MapIcon, LayoutList } from 'lucide-react-native';
-import { searchLocations } from '@/services/locations';
-import { useLocalSearchParams } from 'expo-router/build/hooks';
 import RestaurantList from '@/components/restaurant/RestaurantList';
+import SearchBar from '@/components/search/SearchBar';
+import { searchLocations } from '@/services/locations';
 import { useQuery } from '@tanstack/react-query';
+import { useLocalSearchParams } from 'expo-router/build/hooks';
+import { LayoutList, Map as MapIcon } from 'lucide-react-native';
+import { useState } from 'react';
+import { Keyboard, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native';
 
 export default function Search() {
 	const [displayMap, setDisplayMap] = useState(true);
@@ -23,14 +18,17 @@ export default function Search() {
 	});
 
 	return (
-		<TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
+		<TouchableWithoutFeedback
+			onPress={Keyboard.dismiss}
+			accessible={false}
+		>
 			<View className="flex-1">
 				{/* Keep map mounted at all times to avoid re-initialization */}
 				<Map locations={locations || []} />
 
 				{/* Overlay the list only when needed */}
 				{!displayMap && (
-					<View className="absolute top-0 left-0 right-0 bottom-0">
+					<View className="absolute bottom-0 left-0 right-0 top-0">
 						<RestaurantList
 							restaurants={locations || []}
 							isLoading={isFetching}
@@ -38,7 +36,7 @@ export default function Search() {
 					</View>
 				)}
 				<View
-					className="absolute top-20 left-0 right-0 z-10"
+					className="absolute left-0 right-0 top-20 z-10"
 					pointerEvents="box-none"
 				>
 					<SearchBar />
@@ -48,13 +46,19 @@ export default function Search() {
 					pointerEvents="box-none"
 				>
 					<TouchableOpacity
-						className="bg-white rounded-xl p-4"
+						className="rounded-xl bg-white p-4"
 						onPress={() => setDisplayMap(!displayMap)}
 					>
 						{displayMap ? (
-							<MapIcon size={20} color="black" />
+							<MapIcon
+								size={20}
+								color="black"
+							/>
 						) : (
-							<LayoutList size={20} color="black" />
+							<LayoutList
+								size={20}
+								color="black"
+							/>
 						)}
 					</TouchableOpacity>
 				</View>

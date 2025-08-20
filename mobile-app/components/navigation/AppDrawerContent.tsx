@@ -1,17 +1,14 @@
-import React from 'react';
-import { View, Pressable } from 'react-native';
-import {
-	DrawerContentScrollView,
-	DrawerContentComponentProps,
-} from '@react-navigation/drawer';
+import { Separator } from '@/components/ui/separator';
 import { Text } from '@/components/ui/text';
-import { capitalizeFirstLetter } from '@/lib/utils';
 import useAuth from '@/hooks/useAuth';
+import { capitalizeFirstLetter } from '@/lib/utils';
+import { signOut } from '@/services/auth';
+import { DrawerContentComponentProps, DrawerContentScrollView } from '@react-navigation/drawer';
+import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
-import { Separator } from '@/components/ui/separator';
-import { signOut } from '@/services/auth';
-import { useMutation } from '@tanstack/react-query';
+import React from 'react';
+import { Pressable, View } from 'react-native';
 
 export default function AppDrawerContent(props: DrawerContentComponentProps) {
 	const { user } = useAuth();
@@ -25,26 +22,25 @@ export default function AppDrawerContent(props: DrawerContentComponentProps) {
 	});
 
 	return (
-		<DrawerContentScrollView {...props} contentContainerStyle={{ flex: 1 }}>
-			<View className="flex flex-col flex-1 justify-between">
+		<DrawerContentScrollView
+			{...props}
+			contentContainerStyle={{ flex: 1 }}
+		>
+			<View className="flex flex-1 flex-col justify-between">
 				<View className="flex flex-col">
-					<View className="flex flex-row gap-4 items-center mb-4 mx-2">
-						<Text className="text-black text-3xl font-playfair-semibold">
+					<View className="mx-2 mb-4 flex flex-row items-center gap-4">
+						<Text className="font-playfair-semibold text-3xl text-black">
 							Hey,{' '}
 							{user?.user_metadata?.display_name
-								? capitalizeFirstLetter(
-										user.user_metadata.display_name
-								  )
+								? capitalizeFirstLetter(user.user_metadata.display_name)
 								: ''}
 						</Text>
 					</View>
 					<Separator className="my-2 bg-gray-300" />
 					<View className="flex flex-col">
 						<Pressable
-							onPress={() =>
-								router.push('/(pages)/manage-account')
-							}
-							className="py-3 px-4"
+							onPress={() => router.push('/(pages)/manage-account')}
+							className="px-4 py-3"
 						>
 							{({ pressed }) => (
 								<Text
@@ -58,11 +54,9 @@ export default function AppDrawerContent(props: DrawerContentComponentProps) {
 						</Pressable>
 						<Pressable
 							onPress={() =>
-								WebBrowser.openBrowserAsync(
-									'https://eggor.framer.website/contact'
-								)
+								WebBrowser.openBrowserAsync('https://eggor.framer.website/contact')
 							}
-							className="py-3 px-4"
+							className="px-4 py-3"
 						>
 							{({ pressed }) => (
 								<Text
@@ -79,7 +73,7 @@ export default function AppDrawerContent(props: DrawerContentComponentProps) {
 				<View className="flex flex-col justify-end">
 					<Pressable
 						onPress={() => signOutMutation()}
-						className="py-3 px-4"
+						className="px-4 py-3"
 					>
 						{({ pressed }) => (
 							<Text
@@ -91,36 +85,26 @@ export default function AppDrawerContent(props: DrawerContentComponentProps) {
 							</Text>
 						)}
 					</Pressable>
-					<View className="flex flex-col gap-2 mt-4">
-						<View className="flex flex-row gap-4 items-center mx-4">
+					<View className="mt-4 flex flex-col gap-2">
+						<View className="mx-4 flex flex-row items-center gap-4">
 							<Pressable
 								onPress={() =>
-									WebBrowser.openBrowserAsync(
-										'https://web.eggor.app/terms'
-									)
+									WebBrowser.openBrowserAsync('https://web.eggor.app/terms')
 								}
 							>
-								<Text className="text-black text-sm">
-									TERMS
-								</Text>
+								<Text className="text-sm text-black">TERMS</Text>
 							</Pressable>
-							<Text className="text-black text-sm">|</Text>
+							<Text className="text-sm text-black">|</Text>
 							<Pressable
 								onPress={() =>
-									WebBrowser.openBrowserAsync(
-										'https://web.eggor.app/privacy'
-									)
+									WebBrowser.openBrowserAsync('https://web.eggor.app/privacy')
 								}
 							>
-								<Text className="text-black text-sm">
-									PRIVACY
-								</Text>
+								<Text className="text-sm text-black">PRIVACY</Text>
 							</Pressable>
 						</View>
-						<View className="flex flex-row gap-4 items-center mx-4">
-							<Text className="text-black text-sm">
-								Version 1.0.1
-							</Text>
+						<View className="mx-4 flex flex-row items-center gap-4">
+							<Text className="text-sm text-black">Version 1.0.1</Text>
 						</View>
 					</View>
 				</View>

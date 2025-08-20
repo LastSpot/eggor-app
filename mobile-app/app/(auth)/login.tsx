@@ -1,21 +1,21 @@
-import React, { useState } from 'react';
-import {
-	View,
-	Alert,
-	Pressable,
-	SafeAreaView,
-	KeyboardAvoidingView,
-	Platform,
-	ScrollView,
-} from 'react-native';
-import { Link, useRouter } from 'expo-router';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { emailLogin } from '@/services/auth';
-import { Eye, EyeOff, ChevronLeft } from 'lucide-react-native';
 import { Text } from '@/components/ui/text';
-import { isValidEmail, devEnv } from '@/lib/utils';
+import { devEnv, isValidEmail } from '@/lib/utils';
+import { emailLogin } from '@/services/auth';
 import { useMutation } from '@tanstack/react-query';
+import { Link, useRouter } from 'expo-router';
+import { ChevronLeft, Eye, EyeOff } from 'lucide-react-native';
+import React, { useState } from 'react';
+import {
+	Alert,
+	KeyboardAvoidingView,
+	Platform,
+	Pressable,
+	SafeAreaView,
+	ScrollView,
+	View,
+} from 'react-native';
 
 export default function LoginPage() {
 	const [email, setEmail] = useState('');
@@ -24,9 +24,7 @@ export default function LoginPage() {
 	const router = useRouter();
 
 	const isFormValid =
-		(email || '').trim() !== '' &&
-		(password || '').trim() !== '' &&
-		isValidEmail(email);
+		(email || '').trim() !== '' && (password || '').trim() !== '' && isValidEmail(email);
 
 	const { mutate: loginMutation, isPending } = useMutation({
 		mutationFn: () => emailLogin(email, password),
@@ -42,7 +40,7 @@ export default function LoginPage() {
 	});
 
 	return (
-		<SafeAreaView className="flex flex-col flex-1 gap-10 bg-white">
+		<SafeAreaView className="flex flex-1 flex-col gap-10 bg-white">
 			<KeyboardAvoidingView
 				behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
 				className="flex-1"
@@ -53,23 +51,29 @@ export default function LoginPage() {
 					keyboardDismissMode="on-drag"
 				>
 					<View className="flex flex-col items-start gap-8">
-						<Link href="/" asChild>
+						<Link
+							href="/"
+							asChild
+						>
 							<Button
 								variant="ghost"
 								size="icon"
 								className="active:bg-transparent"
 							>
-								<ChevronLeft size={20} color="#ff2056" />
+								<ChevronLeft
+									size={20}
+									color="#ff2056"
+								/>
 							</Button>
 						</Link>
-						<Text className="text-6xl text-[#ff2056] ml-5 font-playfair-semibold">
+						<Text className="ml-5 font-playfair-semibold text-6xl text-[#ff2056]">
 							Welcome back!
 						</Text>
 					</View>
 
-					<View className="gap-12 m-4">
+					<View className="m-4 gap-12">
 						<View className="flex flex-col gap-4">
-							<Text className="text-xl font-semibold text-black font-playfair">
+							<Text className="font-playfair text-xl font-semibold text-black">
 								Enter your email
 							</Text>
 							<Input
@@ -79,11 +83,11 @@ export default function LoginPage() {
 								autoCapitalize="none"
 								autoComplete="email"
 								keyboardType="email-address"
-								className="bg-white border-0 shadow-sm rounded-md text-black p-6 min-h-[70px]"
+								className="min-h-[70px] rounded-md border-0 bg-white p-6 text-black shadow-sm"
 							/>
 						</View>
 						<View className="flex flex-col gap-4">
-							<Text className="text-xl font-semibold text-black font-playfair">
+							<Text className="font-playfair text-xl font-semibold text-black">
 								Enter your password
 							</Text>
 							<View className="relative">
@@ -93,25 +97,19 @@ export default function LoginPage() {
 									onChangeText={setPassword}
 									autoComplete="password"
 									secureTextEntry={!showPassword}
-									className="bg-white border-0 shadow-sm rounded-md text-black p-6 min-h-[70px]"
+									className="min-h-[70px] rounded-md border-0 bg-white p-6 text-black shadow-sm"
 								/>
 								<Pressable
-									className="absolute right-6 top-8 bottom-0 justify-center items-center"
-									onPress={() =>
-										setShowPassword(!showPassword)
-									}
+									className="absolute bottom-0 right-6 top-8 items-center justify-center"
+									onPress={() => setShowPassword(!showPassword)}
 								>
-									{showPassword ? (
-										<EyeOff size={22} />
-									) : (
-										<Eye size={22} />
-									)}
+									{showPassword ? <EyeOff size={22} /> : <Eye size={22} />}
 								</Pressable>
 							</View>
 
-							<View className="flex-row justify-start mt-6">
+							<View className="mt-6 flex-row justify-start">
 								<Link href="/forgot-password">
-									<Text className="text-sm font-poppins text-gray-500">
+									<Text className="font-poppins text-sm text-gray-500">
 										FORGOT PASSWORD?
 									</Text>
 								</Link>
@@ -119,24 +117,22 @@ export default function LoginPage() {
 						</View>
 					</View>
 
-					<View className="gap-4 items-center">
+					<View className="items-center gap-4">
 						<Button
-							className="w-[380px] mb-10 bg-[#ff2056] rounded-xl"
+							className="mb-10 w-[380px] rounded-xl bg-[#ff2056]"
 							size="lg"
 							onPress={() => loginMutation()}
 							disabled={!isFormValid || isPending}
 						>
-							<Text className="font-semibold text-2xl text-white font-poppins">
+							<Text className="font-poppins text-2xl font-semibold text-white">
 								{isPending ? 'HACKING IN...' : 'LOG IN'}
 							</Text>
 						</Button>
 
 						<View className="flex-row items-center justify-center gap-1">
-							<Text className="text-gray-500">
-								Don&apos;t have an account?{' '}
-							</Text>
+							<Text className="text-gray-500">Don&apos;t have an account? </Text>
 							<Link href="/email-register">
-								<Text className="text-lg font-playfair-semibold text-gray-800">
+								<Text className="font-playfair-semibold text-lg text-gray-800">
 									Register
 								</Text>
 							</Link>

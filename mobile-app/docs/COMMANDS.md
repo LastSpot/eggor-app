@@ -18,19 +18,19 @@ npx expo start
 
 Builds the native iOS app and opens the Simulator.
 
--   **Default**:
+- **Default**:
 
 ```bash
 npx expo run:ios
 ```
 
--   **Choose device interactively**:
+- **Choose device interactively**:
 
 ```bash
 npx expo run:ios --device
 ```
 
--   **Clean build (no cache)**:
+- **Clean build (no cache)**:
 
 ```bash
 npx expo run:ios --no-build-cache
@@ -38,13 +38,13 @@ npx expo run:ios --no-build-cache
 
 ### Environment secrets (EAS)
 
--   Help and available commands:
+- Help and available commands:
 
 ```bash
 eas env -h
 ```
 
--   Push env file to EAS secrets (defaults to .env.local; override with --path):
+- Push env file to EAS secrets (defaults to .env.local; override with --path):
 
 ```bash
 eas env:push --path .env.local
@@ -58,13 +58,13 @@ eas build --platform ios
 
 ### Submit to App Store Connect (EAS Submit)
 
--   Submit the latest finished build:
+- Submit the latest finished build:
 
 ```bash
 eas submit --platform ios --latest
 ```
 
--   Or build and auto-submit in one step:
+- Or build and auto-submit in one step:
 
 ```bash
 eas build --platform ios --auto-submit
@@ -72,7 +72,7 @@ eas build --platform ios --auto-submit
 
 ### Maintenance
 
--   Reset to a fresh project (dangerous; only if necessary):
+- Reset to a fresh project (dangerous; only if necessary):
 
 ```bash
 npm run reset-project

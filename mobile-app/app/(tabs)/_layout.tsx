@@ -1,48 +1,42 @@
-import { Tabs, Redirect } from 'expo-router';
-import React, { useEffect, useRef } from 'react';
-import useAuth from '@/hooks/useAuth';
-import { View, AppState, Linking, Alert } from 'react-native';
-import { Ionicons, EvilIcons } from '@expo/vector-icons';
 import Icon from '@/components/TabIcon';
+import useAuth from '@/hooks/useAuth';
 import { useLocation } from '@/hooks/useLocation';
+import { EvilIcons, Ionicons } from '@expo/vector-icons';
 import * as Location from 'expo-location';
+import { Redirect, Tabs } from 'expo-router';
+import React, { useEffect, useRef } from 'react';
+import { Alert, AppState, Linking, View } from 'react-native';
 
 function TabsLayout() {
 	const { checkPermissions, requestPermissions } = useLocation();
 	const appState = useRef(AppState.currentState);
 
 	useEffect(() => {
-		const subscription = AppState.addEventListener(
-			'change',
-			async (nextAppState) => {
-				if (
-					appState.current.match(/inactive|background/) &&
-					nextAppState === 'active'
-				) {
-					const status = await checkPermissions();
-					if (status === Location.PermissionStatus.UNDETERMINED) {
-						await requestPermissions();
-					} else if (status === Location.PermissionStatus.DENIED) {
-						Alert.alert(
-							'Location Permission Recommended',
-							'Please enable location services in your settings to best use Eggor.',
-							[
-								{
-									text: 'Cancel',
-									style: 'cancel',
-								},
-								{
-									text: 'Open Settings',
-									onPress: () => Linking.openSettings(),
-								},
-							]
-						);
-					}
+		const subscription = AppState.addEventListener('change', async (nextAppState) => {
+			if (appState.current.match(/inactive|background/) && nextAppState === 'active') {
+				const status = await checkPermissions();
+				if (status === Location.PermissionStatus.UNDETERMINED) {
+					await requestPermissions();
+				} else if (status === Location.PermissionStatus.DENIED) {
+					Alert.alert(
+						'Location Permission Recommended',
+						'Please enable location services in your settings to best use Eggor.',
+						[
+							{
+								text: 'Cancel',
+								style: 'cancel',
+							},
+							{
+								text: 'Open Settings',
+								onPress: () => Linking.openSettings(),
+							},
+						],
+					);
 				}
-
-				appState.current = nextAppState;
 			}
-		);
+
+			appState.current = nextAppState;
+		});
 
 		return () => {
 			subscription.remove();
@@ -78,9 +72,13 @@ function TabsLayout() {
 					title: 'SEARCH',
 					tabBarIcon: ({ color, focused }) => (
 						<View className="relative">
-							<EvilIcons size={30} name="search" color={color} />
+							<EvilIcons
+								size={30}
+								name="search"
+								color={color}
+							/>
 							{focused && (
-								<View className="absolute top-1.5 left-2.5 w-3 h-3 bg-[#ff2056] rounded-full" />
+								<View className="absolute left-2.5 top-1.5 h-3 w-3 rounded-full bg-[#ff2056]" />
 							)}
 						</View>
 					),

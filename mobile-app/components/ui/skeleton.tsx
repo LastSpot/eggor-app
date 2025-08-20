@@ -18,11 +18,8 @@ function Skeleton({
 
 	React.useEffect(() => {
 		sv.value = withRepeat(
-			withSequence(
-				withTiming(0.5, { duration }),
-				withTiming(1, { duration })
-			),
-			-1
+			withSequence(withTiming(0.5, { duration }), withTiming(1, { duration })),
+			-1,
 		);
 	}, [sv]);
 

@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
 import { Session } from '@supabase/supabase-js';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useEffect } from 'react';
 
 import { supabase } from '@/lib/supabase';
 
@@ -38,10 +38,7 @@ export default function useAuth() {
 		const {
 			data: { subscription },
 		} = supabase.auth.onAuthStateChange((_event, newSession) => {
-			queryClient.setQueryData(
-				AUTH_SESSION_QUERY_KEY,
-				newSession ?? null
-			);
+			queryClient.setQueryData(AUTH_SESSION_QUERY_KEY, newSession ?? null);
 		});
 		return () => subscription.unsubscribe();
 	}, [queryClient]);

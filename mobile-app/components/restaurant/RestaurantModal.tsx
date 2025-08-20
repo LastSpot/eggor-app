@@ -1,18 +1,18 @@
-import { View, Modal, Pressable } from 'react-native';
-import { useCallback, useState, useEffect } from 'react';
-import RestaurantModalContent from './RestaurantModalContent';
-import { ChevronDown, Share } from 'lucide-react-native';
+import FavoriteButton from '@/components/buttons/FavoriteButton';
 import { Button } from '@/components/ui/button';
-import RestaurantDisplayCard from './RestaurantDisplayCard';
+import useAuth from '@/hooks/useAuth';
+import { devEnv } from '@/lib/utils';
 import { insertCheckin, recentlyCheckedIn } from '@/services/check-in';
 import { getLocationImages } from '@/services/locations';
 import { getCashbackRate } from '@/services/rates';
-import useAuth from '@/hooks/useAuth';
-import { devEnv } from '@/lib/utils';
-import { useQuery, useMutation } from '@tanstack/react-query';
 import { CashbackRate } from '@/types/CashbackRate';
 import { Location } from '@/types/Location';
-import FavoriteButton from '@/components/buttons/FavoriteButton';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { ChevronDown, Share } from 'lucide-react-native';
+import { useCallback, useEffect, useState } from 'react';
+import { Modal, Pressable, View } from 'react-native';
+import RestaurantDisplayCard from './RestaurantDisplayCard';
+import RestaurantModalContent from './RestaurantModalContent';
 
 interface RestaurantModalProps {
 	restaurant: Location;
@@ -46,15 +46,11 @@ export default function RestaurantModal({
 	} = useQuery({
 		queryKey: ['modalData', String(restaurant.id)],
 		queryFn: async () => {
-			const [isCheckedIn, { food_urls, atmosphere_urls }, cashbackRates] =
-				await Promise.all([
-					recentlyCheckedIn(String(restaurant.id)),
-					getLocationImages(
-						restaurant.food_images,
-						restaurant.atmosphere_images
-					),
-					getCashbackRate(String(restaurant.id)),
-				]);
+			const [isCheckedIn, { food_urls, atmosphere_urls }, cashbackRates] = await Promise.all([
+				recentlyCheckedIn(String(restaurant.id)),
+				getLocationImages(restaurant.food_images, restaurant.atmosphere_images),
+				getCashbackRate(String(restaurant.id)),
+			]);
 
 			const weekdays = [
 				'Sunday',
@@ -70,7 +66,7 @@ export default function RestaurantModal({
 
 			const todaysRate =
 				(cashbackRates as CashbackRate[])?.find(
-					(rate) => rate.weekday === currentWeekdayName
+					(rate) => rate.weekday === currentWeekdayName,
 				)?.rate ?? '0';
 
 			return {
@@ -125,28 +121,32 @@ export default function RestaurantModal({
 				presentationStyle="pageSheet"
 				onRequestClose={closeModal}
 			>
-				<View className="absolute flex-row justify-between mt-6 px-4 z-10 gap-4 w-full">
+				<View className="absolute z-10 mt-6 w-full flex-row justify-between gap-4 px-4">
 					<Button
 						variant="ghost"
 						size="icon"
-						className="bg-white rounded-full shadow-sm"
+						className="rounded-full bg-white shadow-sm"
 						onPress={closeModal}
 					>
-						<ChevronDown size={14} color="black" />
+						<ChevronDown
+							size={14}
+							color="black"
+						/>
 					</Button>
 					<View className="flex-row gap-2">
 						{/* TODO: Add share and favorite buttons */}
 						<Button
 							variant="ghost"
 							size="icon"
-							className="bg-white rounded-full shadow-sm"
+							className="rounded-full bg-white shadow-sm"
 							onPress={() => {
-								console.log(
-									`Share location ${restaurant.name}`
-								);
+								console.log(`Share location ${restaurant.name}`);
 							}}
 						>
-							<Share size={14} color="black" />
+							<Share
+								size={14}
+								color="black"
+							/>
 						</Button>
 						<FavoriteButton restaurant={restaurant} />
 					</View>

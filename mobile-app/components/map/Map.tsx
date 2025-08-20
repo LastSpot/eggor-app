@@ -1,15 +1,10 @@
-import {
-	StyleSheet,
-	View,
-	TouchableOpacity,
-	useWindowDimensions,
-} from 'react-native';
-import Mapbox, { UserLocation, LocationPuck, Camera } from '@rnmapbox/maps';
-import * as ExpoLocation from 'expo-location';
-import { useState, useEffect, useRef, useCallback } from 'react';
-import { Locate, Plus, Minus } from 'lucide-react-native';
-import MapPoints from './MapPoints';
 import { Location as AppLocation } from '@/types/Location';
+import Mapbox, { Camera, LocationPuck, UserLocation } from '@rnmapbox/maps';
+import * as ExpoLocation from 'expo-location';
+import { Locate, Minus, Plus } from 'lucide-react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { StyleSheet, TouchableOpacity, useWindowDimensions, View } from 'react-native';
+import MapPoints from './MapPoints';
 
 const MAPBOX_PUBLIC_TOKEN = process.env.EXPO_PUBLIC_MAPBOX_PUBLIC_TOKEN;
 
@@ -23,9 +18,7 @@ const defaultLocation = {
 };
 
 export default function Map({ locations }: { locations: AppLocation[] }) {
-	const [userLocation, setUserLocation] = useState<[number, number] | null>(
-		null
-	);
+	const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
 	const [hasLocationPermission, setHasLocationPermission] = useState(false);
 	const [mapReady, setMapReady] = useState(false);
 	const cameraRef = useRef<Camera>(null);
@@ -38,13 +31,10 @@ export default function Map({ locations }: { locations: AppLocation[] }) {
 		let isMounted = true;
 		(async () => {
 			try {
-				const current =
-					await ExpoLocation.getForegroundPermissionsAsync();
+				const current = await ExpoLocation.getForegroundPermissionsAsync();
 				if (!current.granted && current.canAskAgain) {
-					const requested =
-						await ExpoLocation.requestForegroundPermissionsAsync();
-					if (isMounted)
-						setHasLocationPermission(!!requested.granted);
+					const requested = await ExpoLocation.requestForegroundPermissionsAsync();
+					if (isMounted) setHasLocationPermission(!!requested.granted);
 				} else {
 					if (isMounted) setHasLocationPermission(!!current.granted);
 				}
@@ -90,8 +80,8 @@ export default function Map({ locations }: { locations: AppLocation[] }) {
 	}, [mapReady, userLocation, centerOnUserLocation]);
 
 	return (
-		<View className="flex-1 justify-center items-center">
-			<View className="h-full w-full relative">
+		<View className="flex-1 items-center justify-center">
+			<View className="relative h-full w-full">
 				<Mapbox.MapView
 					style={[styles.map, { width, height }]}
 					styleURL="mapbox://styles/lazydebt/cmdqg5yfw00gp01qp5av9dmwt"
@@ -107,9 +97,7 @@ export default function Map({ locations }: { locations: AppLocation[] }) {
 						const z = e.properties.zoom ?? lastZoomRef.current;
 						lastZoomRef.current = z;
 						const shouldShow = z >= 14;
-						setShowNames((prev) =>
-							prev !== shouldShow ? shouldShow : prev
-						);
+						setShowNames((prev) => (prev !== shouldShow ? shouldShow : prev));
 					}}
 					gestureSettings={{
 						doubleTapToZoomInEnabled: true,
@@ -124,10 +112,7 @@ export default function Map({ locations }: { locations: AppLocation[] }) {
 					<Camera
 						ref={cameraRef}
 						defaultSettings={{
-							centerCoordinate: [
-								defaultLocation.longitude,
-								defaultLocation.latitude,
-							],
+							centerCoordinate: [defaultLocation.longitude, defaultLocation.latitude],
 							zoomLevel: 10,
 						}}
 						animationMode="flyTo"
@@ -163,29 +148,38 @@ export default function Map({ locations }: { locations: AppLocation[] }) {
 					)}
 				</Mapbox.MapView>
 
-				<View className="absolute flex-col bottom-5 right-5 bg-transparent gap-2">
+				<View className="absolute bottom-5 right-5 flex-col gap-2 bg-transparent">
 					<TouchableOpacity
-						className="w-10 h-10 rounded-xl justify-center items-center shadow-sm border-0 bg-white"
+						className="h-10 w-10 items-center justify-center rounded-xl border-0 bg-white shadow-sm"
 						onPress={zoomIn}
 						activeOpacity={0.5}
 					>
-						<Plus size={20} color="black" />
+						<Plus
+							size={20}
+							color="black"
+						/>
 					</TouchableOpacity>
 					<TouchableOpacity
-						className="w-10 h-10 rounded-xl justify-center items-center shadow-sm border-0 bg-white"
+						className="h-10 w-10 items-center justify-center rounded-xl border-0 bg-white shadow-sm"
 						onPress={zoomOut}
 						activeOpacity={0.5}
 					>
-						<Minus size={20} color="black" />
+						<Minus
+							size={20}
+							color="black"
+						/>
 					</TouchableOpacity>
 
 					{userLocation && (
 						<TouchableOpacity
-							className="w-10 h-10 rounded-xl justify-center items-center shadow-sm border-0 bg-white"
+							className="h-10 w-10 items-center justify-center rounded-xl border-0 bg-white shadow-sm"
 							onPress={centerOnUserLocation}
 							activeOpacity={0.5}
 						>
-							<Locate size={20} color="#ff2056" />
+							<Locate
+								size={20}
+								color="#ff2056"
+							/>
 						</TouchableOpacity>
 					)}
 				</View>

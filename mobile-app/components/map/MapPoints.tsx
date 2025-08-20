@@ -1,7 +1,7 @@
-import RestaurantModal from '../restaurant/RestaurantModal';
-import { useState } from 'react';
-import MapMarker from './MapMarker';
 import { Location } from '@/types/Location';
+import { useState } from 'react';
+import RestaurantModal from '../restaurant/RestaurantModal';
+import MapMarker from './MapMarker';
 
 export default function MapPoints({
 	locations,
@@ -29,10 +29,7 @@ export default function MapPoints({
 
 			{locations.map((location: Location, index: number) => {
 				const id = index;
-				const coord: [number, number] = [
-					location.longitude,
-					location.latitude,
-				];
+				const coord: [number, number] = [location.longitude, location.latitude];
 
 				return (
 					<MapMarker

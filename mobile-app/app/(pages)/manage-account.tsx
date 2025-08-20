@@ -1,15 +1,15 @@
-import { View, SafeAreaView, Pressable, Alert } from 'react-native';
-import { Text } from '@/components/ui/text';
-import { useRouter, Link } from 'expo-router';
-import { Separator } from '@/components/ui/separator';
+import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { useState, useEffect } from 'react';
+import { Separator } from '@/components/ui/separator';
+import { Text } from '@/components/ui/text';
 import useAuth from '@/hooks/useAuth';
 import { isValidEmail } from '@/lib/utils';
 import { updateEmail } from '@/services/auth';
-import { Button } from '@/components/ui/button';
-import { ChevronRight } from 'lucide-react-native';
 import { useMutation } from '@tanstack/react-query';
+import { Link, useRouter } from 'expo-router';
+import { ChevronRight } from 'lucide-react-native';
+import { useEffect, useState } from 'react';
+import { Alert, Pressable, SafeAreaView, View } from 'react-native';
 
 export default function ManageAccount() {
 	const router = useRouter();
@@ -35,25 +35,21 @@ export default function ManageAccount() {
 	const validCheck = isValidEmail(email as string) && email !== oldEmail;
 
 	return (
-		<SafeAreaView className="flex flex-col flex-1 bg-white">
-			<View className="flex flex-col flex-1 justify-between">
-				<View className="flex flex-col flex-1">
-					<View className="flex flex-col ml-5 mt-5 mb-2 gap-4">
+		<SafeAreaView className="flex flex-1 flex-col bg-white">
+			<View className="flex flex-1 flex-col justify-between">
+				<View className="flex flex-1 flex-col">
+					<View className="mb-2 ml-5 mt-5 flex flex-col gap-4">
 						<Pressable onPress={() => router.back()}>
-							<Text className="text-gray-500 font-bold text-sm">
-								BACK
-							</Text>
+							<Text className="text-sm font-bold text-gray-500">BACK</Text>
 						</Pressable>
-						<Text className="text-4xl text-[#ff2056] font-playfair-semibold mt-3 mb-4">
+						<Text className="mb-4 mt-3 font-playfair-semibold text-4xl text-[#ff2056]">
 							Manage Account
 						</Text>
-						<Text className="font-bold text-gray-800">
-							CONTACT INFO
-						</Text>
+						<Text className="font-bold text-gray-800">CONTACT INFO</Text>
 					</View>
 					<Separator className="my-1 bg-gray-300" />
-					<View className="flex flex-col gap-2 mx-5 mt-6">
-						<Text className="text-xl font-semibold text-black font-playfair">
+					<View className="mx-5 mt-6 flex flex-col gap-2">
+						<Text className="font-playfair text-xl font-semibold text-black">
 							EMAIL
 						</Text>
 						<Input
@@ -63,38 +59,46 @@ export default function ManageAccount() {
 							autoCapitalize="none"
 							autoComplete="email"
 							keyboardType="email-address"
-							className="bg-white border-0 text-black min-h-[60px] justify-center border-b border-gray-300"
+							className="min-h-[60px] justify-center border-0 border-b border-gray-300 bg-white text-black"
 						/>
 						<Button
-							className="w-full bg-[#ff2056] rounded-xl mt-10 items-center justify-center"
+							className="mt-10 w-full items-center justify-center rounded-xl bg-[#ff2056]"
 							size="lg"
 							onPress={() => {
 								updateEmailMutation(email);
 							}}
 							disabled={!validCheck || isPending}
 						>
-							<Text className="font-semibold text-2xl text-white font-poppins">
+							<Text className="font-poppins text-2xl font-semibold text-white">
 								{isPending ? 'SAVING...' : 'SAVE CHANGES'}
 							</Text>
 						</Button>
 					</View>
 				</View>
 				<View className="flex flex-col">
-					<Link href="/change-password" asChild>
-						<Pressable className="flex flex-row justify-between items-center border-t p-5 border-gray-300">
-							<Text className="text-black text-lg">
-								Change Password
-							</Text>
-							<ChevronRight size={24} color="black" />
+					<Link
+						href="/change-password"
+						asChild
+					>
+						<Pressable className="flex flex-row items-center justify-between border-t border-gray-300 p-5">
+							<Text className="text-lg text-black">Change Password</Text>
+							<ChevronRight
+								size={24}
+								color="black"
+							/>
 						</Pressable>
 					</Link>
 					<Separator className="bg-gray-300" />
-					<Link href="/delete-account" asChild>
-						<Pressable className="flex flex-row justify-between items-center mb-4 border-b p-5 border-gray-300">
-							<Text className="text-black text-lg">
-								Delete Account
-							</Text>
-							<ChevronRight size={24} color="black" />
+					<Link
+						href="/delete-account"
+						asChild
+					>
+						<Pressable className="mb-4 flex flex-row items-center justify-between border-b border-gray-300 p-5">
+							<Text className="text-lg text-black">Delete Account</Text>
+							<ChevronRight
+								size={24}
+								color="black"
+							/>
 						</Pressable>
 					</Link>
 				</View>

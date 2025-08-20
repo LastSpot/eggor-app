@@ -1,9 +1,9 @@
-import { Text } from 'react-native';
 import { Button } from '@/components/ui/button';
-import { getPlaidLinkToken, checkLinkSession } from '@/services/plaid';
-import { useMutation } from '@tanstack/react-query';
-import { LinkSuccess, create, open } from 'react-native-plaid-link-sdk';
 import { devEnv } from '@/lib/utils';
+import { checkLinkSession, getPlaidLinkToken } from '@/services/plaid';
+import { useMutation } from '@tanstack/react-query';
+import { Text } from 'react-native';
+import { LinkSuccess, create, open } from 'react-native-plaid-link-sdk';
 
 export default function AddBankButton({
 	onSuccess,
@@ -43,13 +43,11 @@ export default function AddBankButton({
 	return (
 		<Button
 			onPress={handleClick}
-			className="mt-10 bg-[#ff2056] rounded-3xl mb-10 p-2 mx-5 min-h-[50px]"
+			className="mx-5 mb-10 mt-10 min-h-[50px] rounded-3xl bg-[#ff2056] p-2"
 			disabled={isPending || loading}
 		>
-			<Text className="text-white text-xl font-poppins-medium text-center">
-				{isPending || loading
-					? 'Connecting to bank...'
-					: 'Add bank account'}
+			<Text className="text-center font-poppins-medium text-xl text-white">
+				{isPending || loading ? 'Connecting to bank...' : 'Add bank account'}
 			</Text>
 		</Button>
 	);

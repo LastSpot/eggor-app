@@ -1,11 +1,11 @@
-import { View, Text, SafeAreaView, ScrollView } from 'react-native';
-import { useContext } from 'react';
 import { AuthFormContext } from '@/context/AuthFormProvider';
-import { ChevronLeft } from 'lucide-react-native';
-import { Button } from '~/components/ui/button';
-import { Link } from 'expo-router';
-import { Input } from '~/components/ui/input';
 import { isValidEmail } from '@/lib/utils';
+import { Link } from 'expo-router';
+import { ChevronLeft } from 'lucide-react-native';
+import { useContext } from 'react';
+import { SafeAreaView, ScrollView, Text, View } from 'react-native';
+import { Button } from '~/components/ui/button';
+import { Input } from '~/components/ui/input';
 
 export default function EmailRegister() {
 	const { formData, updateFormData } = useContext(AuthFormContext);
@@ -16,83 +16,84 @@ export default function EmailRegister() {
 		isValidEmail(formData.email);
 
 	return (
-		<SafeAreaView className="flex flex-col flex-1 bg-white">
+		<SafeAreaView className="flex flex-1 flex-col bg-white">
 			<ScrollView
 				contentContainerStyle={{ flexGrow: 1 }}
 				keyboardShouldPersistTaps="handled"
 				keyboardDismissMode="on-drag"
 			>
-				<View className="flex flex-col items-start gap-8 mb-5">
+				<View className="mb-5 flex flex-col items-start gap-8">
 					<Button
 						variant="ghost"
 						size="icon"
 						className="active:bg-transparent"
 					>
 						<Link href="/">
-							<ChevronLeft size={20} color="#ff2056" />
+							<ChevronLeft
+								size={20}
+								color="#ff2056"
+							/>
 						</Link>
 					</Button>
 					<View className="flex flex-col">
-						<Text className="text-6xl text-[#ff2056] ml-5 font-playfair-semibold">
+						<Text className="ml-5 font-playfair-semibold text-6xl text-[#ff2056]">
 							Let&apos;s get started!
 						</Text>
 					</View>
 				</View>
 
-				<View className="gap-12 m-4 mb-10">
+				<View className="m-4 mb-10 gap-12">
 					<View className="gap-4">
-						<Text className="text-lg font-poppins text-gray-500">
+						<Text className="font-poppins text-lg text-gray-500">
 							What&apos;s your name?
 						</Text>
 						<Input
 							placeholder="Name"
 							value={formData.name}
-							onChangeText={(text) =>
-								updateFormData('name', text)
-							}
+							onChangeText={(text) => updateFormData('name', text)}
 							autoCapitalize="none"
 							autoComplete="name"
 							keyboardType="default"
-							className="bg-white border-0 shadow-sm rounded-md text-black p-6 min-h-[70px]"
+							className="min-h-[70px] rounded-md border-0 bg-white p-6 text-black shadow-sm"
 						/>
 					</View>
 					<View className="gap-4">
-						<Text className="text-lg font-poppins text-gray-500">
+						<Text className="font-poppins text-lg text-gray-500">
 							Your email please.
 						</Text>
 						<Input
 							placeholder="Email"
 							value={formData.email}
-							onChangeText={(text) =>
-								updateFormData('email', text)
-							}
+							onChangeText={(text) => updateFormData('email', text)}
 							autoCapitalize="none"
 							autoComplete="email"
 							keyboardType="email-address"
-							className="bg-white border-0 shadow-sm rounded-md text-black p-6 min-h-[70px]"
+							className="min-h-[70px] rounded-md border-0 bg-white p-6 text-black shadow-sm"
 						/>
 					</View>
 				</View>
 
-				<View className="flex flex-col items-center justify-center mt-10">
-					<Link href="/pass-register" asChild>
+				<View className="mt-10 flex flex-col items-center justify-center">
+					<Link
+						href="/pass-register"
+						asChild
+					>
 						<Button
 							size="lg"
-							className="w-[350px] mb-10 bg-[#ff2056] rounded-lg items-center justify-center"
+							className="mb-10 w-[350px] items-center justify-center rounded-lg bg-[#ff2056]"
 							disabled={!isFormValid}
 						>
-							<Text className="text-white font-poppins text-xl">
-								NEXT
-							</Text>
+							<Text className="font-poppins text-xl text-white">NEXT</Text>
 						</Button>
 					</Link>
 
 					<View className="flex-row items-center justify-center gap-1">
-						<Text className="text-gray-500">
-							Already have an account?{' '}
-						</Text>
-						<Link href="/login" asChild>
-							<Text className="text-lg font-playfair-semibold text-gray-800">
+						<Text className="text-gray-500">Already have an account? </Text>
+						<Link
+							href="/login"
+							asChild
+						>
+							<Text className="font-playfair-semibold text-lg text-gray-800">
 								Log in
 							</Text>
 						</Link>

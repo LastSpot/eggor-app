@@ -1,13 +1,10 @@
-import { withLayoutContext } from 'expo-router';
 import type {
 	MaterialTopTabNavigationEventMap,
 	MaterialTopTabNavigationOptions,
 } from '@react-navigation/material-top-tabs';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
-import {
-	type ParamListBase,
-	type TabNavigationState,
-} from '@react-navigation/native';
+import { type ParamListBase, type TabNavigationState } from '@react-navigation/native';
+import { withLayoutContext } from 'expo-router';
 
 const { Navigator } = createMaterialTopTabNavigator();
 

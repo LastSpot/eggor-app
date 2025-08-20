@@ -1,19 +1,12 @@
-import { useState } from 'react';
-import {
-	SafeAreaView,
-	View,
-	Text,
-	ScrollView,
-	KeyboardAvoidingView,
-	Platform,
-} from 'react-native';
+import { isValidEmail } from '@/lib/utils';
+import { forgotPassword } from '@/services/auth';
+import { useMutation } from '@tanstack/react-query';
 import { Link, useRouter } from 'expo-router';
+import { ChevronLeft } from 'lucide-react-native';
+import { useState } from 'react';
+import { KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, Text, View } from 'react-native';
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
-import { ChevronLeft } from 'lucide-react-native';
-import { forgotPassword } from '@/services/auth';
-import { isValidEmail } from '@/lib/utils';
-import { useMutation } from '@tanstack/react-query';
 
 export default function ForgotPassword() {
 	const [email, setEmail] = useState('');
@@ -42,13 +35,12 @@ export default function ForgotPassword() {
 
 	if (isSuccess) {
 		return (
-			<SafeAreaView className="flex flex-col flex-1 gap-10 bg-white">
-				<Text className="text-6xl text-[#ff0256] ml-5 font-playfair-semibold mt-10">
+			<SafeAreaView className="flex flex-1 flex-col gap-10 bg-white">
+				<Text className="ml-5 mt-10 font-playfair-semibold text-6xl text-[#ff0256]">
 					Reset Password Sent
 				</Text>
-				<Text className="text-xl text-black ml-5 font-playfair-semibold">
-					Please check your email for a reset link. Redirecting to
-					login in 3 seconds...
+				<Text className="ml-5 font-playfair-semibold text-xl text-black">
+					Please check your email for a reset link. Redirecting to login in 3 seconds...
 				</Text>
 			</SafeAreaView>
 		);
@@ -56,11 +48,11 @@ export default function ForgotPassword() {
 
 	if (isError) {
 		return (
-			<SafeAreaView className="flex flex-col flex-1 gap-10 bg-white">
-				<Text className="text-6xl text-[#ff0256] ml-5 font-playfair-semibold mt-10">
+			<SafeAreaView className="flex flex-1 flex-col gap-10 bg-white">
+				<Text className="ml-5 mt-10 font-playfair-semibold text-6xl text-[#ff0256]">
 					Failed to reset password
 				</Text>
-				<Text className="text-xl text-black ml-5 font-playfair-semibold">
+				<Text className="ml-5 font-playfair-semibold text-xl text-black">
 					Please try again later or contact support.
 				</Text>
 			</SafeAreaView>
@@ -79,23 +71,29 @@ export default function ForgotPassword() {
 					keyboardDismissMode="on-drag"
 				>
 					<View className="flex flex-col items-start gap-8">
-						<Link href="/login" asChild>
+						<Link
+							href="/login"
+							asChild
+						>
 							<Button
 								variant="ghost"
 								size="icon"
 								className="active:bg-transparent"
 							>
-								<ChevronLeft size={20} color="#ff0256" />
+								<ChevronLeft
+									size={20}
+									color="#ff0256"
+								/>
 							</Button>
 						</Link>
-						<Text className="text-6xl text-[#ff0256] ml-5 font-playfair-semibold">
+						<Text className="ml-5 font-playfair-semibold text-6xl text-[#ff0256]">
 							Let&apos;s get you back in!
 						</Text>
 					</View>
 
-					<View className="flex gap-12 mx-5">
+					<View className="mx-5 flex gap-12">
 						<View className="flex flex-col gap-4">
-							<Text className="text-xl font-semibold text-black font-playfair">
+							<Text className="font-playfair text-xl font-semibold text-black">
 								Enter your email
 							</Text>
 							<Input
@@ -105,22 +103,20 @@ export default function ForgotPassword() {
 								autoCapitalize="none"
 								autoComplete="email"
 								keyboardType="email-address"
-								className="bg-white border-0 shadow-sm rounded-md text-black p-6 min-h-[70px]"
+								className="min-h-[70px] rounded-md border-0 bg-white p-6 text-black shadow-sm"
 							/>
 						</View>
 					</View>
 
-					<View className="flex gap-4 items-center mt-12">
+					<View className="mt-12 flex items-center gap-4">
 						<Button
-							className="w-[80%] mx-4 bg-[#ff0256] rounded-xl"
+							className="mx-4 w-[80%] rounded-xl bg-[#ff0256]"
 							size="lg"
 							onPress={() => forgotPasswordMutation()}
 							disabled={!isFormValid || isPending}
 						>
-							<Text className="font-semibold text-2xl text-white font-poppins">
-								{isPending
-									? 'INVESTIGATING...'
-									: 'RESET PASSWORD'}
+							<Text className="font-poppins text-2xl font-semibold text-white">
+								{isPending ? 'INVESTIGATING...' : 'RESET PASSWORD'}
 							</Text>
 						</Button>
 					</View>

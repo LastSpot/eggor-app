@@ -1,14 +1,15 @@
+import { Text } from '@/components/ui/text';
 import { EggFried } from 'lucide-react-native';
 import { View } from 'react-native';
-import { Text } from '@/components/ui/text';
 
 export default function ImageError() {
 	return (
-		<View className="w-full h-full items-center justify-center bg-gray-50 rounded-md">
-			<EggFried size={32} color="gray" />
-			<Text className="text-black mt-1 text-xs font-poppins">
-				Image not found
-			</Text>
+		<View className="h-full w-full items-center justify-center rounded-md bg-gray-50">
+			<EggFried
+				size={32}
+				color="gray"
+			/>
+			<Text className="mt-1 font-poppins text-xs text-black">Image not found</Text>
 		</View>
 	);
 }

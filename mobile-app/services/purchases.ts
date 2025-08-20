@@ -1,5 +1,3 @@
-import { supabase } from '@/lib/supabase';
-
 export const getPurchases = async () => {
 	// const { data, error } = await supabase
 	// 	.from('purchases')

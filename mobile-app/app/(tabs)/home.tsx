@@ -1,16 +1,16 @@
-import {
-	View,
-	SafeAreaView,
-	RefreshControl,
-	ScrollView,
-	TouchableWithoutFeedback,
-	Keyboard,
-} from 'react-native';
-import { useQuery } from '@tanstack/react-query';
 import SearchBar from '@/components/home/SearchBar';
 import NearbyRestaurants from '@/components/restaurant/NearbyRestaurants';
 import { getNearbyLocations } from '@/services/locations';
+import { useQuery } from '@tanstack/react-query';
 import { useCallback } from 'react';
+import {
+	Keyboard,
+	RefreshControl,
+	SafeAreaView,
+	ScrollView,
+	TouchableWithoutFeedback,
+	View,
+} from 'react-native';
 
 export default function Home() {
 	const {
@@ -30,8 +30,11 @@ export default function Home() {
 	}, [refetch]);
 
 	return (
-		<TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
-			<SafeAreaView className="flex flex-col flex-1 bg-white">
+		<TouchableWithoutFeedback
+			onPress={Keyboard.dismiss}
+			accessible={false}
+		>
+			<SafeAreaView className="flex flex-1 flex-col bg-white">
 				<ScrollView
 					refreshControl={
 						<RefreshControl

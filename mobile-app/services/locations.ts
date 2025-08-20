@@ -1,6 +1,6 @@
 import { supabase } from '@/lib/supabase';
-import * as Location from 'expo-location';
 import type { Location as AppLocation, ImageRef } from '@/types/Location';
+import * as Location from 'expo-location';
 
 async function getUserLocation() {
 	const { status } = await Location.requestForegroundPermissionsAsync();
@@ -27,9 +27,7 @@ async function getUserLocation() {
 	}
 }
 
-export async function getNearbyLocations(
-	categories: string[]
-): Promise<AppLocation[]> {
+export async function getNearbyLocations(categories: string[]): Promise<AppLocation[]> {
 	const { latitude, longitude } = await getUserLocation();
 
 	if (!latitude || !longitude) {
@@ -68,24 +66,20 @@ export async function searchLocations(query: string): Promise<AppLocation[]> {
 
 export async function getLocationImages(
 	food_images: ImageRef[],
-	atmosphere_images: ImageRef[]
+	atmosphere_images: ImageRef[],
 ): Promise<{ food_urls: string[]; atmosphere_urls: string[] }> {
 	const food_images_urls = await Promise.all(
 		food_images.map(async (image) => {
-			const { data } = supabase.storage
-				.from('food-images')
-				.getPublicUrl(image.path);
+			const { data } = supabase.storage.from('food-images').getPublicUrl(image.path);
 			return data.publicUrl;
-		})
+		}),
 	);
 
 	const atmosphere_images_urls = await Promise.all(
 		atmosphere_images.map(async (image) => {
-			const { data } = supabase.storage
-				.from('atmosphere-images')
-				.getPublicUrl(image.path);
+			const { data } = supabase.storage.from('atmosphere-images').getPublicUrl(image.path);
 			return data.publicUrl;
-		})
+		}),
 	);
 
 	return {

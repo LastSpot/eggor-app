@@ -1,5 +1,5 @@
-import { Stack } from 'expo-router';
 import { AuthFormProvider } from '@/context/AuthFormProvider';
+import { Stack } from 'expo-router';
 
 export default function RegisterLayout() {
 	return (

@@ -1,13 +1,13 @@
-import { ScrollView, View, RefreshControl, SafeAreaView } from 'react-native';
-import { getPlaidAccounts } from '@/services/plaid';
-import { useQuery } from '@tanstack/react-query';
-import BankCollapse from '@/components/wallet/BankCollapse';
+import { Separator } from '@/components/ui/separator';
 import { Text } from '@/components/ui/text';
 import AddBankButton from '@/components/wallet/AddBankButton';
-import { SearchX, Landmark, EggFried } from 'lucide-react-native';
+import BankCollapse from '@/components/wallet/BankCollapse';
 import { getBalance } from '@/services/balance';
-import { Separator } from '@/components/ui/separator';
+import { getPlaidAccounts } from '@/services/plaid';
 import { PlaidItem } from '@/types/Plaid';
+import { useQuery } from '@tanstack/react-query';
+import { EggFried, Landmark, SearchX } from 'lucide-react-native';
+import { RefreshControl, SafeAreaView, ScrollView, View } from 'react-native';
 
 export default function Wallet() {
 	const {
@@ -18,10 +18,7 @@ export default function Wallet() {
 	} = useQuery({
 		queryKey: ['walletData'],
 		queryFn: async () => {
-			const [accounts, balance] = await Promise.all([
-				getPlaidAccounts(),
-				getBalance(),
-			]);
+			const [accounts, balance] = await Promise.all([getPlaidAccounts(), getBalance()]);
 			return { accounts, balance };
 		},
 	});
@@ -29,7 +26,7 @@ export default function Wallet() {
 	return (
 		<SafeAreaView className="flex-1 bg-white">
 			<ScrollView
-				className="flex flex-col flex-1 bg-white p-2"
+				className="flex flex-1 flex-col bg-white p-2"
 				refreshControl={
 					<RefreshControl
 						refreshing={isFetching}
@@ -40,67 +37,72 @@ export default function Wallet() {
 					/>
 				}
 			>
-				<View className="flex flex-col gap-4 border-0 bg-[#ff2056] shadow-sm flex-1 mx-5 rounded-2xl p-6 pb-10">
-					<Text className="text-4xl font-playfair-semibold text-white">
+				<View className="mx-5 flex flex-1 flex-col gap-4 rounded-2xl border-0 bg-[#ff2056] p-6 pb-10 shadow-sm">
+					<Text className="font-playfair-semibold text-4xl text-white">
 						Rewards Balance
 					</Text>
 					<Text className="text-4xl text-white">
-						{isFetching
-							? '$0'
-							: walletData
-							? `$${walletData?.balance}`
-							: '$0'}
+						{isFetching ? '$0' : walletData ? `$${walletData?.balance}` : '$0'}
 					</Text>
 				</View>
-				<View className="flex flex-col mt-5 mb-5 gap-4 px-2">
+				<View className="mb-5 mt-5 flex flex-col gap-4 px-2">
 					{isError ? (
-						<View className="flex items-center justify-center py-10 px-8 gap-4">
-							<SearchX size={48} color="#9ca3af" />
-							<Text className="text-2xl font-playfair-semibold text-gray-500 text-center">
+						<View className="flex items-center justify-center gap-4 px-8 py-10">
+							<SearchX
+								size={48}
+								color="#9ca3af"
+							/>
+							<Text className="text-center font-playfair-semibold text-2xl text-gray-500">
 								Error Fetching Your Bank Accounts
 							</Text>
-							<Text className="text-base text-gray-400 text-center">
-								There seems to be an error fetching your
-								accounts. Please check back later!
+							<Text className="text-center text-base text-gray-400">
+								There seems to be an error fetching your accounts. Please check back
+								later!
 							</Text>
 						</View>
 					) : isFetching ? (
-						<View className="flex items-center justify-center py-10 px-8 gap-4">
-							<EggFried size={48} color="#9ca3af" />
-							<Text className="text-2xl font-playfair-semibold text-gray-500 text-center">
+						<View className="flex items-center justify-center gap-4 px-8 py-10">
+							<EggFried
+								size={48}
+								color="#9ca3af"
+							/>
+							<Text className="text-center font-playfair-semibold text-2xl text-gray-500">
 								Getting your accounts...
 							</Text>
 						</View>
 					) : walletData && walletData?.accounts?.length > 0 ? (
-						walletData?.accounts.map(
-							(account: PlaidItem, index: number) => (
-								<BankCollapse
-									key={`${account.institution_id}-${index}`}
-									item={account}
-									loading={isFetching}
-									onSuccess={refetch}
-								/>
-							)
-						)
+						walletData?.accounts.map((account: PlaidItem, index: number) => (
+							<BankCollapse
+								key={`${account.institution_id}-${index}`}
+								item={account}
+								loading={isFetching}
+								onSuccess={refetch}
+							/>
+						))
 					) : (
-						<View className="flex items-center justify-center py-10 px-8 gap-4 mt-10">
-							<Landmark size={48} color="#ff2056" />
-							<Text className="text-2xl font-playfair-semibold text-gray-500 text-center">
+						<View className="mt-10 flex items-center justify-center gap-4 px-8 py-10">
+							<Landmark
+								size={48}
+								color="#ff2056"
+							/>
+							<Text className="text-center font-playfair-semibold text-2xl text-gray-500">
 								Add a bank account to get started
 							</Text>
 						</View>
 					)}
 				</View>
 				<Separator className="my-2" />
-				<Text className="text-gray-500 text-center">
-					Remember, you can add more bank accounts with existing
-					linked bank institutions by modifying them above!
+				<Text className="text-center text-gray-500">
+					Remember, you can add more bank accounts with existing linked bank institutions
+					by modifying them above!
 				</Text>
 				<Separator className="my-2" />
-				<AddBankButton loading={isFetching} onSuccess={refetch} />
-				<Text className="text-gray-500 text-center">
-					Note: always select all the accounts you want to connect
-					regardless of session.
+				<AddBankButton
+					loading={isFetching}
+					onSuccess={refetch}
+				/>
+				<Text className="text-center text-gray-500">
+					Note: always select all the accounts you want to connect regardless of session.
 				</Text>
 			</ScrollView>
 		</SafeAreaView>

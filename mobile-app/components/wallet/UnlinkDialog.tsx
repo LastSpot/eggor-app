@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import {
 	Dialog,
 	DialogClose,
@@ -8,11 +9,10 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
+import { devEnv } from '@/lib/utils';
 import { unlinkBank } from '@/services/plaid';
 import { Link2Off } from 'lucide-react-native';
 import { Text } from 'react-native';
-import { devEnv } from '@/lib/utils';
 
 export default function UnlinkDialog({
 	institution_id,
@@ -37,7 +37,11 @@ export default function UnlinkDialog({
 	return (
 		<Dialog>
 			<DialogTrigger asChild>
-				<Button variant="link" size="icon" disabled={loading}>
+				<Button
+					variant="link"
+					size="icon"
+					disabled={loading}
+				>
 					<Link2Off color="#ff2056" />
 				</Button>
 			</DialogTrigger>
@@ -48,10 +52,9 @@ export default function UnlinkDialog({
 					</DialogTitle>
 				</DialogHeader>
 				<DialogDescription>
-					This action cannot be undone. This will remove this bank and
-					all of its associated accounts. Furthermore, you will no
-					longer receive any rewards using payment methods linked to
-					this bank.
+					This action cannot be undone. This will remove this bank and all of its
+					associated accounts. Furthermore, you will no longer receive any rewards using
+					payment methods linked to this bank.
 				</DialogDescription>
 				<DialogFooter>
 					<DialogClose asChild>
@@ -59,9 +62,7 @@ export default function UnlinkDialog({
 							variant="outline"
 							className="bg-white text-black active:bg-white active:text-black"
 						>
-							<Text className="text-lg font-poppins-medium">
-								Cancel
-							</Text>
+							<Text className="font-poppins-medium text-lg">Cancel</Text>
 						</Button>
 					</DialogClose>
 					<DialogClose asChild>
@@ -70,7 +71,7 @@ export default function UnlinkDialog({
 							className="bg-[#FF2056] active:bg-[#FF2056]"
 							disabled={loading}
 						>
-							<Text className="text-white text-lg font-poppins-medium">
+							<Text className="font-poppins-medium text-lg text-white">
 								{loading ? 'Unlinking...' : 'Unlink'}
 							</Text>
 						</Button>
