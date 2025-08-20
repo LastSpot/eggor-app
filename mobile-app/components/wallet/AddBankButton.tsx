@@ -43,10 +43,10 @@ export default function AddBankButton({
 	return (
 		<Button
 			onPress={handleClick}
-			className="mx-5 mb-10 mt-10 min-h-[50px] rounded-3xl bg-[#ff2056] p-2"
+			className='mx-5 mb-10 mt-10 min-h-[50px] rounded-3xl bg-[#ff2056] p-2'
 			disabled={isPending || loading}
 		>
-			<Text className="text-center font-poppins-medium text-xl text-white">
+			<Text className='text-center font-poppins-medium text-xl text-white'>
 				{isPending || loading ? 'Connecting to bank...' : 'Add bank account'}
 			</Text>
 		</Button>

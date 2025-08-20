@@ -1,7 +1,7 @@
 {
 	"semi": true,
 	"singleQuote": true,
-	"jsxSingleQuote": false,
+	"jsxSingleQuote": true,
 	"trailingComma": "all",
 	"printWidth": 100,
 	"tabWidth": 4,
@@ -13,8 +13,5 @@
 	"singleAttributePerLine": true,
 	"quoteProps": "as-needed",
 	"proseWrap": "preserve",
-	"plugins": [
-		"prettier-plugin-organize-imports",
-		"prettier-plugin-tailwindcss"
-	]
+	"plugins": ["prettier-plugin-organize-imports", "prettier-plugin-tailwindcss"]
 }

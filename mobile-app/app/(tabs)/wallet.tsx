@@ -24,49 +24,49 @@ export default function Wallet() {
 	});
 
 	return (
-		<SafeAreaView className="flex-1 bg-white">
+		<SafeAreaView className='flex-1 bg-white'>
 			<ScrollView
-				className="flex flex-1 flex-col bg-white p-2"
+				className='flex flex-1 flex-col bg-white p-2'
 				refreshControl={
 					<RefreshControl
 						refreshing={isFetching}
 						onRefresh={refetch}
-						tintColor="#ff2056" // iOS loading wheel color - rose
+						tintColor='#ff2056' // iOS loading wheel color - rose
 						colors={['#ff2056', '#e01c4a']} // Android loading wheel colors - rose shades
-						progressBackgroundColor="#ff2056" // Android background - light rose
+						progressBackgroundColor='#ff2056' // Android background - light rose
 					/>
 				}
 			>
-				<View className="mx-5 flex flex-1 flex-col gap-4 rounded-2xl border-0 bg-[#ff2056] p-6 pb-10 shadow-sm">
-					<Text className="font-playfair-semibold text-4xl text-white">
+				<View className='mx-5 flex flex-1 flex-col gap-4 rounded-2xl border-0 bg-[#ff2056] p-6 pb-10 shadow-sm'>
+					<Text className='font-playfair-semibold text-4xl text-white'>
 						Rewards Balance
 					</Text>
-					<Text className="text-4xl text-white">
+					<Text className='text-4xl text-white'>
 						{isFetching ? '$0' : walletData ? `$${walletData?.balance}` : '$0'}
 					</Text>
 				</View>
-				<View className="mb-5 mt-5 flex flex-col gap-4 px-2">
+				<View className='mb-5 mt-5 flex flex-col gap-4 px-2'>
 					{isError ? (
-						<View className="flex items-center justify-center gap-4 px-8 py-10">
+						<View className='flex items-center justify-center gap-4 px-8 py-10'>
 							<SearchX
 								size={48}
-								color="#9ca3af"
+								color='#9ca3af'
 							/>
-							<Text className="text-center font-playfair-semibold text-2xl text-gray-500">
+							<Text className='text-center font-playfair-semibold text-2xl text-gray-500'>
 								Error Fetching Your Bank Accounts
 							</Text>
-							<Text className="text-center text-base text-gray-400">
+							<Text className='text-center text-base text-gray-400'>
 								There seems to be an error fetching your accounts. Please check back
 								later!
 							</Text>
 						</View>
 					) : isFetching ? (
-						<View className="flex items-center justify-center gap-4 px-8 py-10">
+						<View className='flex items-center justify-center gap-4 px-8 py-10'>
 							<EggFried
 								size={48}
-								color="#9ca3af"
+								color='#9ca3af'
 							/>
-							<Text className="text-center font-playfair-semibold text-2xl text-gray-500">
+							<Text className='text-center font-playfair-semibold text-2xl text-gray-500'>
 								Getting your accounts...
 							</Text>
 						</View>
@@ -80,28 +80,28 @@ export default function Wallet() {
 							/>
 						))
 					) : (
-						<View className="mt-10 flex items-center justify-center gap-4 px-8 py-10">
+						<View className='mt-10 flex items-center justify-center gap-4 px-8 py-10'>
 							<Landmark
 								size={48}
-								color="#ff2056"
+								color='#ff2056'
 							/>
-							<Text className="text-center font-playfair-semibold text-2xl text-gray-500">
+							<Text className='text-center font-playfair-semibold text-2xl text-gray-500'>
 								Add a bank account to get started
 							</Text>
 						</View>
 					)}
 				</View>
-				<Separator className="my-2" />
-				<Text className="text-center text-gray-500">
+				<Separator className='my-2' />
+				<Text className='text-center text-gray-500'>
 					Remember, you can add more bank accounts with existing linked bank institutions
 					by modifying them above!
 				</Text>
-				<Separator className="my-2" />
+				<Separator className='my-2' />
 				<AddBankButton
 					loading={isFetching}
 					onSuccess={refetch}
 				/>
-				<Text className="text-center text-gray-500">
+				<Text className='text-center text-gray-500'>
 					Note: always select all the accounts you want to connect regardless of session.
 				</Text>
 			</ScrollView>

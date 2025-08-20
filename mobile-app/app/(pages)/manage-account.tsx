@@ -35,69 +35,69 @@ export default function ManageAccount() {
 	const validCheck = isValidEmail(email as string) && email !== oldEmail;
 
 	return (
-		<SafeAreaView className="flex flex-1 flex-col bg-white">
-			<View className="flex flex-1 flex-col justify-between">
-				<View className="flex flex-1 flex-col">
-					<View className="mb-2 ml-5 mt-5 flex flex-col gap-4">
+		<SafeAreaView className='flex flex-1 flex-col bg-white'>
+			<View className='flex flex-1 flex-col justify-between'>
+				<View className='flex flex-1 flex-col'>
+					<View className='mb-2 ml-5 mt-5 flex flex-col gap-4'>
 						<Pressable onPress={() => router.back()}>
-							<Text className="text-sm font-bold text-gray-500">BACK</Text>
+							<Text className='text-sm font-bold text-gray-500'>BACK</Text>
 						</Pressable>
-						<Text className="mb-4 mt-3 font-playfair-semibold text-4xl text-[#ff2056]">
+						<Text className='mb-4 mt-3 font-playfair-semibold text-4xl text-[#ff2056]'>
 							Manage Account
 						</Text>
-						<Text className="font-bold text-gray-800">CONTACT INFO</Text>
+						<Text className='font-bold text-gray-800'>CONTACT INFO</Text>
 					</View>
-					<Separator className="my-1 bg-gray-300" />
-					<View className="mx-5 mt-6 flex flex-col gap-2">
-						<Text className="font-playfair text-xl font-semibold text-black">
+					<Separator className='my-1 bg-gray-300' />
+					<View className='mx-5 mt-6 flex flex-col gap-2'>
+						<Text className='font-playfair text-xl font-semibold text-black'>
 							EMAIL
 						</Text>
 						<Input
-							placeholder="Email"
+							placeholder='Email'
 							value={email}
 							onChangeText={setEmail}
-							autoCapitalize="none"
-							autoComplete="email"
-							keyboardType="email-address"
-							className="min-h-[60px] justify-center border-0 border-b border-gray-300 bg-white text-black"
+							autoCapitalize='none'
+							autoComplete='email'
+							keyboardType='email-address'
+							className='min-h-[60px] justify-center border-0 border-b border-gray-300 bg-white text-black'
 						/>
 						<Button
-							className="mt-10 w-full items-center justify-center rounded-xl bg-[#ff2056]"
-							size="lg"
+							className='mt-10 w-full items-center justify-center rounded-xl bg-[#ff2056]'
+							size='lg'
 							onPress={() => {
 								updateEmailMutation(email);
 							}}
 							disabled={!validCheck || isPending}
 						>
-							<Text className="font-poppins text-2xl font-semibold text-white">
+							<Text className='font-poppins text-2xl font-semibold text-white'>
 								{isPending ? 'SAVING...' : 'SAVE CHANGES'}
 							</Text>
 						</Button>
 					</View>
 				</View>
-				<View className="flex flex-col">
+				<View className='flex flex-col'>
 					<Link
-						href="/change-password"
+						href='/change-password'
 						asChild
 					>
-						<Pressable className="flex flex-row items-center justify-between border-t border-gray-300 p-5">
-							<Text className="text-lg text-black">Change Password</Text>
+						<Pressable className='flex flex-row items-center justify-between border-t border-gray-300 p-5'>
+							<Text className='text-lg text-black'>Change Password</Text>
 							<ChevronRight
 								size={24}
-								color="black"
+								color='black'
 							/>
 						</Pressable>
 					</Link>
-					<Separator className="bg-gray-300" />
+					<Separator className='bg-gray-300' />
 					<Link
-						href="/delete-account"
+						href='/delete-account'
 						asChild
 					>
-						<Pressable className="mb-4 flex flex-row items-center justify-between border-b border-gray-300 p-5">
-							<Text className="text-lg text-black">Delete Account</Text>
+						<Pressable className='mb-4 flex flex-row items-center justify-between border-b border-gray-300 p-5'>
+							<Text className='text-lg text-black'>Delete Account</Text>
 							<ChevronRight
 								size={24}
-								color="black"
+								color='black'
 							/>
 						</Pressable>
 					</Link>

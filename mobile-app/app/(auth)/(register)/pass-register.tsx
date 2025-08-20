@@ -37,104 +37,104 @@ export default function PassRegister() {
 		formData.password === confirmPassword;
 
 	return (
-		<SafeAreaView className="flex flex-1 flex-col bg-white">
+		<SafeAreaView className='flex flex-1 flex-col bg-white'>
 			<ScrollView
 				contentContainerStyle={{ flexGrow: 1 }}
-				keyboardShouldPersistTaps="handled"
-				keyboardDismissMode="on-drag"
+				keyboardShouldPersistTaps='handled'
+				keyboardDismissMode='on-drag'
 			>
-				<View className="mb-5 flex flex-col items-start gap-8">
+				<View className='mb-5 flex flex-col items-start gap-8'>
 					<Link
-						href="/email-register"
+						href='/email-register'
 						asChild
 					>
 						<Button
-							variant="ghost"
-							size="icon"
-							className="active:bg-transparent"
+							variant='ghost'
+							size='icon'
+							className='active:bg-transparent'
 						>
 							<ChevronLeft
 								size={20}
-								color="#ff2056"
+								color='#ff2056'
 							/>
 						</Button>
 					</Link>
-					<View className="flex flex-col">
-						<Text className="ml-5 font-playfair-semibold text-6xl text-[#ff2056]">
+					<View className='flex flex-col'>
+						<Text className='ml-5 font-playfair-semibold text-6xl text-[#ff2056]'>
 							Final step!
 						</Text>
 					</View>
 				</View>
 
-				<View className="m-4 mb-10 gap-12">
-					<View className="flex flex-col gap-4">
-						<Text className="font-poppins text-lg text-gray-500">
+				<View className='m-4 mb-10 gap-12'>
+					<View className='flex flex-col gap-4'>
+						<Text className='font-poppins text-lg text-gray-500'>
 							Choose a password.
 						</Text>
-						<View className="relative">
+						<View className='relative'>
 							<Input
-								placeholder="Password"
+								placeholder='Password'
 								value={formData.password}
 								onChangeText={(text) => updateFormData('password', text)}
-								autoComplete="password"
+								autoComplete='password'
 								secureTextEntry={!showPassword}
-								className="min-h-[70px] rounded-md border-0 bg-white p-6 text-black shadow-sm"
+								className='min-h-[70px] rounded-md border-0 bg-white p-6 text-black shadow-sm'
 							/>
 							<Pressable
-								className="absolute bottom-0 right-6 top-8 items-center justify-center"
+								className='absolute bottom-0 right-6 top-8 items-center justify-center'
 								onPress={() => setShowPassword(!showPassword)}
 							>
 								{showPassword ? <EyeOff size={22} /> : <Eye size={22} />}
 							</Pressable>
 						</View>
-						<View className="mt-6 flex flex-col">
-							<Text className="font-poppins text-sm text-gray-500">
+						<View className='mt-6 flex flex-col'>
+							<Text className='font-poppins text-sm text-gray-500'>
 								Password must include the following:
 							</Text>
-							<Text className="font-poppins text-sm text-gray-500">
+							<Text className='font-poppins text-sm text-gray-500'>
 								At least 1 uppercase letter
 							</Text>
-							<Text className="font-poppins text-sm text-gray-500">
+							<Text className='font-poppins text-sm text-gray-500'>
 								At least 1 lowercase letter
 							</Text>
-							<Text className="font-poppins text-sm text-gray-500">
+							<Text className='font-poppins text-sm text-gray-500'>
 								At least 1 number
 							</Text>
-							<Text className="font-poppins text-sm text-gray-500">
+							<Text className='font-poppins text-sm text-gray-500'>
 								At least 1 special character
 							</Text>
-							<Text className="font-poppins text-sm text-gray-500">
+							<Text className='font-poppins text-sm text-gray-500'>
 								At least 8 characters long
 							</Text>
 						</View>
 					</View>
-					<View className="gap-4">
-						<Text className="font-poppins text-lg text-gray-500">
+					<View className='gap-4'>
+						<Text className='font-poppins text-lg text-gray-500'>
 							Confirm your password.
 						</Text>
 						<Input
-							placeholder="Confirm Password"
+							placeholder='Confirm Password'
 							value={confirmPassword}
 							onChangeText={(text) => setConfirmPassword(text)}
-							autoCapitalize="none"
-							autoComplete="password"
+							autoCapitalize='none'
+							autoComplete='password'
 							secureTextEntry={true}
-							className="min-h-[70px] rounded-md border-0 bg-white p-6 text-black shadow-sm"
+							className='min-h-[70px] rounded-md border-0 bg-white p-6 text-black shadow-sm'
 						/>
-						<Text className="font-poppins text-sm text-gray-500">
+						<Text className='font-poppins text-sm text-gray-500'>
 							Must match the password above.
 						</Text>
 					</View>
 				</View>
 
-				<View className="mt-10 flex flex-col items-center justify-center">
+				<View className='mt-10 flex flex-col items-center justify-center'>
 					<Button
-						size="lg"
-						className="mb-10 w-[350px] items-center justify-center rounded-lg bg-[#ff2056]"
+						size='lg'
+						className='mb-10 w-[350px] items-center justify-center rounded-lg bg-[#ff2056]'
 						onPress={() => register()}
 						disabled={!isFormValid || isPending}
 					>
-						<Text className="font-poppins text-xl text-white">
+						<Text className='font-poppins text-xl text-white'>
 							{isPending ? 'CRACKING A NEW EGG...' : 'CREATE ACCOUNT'}
 						</Text>
 					</Button>

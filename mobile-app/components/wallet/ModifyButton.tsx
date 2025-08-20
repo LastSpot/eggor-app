@@ -34,8 +34,8 @@ export default function ModifyButton({
 
 	return (
 		<Button
-			variant="link"
-			size="icon"
+			variant='link'
+			size='icon'
 			onPress={handleClick}
 			disabled={loading}
 		>

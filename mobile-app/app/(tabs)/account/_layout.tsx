@@ -14,7 +14,7 @@ function DrawerButton() {
 		<TouchableOpacity onPress={() => navigation.dispatch(DrawerActions.openDrawer())}>
 			<Menu
 				size={18}
-				color="black"
+				color='black'
 			/>
 		</TouchableOpacity>
 	);
@@ -25,13 +25,13 @@ function DrawerButton() {
 /* ------------------------------------------------------------------ */
 function AccountScreen() {
 	return (
-		<SafeAreaView className="z-20 flex flex-1 bg-white">
+		<SafeAreaView className='z-20 flex flex-1 bg-white'>
 			{/* Header row */}
-			<View className="mb-4 flex flex-row items-center justify-center px-4">
-				<Text className="text-center font-playfair-semibold text-2xl text-[#ff0256]">
+			<View className='mb-4 flex flex-row items-center justify-center px-4'>
+				<Text className='text-center font-playfair-semibold text-2xl text-[#ff0256]'>
 					Account
 				</Text>
-				<View className="absolute right-6">
+				<View className='absolute right-6'>
 					<DrawerButton />
 				</View>
 			</View>

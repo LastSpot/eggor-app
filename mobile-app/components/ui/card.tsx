@@ -42,7 +42,7 @@ function CardTitle({
 }) {
 	return (
 		<Text
-			role="heading"
+			role='heading'
 			aria-level={3}
 			className={cn(
 				'text-2xl font-semibold leading-none tracking-tight text-card-foreground',
@@ -74,7 +74,7 @@ function CardContent({
 	ref?: React.RefObject<View>;
 }) {
 	return (
-		<TextClassContext.Provider value="text-card-foreground">
+		<TextClassContext.Provider value='text-card-foreground'>
 			<View
 				className={cn('p-6 pt-0', className)}
 				{...props}

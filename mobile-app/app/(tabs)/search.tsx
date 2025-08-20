@@ -22,13 +22,13 @@ export default function Search() {
 			onPress={Keyboard.dismiss}
 			accessible={false}
 		>
-			<View className="flex-1">
+			<View className='flex-1'>
 				{/* Keep map mounted at all times to avoid re-initialization */}
 				<Map locations={locations || []} />
 
 				{/* Overlay the list only when needed */}
 				{!displayMap && (
-					<View className="absolute bottom-0 left-0 right-0 top-0">
+					<View className='absolute bottom-0 left-0 right-0 top-0'>
 						<RestaurantList
 							restaurants={locations || []}
 							isLoading={isFetching}
@@ -36,28 +36,28 @@ export default function Search() {
 					</View>
 				)}
 				<View
-					className="absolute left-0 right-0 top-20 z-10"
-					pointerEvents="box-none"
+					className='absolute left-0 right-0 top-20 z-10'
+					pointerEvents='box-none'
 				>
 					<SearchBar />
 				</View>
 				<View
-					className="absolute bottom-5 left-5 z-10 items-center justify-center shadow-sm"
-					pointerEvents="box-none"
+					className='absolute bottom-5 left-5 z-10 items-center justify-center shadow-sm'
+					pointerEvents='box-none'
 				>
 					<TouchableOpacity
-						className="rounded-xl bg-white p-4"
+						className='rounded-xl bg-white p-4'
 						onPress={() => setDisplayMap(!displayMap)}
 					>
 						{displayMap ? (
 							<MapIcon
 								size={20}
-								color="black"
+								color='black'
 							/>
 						) : (
 							<LayoutList
 								size={20}
-								color="black"
+								color='black'
 							/>
 						)}
 					</TouchableOpacity>

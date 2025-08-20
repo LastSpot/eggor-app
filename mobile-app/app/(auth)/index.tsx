@@ -14,28 +14,28 @@ export default function WelcomeScreen() {
 	}
 
 	if (user) {
-		return <Redirect href="/(tabs)/home" />;
+		return <Redirect href='/(tabs)/home' />;
 	}
 
 	return (
 		<ImageBackground
 			source={BackgroundImage}
-			className="flex-1"
-			resizeMode="cover"
+			className='flex-1'
+			resizeMode='cover'
 		>
-			<SafeAreaView className="flex flex-1 flex-col items-center justify-between font-poppins text-white">
-				<View className="mt-20 flex flex-col items-center justify-center">
-					<Text className="mb-5 text-7xl font-bold text-white">EGGOR</Text>
-					<Text className="text-xl font-bold text-white">WHERE GREAT DINING,</Text>
-					<Text className="text-xl font-bold text-white">MEETS GREAT REWARDS</Text>
+			<SafeAreaView className='flex flex-1 flex-col items-center justify-between font-poppins text-white'>
+				<View className='mt-20 flex flex-col items-center justify-center'>
+					<Text className='mb-5 text-7xl font-bold text-white'>EGGOR</Text>
+					<Text className='text-xl font-bold text-white'>WHERE GREAT DINING,</Text>
+					<Text className='text-xl font-bold text-white'>MEETS GREAT REWARDS</Text>
 				</View>
 				<Link
-					href="/email-register"
+					href='/email-register'
 					asChild
 				>
-					<Button className="native:!h-auto mb-10 !h-auto w-[300px] items-center justify-center bg-white px-5 py-3 active:bg-none">
+					<Button className='native:!h-auto mb-10 !h-auto w-[300px] items-center justify-center bg-white px-5 py-3 active:bg-none'>
 						<Text
-							className="text-center text-black"
+							className='text-center text-black'
 							style={{ lineHeight: 16 }}
 						>
 							Get Started

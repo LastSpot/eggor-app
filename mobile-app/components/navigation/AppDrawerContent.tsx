@@ -26,21 +26,21 @@ export default function AppDrawerContent(props: DrawerContentComponentProps) {
 			{...props}
 			contentContainerStyle={{ flex: 1 }}
 		>
-			<View className="flex flex-1 flex-col justify-between">
-				<View className="flex flex-col">
-					<View className="mx-2 mb-4 flex flex-row items-center gap-4">
-						<Text className="font-playfair-semibold text-3xl text-black">
+			<View className='flex flex-1 flex-col justify-between'>
+				<View className='flex flex-col'>
+					<View className='mx-2 mb-4 flex flex-row items-center gap-4'>
+						<Text className='font-playfair-semibold text-3xl text-black'>
 							Hey,{' '}
 							{user?.user_metadata?.display_name
 								? capitalizeFirstLetter(user.user_metadata.display_name)
 								: ''}
 						</Text>
 					</View>
-					<Separator className="my-2 bg-gray-300" />
-					<View className="flex flex-col">
+					<Separator className='my-2 bg-gray-300' />
+					<View className='flex flex-col'>
 						<Pressable
 							onPress={() => router.push('/(pages)/manage-account')}
-							className="px-4 py-3"
+							className='px-4 py-3'
 						>
 							{({ pressed }) => (
 								<Text
@@ -56,7 +56,7 @@ export default function AppDrawerContent(props: DrawerContentComponentProps) {
 							onPress={() =>
 								WebBrowser.openBrowserAsync('https://eggor.framer.website/contact')
 							}
-							className="px-4 py-3"
+							className='px-4 py-3'
 						>
 							{({ pressed }) => (
 								<Text
@@ -70,10 +70,10 @@ export default function AppDrawerContent(props: DrawerContentComponentProps) {
 						</Pressable>
 					</View>
 				</View>
-				<View className="flex flex-col justify-end">
+				<View className='flex flex-col justify-end'>
 					<Pressable
 						onPress={() => signOutMutation()}
-						className="px-4 py-3"
+						className='px-4 py-3'
 					>
 						{({ pressed }) => (
 							<Text
@@ -85,26 +85,26 @@ export default function AppDrawerContent(props: DrawerContentComponentProps) {
 							</Text>
 						)}
 					</Pressable>
-					<View className="mt-4 flex flex-col gap-2">
-						<View className="mx-4 flex flex-row items-center gap-4">
+					<View className='mt-4 flex flex-col gap-2'>
+						<View className='mx-4 flex flex-row items-center gap-4'>
 							<Pressable
 								onPress={() =>
 									WebBrowser.openBrowserAsync('https://web.eggor.app/terms')
 								}
 							>
-								<Text className="text-sm text-black">TERMS</Text>
+								<Text className='text-sm text-black'>TERMS</Text>
 							</Pressable>
-							<Text className="text-sm text-black">|</Text>
+							<Text className='text-sm text-black'>|</Text>
 							<Pressable
 								onPress={() =>
 									WebBrowser.openBrowserAsync('https://web.eggor.app/privacy')
 								}
 							>
-								<Text className="text-sm text-black">PRIVACY</Text>
+								<Text className='text-sm text-black'>PRIVACY</Text>
 							</Pressable>
 						</View>
-						<View className="mx-4 flex flex-row items-center gap-4">
-							<Text className="text-sm text-black">Version 1.0.1</Text>
+						<View className='mx-4 flex flex-row items-center gap-4'>
+							<Text className='text-sm text-black'>Version 1.0.1</Text>
 						</View>
 					</View>
 				</View>

@@ -24,15 +24,15 @@ export default function RestaurantList({
 
 	const EmptyList = useCallback(
 		() => (
-			<View className="flex items-center justify-center gap-4 px-8 py-20">
+			<View className='flex items-center justify-center gap-4 px-8 py-20'>
 				<SearchX
 					size={48}
-					color="#9ca3af"
+					color='#9ca3af'
 				/>
-				<Text className="text-center font-playfair-semibold text-2xl text-gray-500">
+				<Text className='text-center font-playfair-semibold text-2xl text-gray-500'>
 					No Locations Found
 				</Text>
-				<Text className="text-center text-base text-gray-400">
+				<Text className='text-center text-base text-gray-400'>
 					Update your search to see more locations.
 				</Text>
 			</View>
@@ -41,10 +41,10 @@ export default function RestaurantList({
 	);
 
 	return (
-		<SafeAreaView className="flex-1 bg-white">
-			<View className="mt-[70px] flex-1">
+		<SafeAreaView className='flex-1 bg-white'>
+			<View className='mt-[70px] flex-1'>
 				{isLoading ? (
-					<View className="mt-4 flex flex-col items-center justify-center gap-5">
+					<View className='mt-4 flex flex-col items-center justify-center gap-5'>
 						<RestaurantDisplaySkeleton />
 						<RestaurantDisplaySkeleton />
 					</View>

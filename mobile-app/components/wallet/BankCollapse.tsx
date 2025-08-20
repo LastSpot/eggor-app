@@ -26,7 +26,7 @@ export default function BankCollapse({
 			onOpenChange={setIsOpen}
 		>
 			<View
-				className="mb-2 flex flex-row items-center justify-between gap-4 rounded-full border-2 p-4"
+				className='mb-2 flex flex-row items-center justify-between gap-4 rounded-full border-2 p-4'
 				style={{
 					borderColor: item.institution_color ? item.institution_color : '#ff2056',
 					backgroundColor: Color(item.institution_color ?? '#ff2056')
@@ -34,17 +34,17 @@ export default function BankCollapse({
 						.hex(),
 				}}
 			>
-				<View className="flex flex-row items-center gap-2">
+				<View className='flex flex-row items-center gap-2'>
 					{item.institution_logo ? (
 						<Image
 							src={`data:image/png;base64,${item.institution_logo}`}
 							alt={item.institution_name}
 							width={24}
 							height={24}
-							className="rounded-full border-0"
+							className='rounded-full border-0'
 						/>
 					) : (
-						<Landmark className="size-4" />
+						<Landmark className='size-4' />
 					)}
 					<Text
 						className={`text-sm font-semibold text-${
@@ -55,7 +55,7 @@ export default function BankCollapse({
 					</Text>
 				</View>
 
-				<View className="flex flex-row items-center gap-2">
+				<View className='flex flex-row items-center gap-2'>
 					<ModifyButton
 						institution_id={item.institution_id}
 						loading={loading}
@@ -67,23 +67,23 @@ export default function BankCollapse({
 						onSuccess={onSuccess}
 					/>
 					<CollapsibleTrigger asChild>
-						<TouchableOpacity className="size-8">
+						<TouchableOpacity className='size-8'>
 							{isOpen ? (
 								<ChevronUp
-									className="size-4"
-									color="black"
+									className='size-4'
+									color='black'
 								/>
 							) : (
 								<ChevronDown
-									className="size-4"
-									color="black"
+									className='size-4'
+									color='black'
 								/>
 							)}
 						</TouchableOpacity>
 					</CollapsibleTrigger>
 				</View>
 			</View>
-			<CollapsibleContent className="flex flex-col gap-2">
+			<CollapsibleContent className='flex flex-col gap-2'>
 				{item.accounts.map((account: PlaidAccount, index: number) => (
 					<BankAccountCard
 						key={`${account.account_id}-${index}`}

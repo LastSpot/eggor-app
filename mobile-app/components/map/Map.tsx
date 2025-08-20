@@ -80,11 +80,11 @@ export default function Map({ locations }: { locations: AppLocation[] }) {
 	}, [mapReady, userLocation, centerOnUserLocation]);
 
 	return (
-		<View className="flex-1 items-center justify-center">
-			<View className="relative h-full w-full">
+		<View className='flex-1 items-center justify-center'>
+			<View className='relative h-full w-full'>
 				<Mapbox.MapView
 					style={[styles.map, { width, height }]}
-					styleURL="mapbox://styles/lazydebt/cmdqg5yfw00gp01qp5av9dmwt"
+					styleURL='mapbox://styles/lazydebt/cmdqg5yfw00gp01qp5av9dmwt'
 					logoEnabled={false}
 					attributionEnabled={false}
 					scaleBarEnabled={false}
@@ -115,7 +115,7 @@ export default function Map({ locations }: { locations: AppLocation[] }) {
 							centerCoordinate: [defaultLocation.longitude, defaultLocation.latitude],
 							zoomLevel: 10,
 						}}
-						animationMode="flyTo"
+						animationMode='flyTo'
 						animationDuration={1000}
 					/>
 					{hasLocationPermission && (
@@ -136,8 +136,8 @@ export default function Map({ locations }: { locations: AppLocation[] }) {
 					{userLocation && (
 						<LocationPuck
 							visible={true}
-							pulsing="default"
-							puckBearing="heading"
+							pulsing='default'
+							puckBearing='heading'
 						/>
 					)}
 					{mapReady && (
@@ -148,37 +148,37 @@ export default function Map({ locations }: { locations: AppLocation[] }) {
 					)}
 				</Mapbox.MapView>
 
-				<View className="absolute bottom-5 right-5 flex-col gap-2 bg-transparent">
+				<View className='absolute bottom-5 right-5 flex-col gap-2 bg-transparent'>
 					<TouchableOpacity
-						className="h-10 w-10 items-center justify-center rounded-xl border-0 bg-white shadow-sm"
+						className='h-10 w-10 items-center justify-center rounded-xl border-0 bg-white shadow-sm'
 						onPress={zoomIn}
 						activeOpacity={0.5}
 					>
 						<Plus
 							size={20}
-							color="black"
+							color='black'
 						/>
 					</TouchableOpacity>
 					<TouchableOpacity
-						className="h-10 w-10 items-center justify-center rounded-xl border-0 bg-white shadow-sm"
+						className='h-10 w-10 items-center justify-center rounded-xl border-0 bg-white shadow-sm'
 						onPress={zoomOut}
 						activeOpacity={0.5}
 					>
 						<Minus
 							size={20}
-							color="black"
+							color='black'
 						/>
 					</TouchableOpacity>
 
 					{userLocation && (
 						<TouchableOpacity
-							className="h-10 w-10 items-center justify-center rounded-xl border-0 bg-white shadow-sm"
+							className='h-10 w-10 items-center justify-center rounded-xl border-0 bg-white shadow-sm'
 							onPress={centerOnUserLocation}
 							activeOpacity={0.5}
 						>
 							<Locate
 								size={20}
-								color="#ff2056"
+								color='#ff2056'
 							/>
 						</TouchableOpacity>
 					)}

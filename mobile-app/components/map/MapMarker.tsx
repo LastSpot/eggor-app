@@ -50,15 +50,15 @@ export default function MapMarker({
 			allowOverlapWithPuck
 		>
 			<Pressable onPress={() => setSelected(location)}>
-				<View className="items-center">
-					<View className="h-10 w-10 items-center justify-center rounded-full">
+				<View className='items-center'>
+					<View className='h-10 w-10 items-center justify-center rounded-full'>
 						<Egg
 							size={42}
-							color="#ff2056"
+							color='#ff2056'
 							fill={'#ff2056'}
 						/>
 						<Text
-							className="absolute p-1 font-poppins-medium text-xs font-bold text-white"
+							className='absolute p-1 font-poppins-medium text-xs font-bold text-white'
 							numberOfLines={1}
 							adjustsFontSizeToFit
 						>
@@ -67,9 +67,9 @@ export default function MapMarker({
 					</View>
 					{showNames && (
 						<Text
-							className="mt-1 max-w-[160px] text-center font-poppins text-xs text-black"
+							className='mt-1 max-w-[160px] text-center font-poppins text-xs text-black'
 							numberOfLines={1}
-							ellipsizeMode="tail"
+							ellipsizeMode='tail'
 						>
 							{location.name}
 						</Text>

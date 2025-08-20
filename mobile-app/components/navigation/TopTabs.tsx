@@ -18,7 +18,7 @@ const MaterialTopTabs = withLayoutContext<
 export default function TopTabs() {
 	return (
 		<MaterialTopTabs
-			initialRouteName="purchases"
+			initialRouteName='purchases'
 			screenOptions={{
 				tabBarActiveTintColor: '#FF2056',
 				tabBarInactiveTintColor: 'grey',
@@ -46,19 +46,19 @@ export default function TopTabs() {
 			}}
 		>
 			<MaterialTopTabs.Screen
-				name="purchases"
+				name='purchases'
 				options={{
 					title: 'PURCHASES',
 				}}
 			/>
 			<MaterialTopTabs.Screen
-				name="checkins"
+				name='checkins'
 				options={{
 					title: 'CHECK INS',
 				}}
 			/>
 			<MaterialTopTabs.Screen
-				name="favorites"
+				name='favorites'
 				options={{
 					title: 'FAVORITES',
 				}}

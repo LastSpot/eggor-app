@@ -40,76 +40,76 @@ export default function LoginPage() {
 	});
 
 	return (
-		<SafeAreaView className="flex flex-1 flex-col gap-10 bg-white">
+		<SafeAreaView className='flex flex-1 flex-col gap-10 bg-white'>
 			<KeyboardAvoidingView
 				behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-				className="flex-1"
+				className='flex-1'
 			>
 				<ScrollView
 					contentContainerStyle={{ flexGrow: 1 }}
-					keyboardShouldPersistTaps="handled"
-					keyboardDismissMode="on-drag"
+					keyboardShouldPersistTaps='handled'
+					keyboardDismissMode='on-drag'
 				>
-					<View className="flex flex-col items-start gap-8">
+					<View className='flex flex-col items-start gap-8'>
 						<Link
-							href="/"
+							href='/'
 							asChild
 						>
 							<Button
-								variant="ghost"
-								size="icon"
-								className="active:bg-transparent"
+								variant='ghost'
+								size='icon'
+								className='active:bg-transparent'
 							>
 								<ChevronLeft
 									size={20}
-									color="#ff2056"
+									color='#ff2056'
 								/>
 							</Button>
 						</Link>
-						<Text className="ml-5 font-playfair-semibold text-6xl text-[#ff2056]">
+						<Text className='ml-5 font-playfair-semibold text-6xl text-[#ff2056]'>
 							Welcome back!
 						</Text>
 					</View>
 
-					<View className="m-4 gap-12">
-						<View className="flex flex-col gap-4">
-							<Text className="font-playfair text-xl font-semibold text-black">
+					<View className='m-4 gap-12'>
+						<View className='flex flex-col gap-4'>
+							<Text className='font-playfair text-xl font-semibold text-black'>
 								Enter your email
 							</Text>
 							<Input
-								placeholder="Email"
+								placeholder='Email'
 								value={email}
 								onChangeText={setEmail}
-								autoCapitalize="none"
-								autoComplete="email"
-								keyboardType="email-address"
-								className="min-h-[70px] rounded-md border-0 bg-white p-6 text-black shadow-sm"
+								autoCapitalize='none'
+								autoComplete='email'
+								keyboardType='email-address'
+								className='min-h-[70px] rounded-md border-0 bg-white p-6 text-black shadow-sm'
 							/>
 						</View>
-						<View className="flex flex-col gap-4">
-							<Text className="font-playfair text-xl font-semibold text-black">
+						<View className='flex flex-col gap-4'>
+							<Text className='font-playfair text-xl font-semibold text-black'>
 								Enter your password
 							</Text>
-							<View className="relative">
+							<View className='relative'>
 								<Input
-									placeholder="Password"
+									placeholder='Password'
 									value={password}
 									onChangeText={setPassword}
-									autoComplete="password"
+									autoComplete='password'
 									secureTextEntry={!showPassword}
-									className="min-h-[70px] rounded-md border-0 bg-white p-6 text-black shadow-sm"
+									className='min-h-[70px] rounded-md border-0 bg-white p-6 text-black shadow-sm'
 								/>
 								<Pressable
-									className="absolute bottom-0 right-6 top-8 items-center justify-center"
+									className='absolute bottom-0 right-6 top-8 items-center justify-center'
 									onPress={() => setShowPassword(!showPassword)}
 								>
 									{showPassword ? <EyeOff size={22} /> : <Eye size={22} />}
 								</Pressable>
 							</View>
 
-							<View className="mt-6 flex-row justify-start">
-								<Link href="/forgot-password">
-									<Text className="font-poppins text-sm text-gray-500">
+							<View className='mt-6 flex-row justify-start'>
+								<Link href='/forgot-password'>
+									<Text className='font-poppins text-sm text-gray-500'>
 										FORGOT PASSWORD?
 									</Text>
 								</Link>
@@ -117,22 +117,22 @@ export default function LoginPage() {
 						</View>
 					</View>
 
-					<View className="items-center gap-4">
+					<View className='items-center gap-4'>
 						<Button
-							className="mb-10 w-[380px] rounded-xl bg-[#ff2056]"
-							size="lg"
+							className='mb-10 w-[380px] rounded-xl bg-[#ff2056]'
+							size='lg'
 							onPress={() => loginMutation()}
 							disabled={!isFormValid || isPending}
 						>
-							<Text className="font-poppins text-2xl font-semibold text-white">
+							<Text className='font-poppins text-2xl font-semibold text-white'>
 								{isPending ? 'HACKING IN...' : 'LOG IN'}
 							</Text>
 						</Button>
 
-						<View className="flex-row items-center justify-center gap-1">
-							<Text className="text-gray-500">Don&apos;t have an account? </Text>
-							<Link href="/email-register">
-								<Text className="font-playfair-semibold text-lg text-gray-800">
+						<View className='flex-row items-center justify-center gap-1'>
+							<Text className='text-gray-500'>Don&apos;t have an account? </Text>
+							<Link href='/email-register'>
+								<Text className='font-playfair-semibold text-lg text-gray-800'>
 									Register
 								</Text>
 							</Link>

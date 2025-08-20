@@ -38,7 +38,7 @@ function SelectTrigger({
 			<ChevronDown
 				size={16}
 				aria-hidden={true}
-				className="text-foreground opacity-50"
+				className='text-foreground opacity-50'
 			/>
 		</SelectPrimitive.Trigger>
 	);
@@ -58,7 +58,7 @@ function SelectScrollUpButton({ className, ...props }: SelectPrimitive.ScrollUpB
 		>
 			<ChevronUp
 				size={14}
-				className="text-foreground"
+				className='text-foreground'
 			/>
 		</SelectPrimitive.ScrollUpButton>
 	);
@@ -78,7 +78,7 @@ function SelectScrollDownButton({ className, ...props }: SelectPrimitive.ScrollD
 		>
 			<ChevronDown
 				size={14}
-				className="text-foreground"
+				className='text-foreground'
 			/>
 		</SelectPrimitive.ScrollDownButton>
 	);
@@ -103,7 +103,7 @@ function SelectContent({
 				style={Platform.OS !== 'web' ? StyleSheet.absoluteFill : undefined}
 			>
 				<Animated.View
-					className="z-50"
+					className='z-50'
 					entering={FadeIn}
 					exiting={FadeOut}
 				>
@@ -171,16 +171,16 @@ function SelectItem({
 			)}
 			{...props}
 		>
-			<View className="native:left-3.5 native:pt-px absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
+			<View className='native:left-3.5 native:pt-px absolute left-2 flex h-3.5 w-3.5 items-center justify-center'>
 				<SelectPrimitive.ItemIndicator>
 					<Check
 						size={16}
 						strokeWidth={3}
-						className="text-popover-foreground"
+						className='text-popover-foreground'
 					/>
 				</SelectPrimitive.ItemIndicator>
 			</View>
-			<SelectPrimitive.ItemText className="native:text-lg native:text-base text-sm text-popover-foreground web:group-focus:text-accent-foreground" />
+			<SelectPrimitive.ItemText className='native:text-lg native:text-base text-sm text-popover-foreground web:group-focus:text-accent-foreground' />
 		</SelectPrimitive.Item>
 	);
 }

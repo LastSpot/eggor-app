@@ -62,28 +62,28 @@ export default function SearchBar() {
 
 	return (
 		<View
-			className="mx-3 mt-2 flex flex-row items-center justify-between rounded-full border-0 bg-white px-4 py-1 text-black shadow-sm"
-			pointerEvents="auto"
+			className='mx-3 mt-2 flex flex-row items-center justify-between rounded-full border-0 bg-white px-4 py-1 text-black shadow-sm'
+			pointerEvents='auto'
 		>
 			<Search
 				size={20}
-				color="black"
+				color='black'
 			/>
 			<Input
 				placeholder='Try "Chinese" or "Pizza"'
-				className="bg-white font-playfair-semibold text-lg text-black"
+				className='bg-white font-playfair-semibold text-lg text-black'
 				style={{ flex: 1, borderWidth: 0 }}
 				value={searchText || ''} // Ensure never undefined
-				autoComplete="off"
+				autoComplete='off'
 				onChangeText={handleSearchChange}
 			/>
 			{searchText && (
 				<X
 					size={20}
-					color="black"
+					color='black'
 					onPress={() => handleSearchChange('')}
-					className="mr-2"
-					pointerEvents="auto"
+					className='mr-2'
+					pointerEvents='auto'
 				/>
 			)}
 		</View>

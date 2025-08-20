@@ -24,7 +24,7 @@ export default function RestaurantDisplayCard({
 }) {
 	return (
 		<View
-			className="mb-4 flex w-full flex-col rounded-2xl border-0 bg-white shadow-lg"
+			className='mb-4 flex w-full flex-col rounded-2xl border-0 bg-white shadow-lg'
 			style={{
 				shadowOffset: {
 					width: 0,
@@ -37,13 +37,13 @@ export default function RestaurantDisplayCard({
 			}}
 		>
 			{/* Image with Rewards Badge */}
-			<View className="relative overflow-hidden rounded-t-2xl">
+			<View className='relative overflow-hidden rounded-t-2xl'>
 				<Image
 					source={displayImage}
-					className="h-48 w-full"
+					className='h-48 w-full'
 					placeholder={eggor_icon}
-					placeholderContentFit="contain"
-					contentFit="cover"
+					placeholderContentFit='contain'
+					contentFit='cover'
 					style={{
 						width: '100%',
 						height: 192,
@@ -51,7 +51,7 @@ export default function RestaurantDisplayCard({
 				/>
 				{/* Rewards Badge */}
 				<View
-					className="absolute right-3 top-3 h-16 w-16 items-center justify-center rounded-full bg-[#ff2056]"
+					className='absolute right-3 top-3 h-16 w-16 items-center justify-center rounded-full bg-[#ff2056]'
 					style={{
 						backgroundColor: '#ff2056',
 						width: 56,
@@ -59,23 +59,23 @@ export default function RestaurantDisplayCard({
 						borderRadius: 28,
 					}}
 				>
-					<Text className="text-sm font-bold text-white">{cashback_rate}%</Text>
-					<Text className="text-[6px] font-medium text-white">REWARDS</Text>
+					<Text className='text-sm font-bold text-white'>{cashback_rate}%</Text>
+					<Text className='text-[6px] font-medium text-white'>REWARDS</Text>
 				</View>
 			</View>
 
 			{/* Content */}
-			<View className="flex flex-row items-center justify-between p-4">
-				<View className="flex flex-1 flex-col justify-center gap-2">
+			<View className='flex flex-row items-center justify-between p-4'>
+				<View className='flex flex-1 flex-col justify-center gap-2'>
 					{/* Restaurant Name and Logo */}
-					<View className="flex min-w-0 flex-row items-center gap-2">
+					<View className='flex min-w-0 flex-row items-center gap-2'>
 						<Image
 							source={{ uri: restaurant.logo_url }}
-							className="h-8 w-8 rounded-2xl"
+							className='h-8 w-8 rounded-2xl'
 							placeholder={eggor_icon}
-							placeholderContentFit="contain"
-							contentFit="cover"
-							cachePolicy="memory-disk"
+							placeholderContentFit='contain'
+							contentFit='cover'
+							cachePolicy='memory-disk'
 							style={{
 								width: 32,
 								height: 32,
@@ -83,16 +83,16 @@ export default function RestaurantDisplayCard({
 							}}
 						/>
 						<Text
-							className="flex-1 font-playfair-semibold text-lg text-black"
+							className='flex-1 font-playfair-semibold text-lg text-black'
 							numberOfLines={1}
-							ellipsizeMode="tail"
+							ellipsizeMode='tail'
 						>
 							{restaurant.name}
 						</Text>
 					</View>
 
 					{/* Price & Cuisine Type */}
-					<Text className="mb-2 font-poppins-medium text-sm text-gray-500">
+					<Text className='mb-2 font-poppins-medium text-sm text-gray-500'>
 						{/* $$$ |{' '} */}
 						{capitalizeFirstLetter(restaurant.tags.join(', '))}
 					</Text>
@@ -109,12 +109,12 @@ export default function RestaurantDisplayCard({
 
 				{/* Activate Button */}
 				<Button
-					className="rounded-full bg-[#ff2056] py-3"
+					className='rounded-full bg-[#ff2056] py-3'
 					onPress={handleCheckIn}
 					disabled={isLoading || isCheckedIn}
 				>
 					<Text
-						className="text-center font-semibold text-white"
+						className='text-center font-semibold text-white'
 						style={{ lineHeight: 16 }}
 					>
 						{isCheckedIn ? 'CHECKED IN' : 'CHECK IN'}

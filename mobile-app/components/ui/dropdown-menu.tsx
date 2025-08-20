@@ -60,7 +60,7 @@ function DropdownMenuSubTrigger({
 				{children}
 				<Icon
 					size={18}
-					className="ml-auto text-foreground"
+					className='ml-auto text-foreground'
 				/>
 			</DropdownMenuPrimitive.SubTrigger>
 		</TextClassContext.Provider>
@@ -141,7 +141,7 @@ function DropdownMenuItem({
 	inset?: boolean;
 }) {
 	return (
-		<TextClassContext.Provider value="select-none text-sm native:text-lg text-popover-foreground web:group-focus:text-accent-foreground">
+		<TextClassContext.Provider value='select-none text-sm native:text-lg text-popover-foreground web:group-focus:text-accent-foreground'>
 			<DropdownMenuPrimitive.Item
 				className={cn(
 					'native:py-2 group relative flex flex-row items-center gap-2 rounded-sm px-2 py-1.5 active:bg-accent web:cursor-default web:outline-none web:hover:bg-accent web:focus:bg-accent',
@@ -174,12 +174,12 @@ function DropdownMenuCheckboxItem({
 			checked={checked}
 			{...props}
 		>
-			<View className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
+			<View className='absolute left-2 flex h-3.5 w-3.5 items-center justify-center'>
 				<DropdownMenuPrimitive.ItemIndicator>
 					<Check
 						size={14}
 						strokeWidth={3}
-						className="text-foreground"
+						className='text-foreground'
 					/>
 				</DropdownMenuPrimitive.ItemIndicator>
 			</View>
@@ -205,9 +205,9 @@ function DropdownMenuRadioItem({
 			)}
 			{...props}
 		>
-			<View className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
+			<View className='absolute left-2 flex h-3.5 w-3.5 items-center justify-center'>
 				<DropdownMenuPrimitive.ItemIndicator>
-					<View className="h-2 w-2 rounded-full bg-foreground" />
+					<View className='h-2 w-2 rounded-full bg-foreground' />
 				</DropdownMenuPrimitive.ItemIndicator>
 			</View>
 			{children}

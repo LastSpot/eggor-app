@@ -25,7 +25,7 @@ function Checkbox({
 				<Check
 					size={12}
 					strokeWidth={Platform.OS === 'web' ? 2.5 : 3.5}
-					className="text-primary-foreground"
+					className='text-primary-foreground'
 				/>
 			</CheckboxPrimitive.Indicator>
 		</CheckboxPrimitive.Root>

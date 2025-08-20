@@ -38,16 +38,16 @@ export default function UnlinkDialog({
 		<Dialog>
 			<DialogTrigger asChild>
 				<Button
-					variant="link"
-					size="icon"
+					variant='link'
+					size='icon'
 					disabled={loading}
 				>
-					<Link2Off color="#ff2056" />
+					<Link2Off color='#ff2056' />
 				</Button>
 			</DialogTrigger>
-			<DialogContent className="bg-white">
+			<DialogContent className='bg-white'>
 				<DialogHeader>
-					<DialogTitle className="text-lg font-semibold text-[#FF2056]">
+					<DialogTitle className='text-lg font-semibold text-[#FF2056]'>
 						Are you absolutely sure?
 					</DialogTitle>
 				</DialogHeader>
@@ -59,19 +59,19 @@ export default function UnlinkDialog({
 				<DialogFooter>
 					<DialogClose asChild>
 						<Button
-							variant="outline"
-							className="bg-white text-black active:bg-white active:text-black"
+							variant='outline'
+							className='bg-white text-black active:bg-white active:text-black'
 						>
-							<Text className="font-poppins-medium text-lg">Cancel</Text>
+							<Text className='font-poppins-medium text-lg'>Cancel</Text>
 						</Button>
 					</DialogClose>
 					<DialogClose asChild>
 						<Button
 							onPress={handleUnlink}
-							className="bg-[#FF2056] active:bg-[#FF2056]"
+							className='bg-[#FF2056] active:bg-[#FF2056]'
 							disabled={loading}
 						>
-							<Text className="font-poppins-medium text-lg text-white">
+							<Text className='font-poppins-medium text-lg text-white'>
 								{loading ? 'Unlinking...' : 'Unlink'}
 							</Text>
 						</Button>

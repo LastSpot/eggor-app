@@ -8,7 +8,7 @@ import { getCashbackRate } from '@/services/rates';
 import { CashbackRate } from '@/types/CashbackRate';
 import { Location } from '@/types/Location';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { ChevronDown, Share } from 'lucide-react-native';
+import { ChevronDown } from 'lucide-react-native';
 import { useCallback, useEffect, useState } from 'react';
 import { Modal, Pressable, View } from 'react-native';
 import RestaurantDisplayCard from './RestaurantDisplayCard';
@@ -113,41 +113,41 @@ export default function RestaurantModal({
 	const isBusy = isLoading || isPending;
 
 	return (
-		<View className="bg-white">
+		<View className='bg-white'>
 			<Modal
-				animationType="slide"
+				animationType='slide'
 				transparent={false}
 				visible={isModalVisible}
-				presentationStyle="pageSheet"
+				presentationStyle='pageSheet'
 				onRequestClose={closeModal}
 			>
-				<View className="absolute z-10 mt-6 w-full flex-row justify-between gap-4 px-4">
+				<View className='absolute z-10 mt-6 w-full flex-row justify-between gap-4 px-4'>
 					<Button
-						variant="ghost"
-						size="icon"
-						className="rounded-full bg-white shadow-sm"
+						variant='ghost'
+						size='icon'
+						className='rounded-full bg-white shadow-sm'
 						onPress={closeModal}
 					>
 						<ChevronDown
 							size={14}
-							color="black"
+							color='black'
 						/>
 					</Button>
-					<View className="flex-row gap-2">
+					<View className='flex-row gap-2'>
 						{/* TODO: Add share and favorite buttons */}
-						<Button
-							variant="ghost"
-							size="icon"
-							className="rounded-full bg-white shadow-sm"
+						{/* <Button
+							variant='ghost'
+							size='icon'
+							className='rounded-full bg-white shadow-sm'
 							onPress={() => {
 								console.log(`Share location ${restaurant.name}`);
 							}}
 						>
 							<Share
 								size={14}
-								color="black"
+								color='black'
 							/>
-						</Button>
+						</Button> */}
 						<FavoriteButton restaurant={restaurant} />
 					</View>
 				</View>
@@ -167,7 +167,7 @@ export default function RestaurantModal({
 			{!hideCard && (
 				<Pressable
 					onPress={() => setIsModalVisible(true)}
-					className="w-full"
+					className='w-full'
 				>
 					<RestaurantDisplayCard
 						restaurant={restaurant}

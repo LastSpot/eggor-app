@@ -39,33 +39,33 @@ export default function Purchases() {
 	);
 
 	return (
-		<SafeAreaView className="flex-1 bg-white">
+		<SafeAreaView className='flex-1 bg-white'>
 			<ScrollView>
-				<View className="mx-5 mt-2 flex flex-col justify-center">
+				<View className='mx-5 mt-2 flex flex-col justify-center'>
 					{isLoading ? (
-						<View className="flex flex-col items-center justify-center gap-5">
-							<Skeleton className="mx-4 h-[100px] w-[350px] rounded-lg" />
+						<View className='flex flex-col items-center justify-center gap-5'>
+							<Skeleton className='mx-4 h-[100px] w-[350px] rounded-lg' />
 						</View>
 					) : purchases && purchases.length > 0 ? (
 						purchases.map((purchase) => (
 							<View
 								key={purchase.id}
-								className="m-2 flex flex-col rounded-lg border-0 bg-white p-4 shadow-sm"
+								className='m-2 flex flex-col rounded-lg border-0 bg-white p-4 shadow-sm'
 							>
-								<Text className="text-sm text-black">
+								<Text className='text-sm text-black'>
 									{formatDate(purchase.created_at)}
 								</Text>
-								<View className="flex flex-row items-center justify-between">
-									<View className="flex flex-col">
-										<Text className="font-playfair-semibold text-lg text-black">
+								<View className='flex flex-row items-center justify-between'>
+									<View className='flex flex-col'>
+										<Text className='font-playfair-semibold text-lg text-black'>
 											{purchase.location_name}
 										</Text>
-										<Text className="text-sm text-black">
+										<Text className='text-sm text-black'>
 											{purchase.locations.address}
 										</Text>
 									</View>
-									<View className="flex flex-col items-end">
-										<Text className="text-lg font-semibold text-black">
+									<View className='flex flex-col items-end'>
+										<Text className='text-lg font-semibold text-black'>
 											${purchase.amount.toFixed(2)}
 										</Text>
 									</View>
@@ -73,9 +73,9 @@ export default function Purchases() {
 							</View>
 						))
 					) : (
-						<View className="mt-10 flex flex-col items-center justify-center gap-5">
-							<ShoppingBag className="h-10 w-10 text-black" />
-							<Text className="text-center font-playfair-semibold text-lg text-black">
+						<View className='mt-10 flex flex-col items-center justify-center gap-5'>
+							<ShoppingBag className='h-10 w-10 text-black' />
+							<Text className='text-center font-playfair-semibold text-lg text-black'>
 								You have not made any purchases yet.
 							</Text>
 						</View>

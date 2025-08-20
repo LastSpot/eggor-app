@@ -60,50 +60,50 @@ function TabsLayout() {
 			}}
 		>
 			<Tabs.Screen
-				name="home"
+				name='home'
 				options={{
 					title: 'HOME',
 					tabBarIcon: ({ color }) => <Icon color={color} />,
 				}}
 			/>
 			<Tabs.Screen
-				name="search"
+				name='search'
 				options={{
 					title: 'SEARCH',
 					tabBarIcon: ({ color, focused }) => (
-						<View className="relative">
+						<View className='relative'>
 							<EvilIcons
 								size={30}
-								name="search"
+								name='search'
 								color={color}
 							/>
 							{focused && (
-								<View className="absolute left-2.5 top-1.5 h-3 w-3 rounded-full bg-[#ff2056]" />
+								<View className='absolute left-2.5 top-1.5 h-3 w-3 rounded-full bg-[#ff2056]' />
 							)}
 						</View>
 					),
 				}}
 			/>
 			<Tabs.Screen
-				name="wallet"
+				name='wallet'
 				options={{
 					title: 'WALLET',
 					tabBarIcon: ({ color }) => (
 						<Ionicons
 							size={28}
-							name="wallet-outline"
+							name='wallet-outline'
 							color={color}
 						/>
 					),
 				}}
 			/>
 			<Tabs.Screen
-				name="account"
+				name='account'
 				options={{
 					title: 'Account',
 					tabBarIcon: ({ color }) => (
 						<Ionicons
-							name="person-outline"
+							name='person-outline'
 							size={24}
 							color={color}
 						/>
@@ -131,7 +131,7 @@ export default function ProtectedAppLayout() {
 
 	if (!user) {
 		// Ensure we do not render the Drawer/Tabs when unauthenticated
-		return <Redirect href="/" />;
+		return <Redirect href='/' />;
 	}
 
 	return <TabsLayout />;

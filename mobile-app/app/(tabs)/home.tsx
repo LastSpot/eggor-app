@@ -34,19 +34,19 @@ export default function Home() {
 			onPress={Keyboard.dismiss}
 			accessible={false}
 		>
-			<SafeAreaView className="flex flex-1 flex-col bg-white">
+			<SafeAreaView className='flex flex-1 flex-col bg-white'>
 				<ScrollView
 					refreshControl={
 						<RefreshControl
 							refreshing={isLoading}
 							onRefresh={onRefresh}
-							tintColor="#ff2056" // iOS loading wheel color - rose
+							tintColor='#ff2056' // iOS loading wheel color - rose
 							colors={['#ff2056', '#e01c4a']} // Android loading wheel colors - rose shades
-							progressBackgroundColor="#ff2056" // Android background - light rose
+							progressBackgroundColor='#ff2056' // Android background - light rose
 						/>
 					}
 				>
-					<View className="flex flex-col items-center gap-2 bg-white">
+					<View className='flex flex-col items-center gap-2 bg-white'>
 						<SearchBar />
 						<NearbyRestaurants
 							locations={nearbyLocations || []}

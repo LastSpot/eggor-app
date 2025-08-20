@@ -166,14 +166,14 @@ export default function RestaurantModalContent({
 	};
 
 	return (
-		<View className="flex-1 flex-col bg-white">
-			<ScrollView className="mb-5 flex w-full flex-col bg-white">
+		<View className='flex-1 flex-col bg-white'>
+			<ScrollView className='mb-5 flex w-full flex-col bg-white'>
 				<ScrollView
 					ref={scrollViewRef}
 					horizontal={true}
 					showsHorizontalScrollIndicator={false}
 					pagingEnabled={true}
-					className="overflow-hidden rounded-t-2xl"
+					className='overflow-hidden rounded-t-2xl'
 					style={{ height: 250 }}
 					onMomentumScrollEnd={handleScroll}
 				>
@@ -203,7 +203,7 @@ export default function RestaurantModalContent({
 												width: screenWidth,
 												height: 250,
 											}}
-											contentFit="cover"
+											contentFit='cover'
 											transition={300}
 											onLoad={() => {
 												const newLoadingState = [...foodImageLoading];
@@ -236,7 +236,7 @@ export default function RestaurantModalContent({
 					)}
 				</ScrollView>
 				{/* Dots indicator */}
-				<View className="flex-row justify-center py-2">
+				<View className='flex-row justify-center py-2'>
 					{foods_images.map((_, index) => (
 						<View
 							key={index}
@@ -247,16 +247,16 @@ export default function RestaurantModalContent({
 					))}
 				</View>
 				{/* Restaurant name and tags */}
-				<View className="flex flex-col gap-1 px-4">
+				<View className='flex flex-col gap-1 px-4'>
 					<Text
-						className="font-playfair-semibold text-4xl text-black"
+						className='font-playfair-semibold text-4xl text-black'
 						numberOfLines={2}
-						ellipsizeMode="tail"
+						ellipsizeMode='tail'
 					>
 						{restaurant.name}
 					</Text>
 					{restaurant.tags.length > 0 && (
-						<Text className="font-poppins text-gray-500">
+						<Text className='font-poppins text-gray-500'>
 							{/* $$$ |{' '} */}
 							{capitalizeFirstLetter(restaurant.tags.join(', '))}
 						</Text>
@@ -282,30 +282,30 @@ export default function RestaurantModalContent({
 						</TouchableOpacity>
 					</View> */}
 				</View>
-				<Separator className="my-5 h-[3px] bg-gray-200" />
+				<Separator className='my-5 h-[3px] bg-gray-200' />
 				{/* Cashback rate */}
-				<View className="flex flex-col gap-2 px-4">
-					<Text className="font-playfair-semibold text-xl text-black">Cashback Rate</Text>
+				<View className='flex flex-col gap-2 px-4'>
+					<Text className='font-playfair-semibold text-xl text-black'>Cashback Rate</Text>
 					<Collapsible
 						open={openCashbackRates}
 						onOpenChange={setOpenCashbackRates}
 					>
 						<CollapsibleTrigger>
-							<View className="m-2 flex flex-row items-center justify-between rounded-lg border-0 bg-[#ff2056] p-4 shadow-sm">
-								<View className="flex flex-row items-center gap-4">
-									<Text className="text-sm font-bold text-white">
+							<View className='m-2 flex flex-row items-center justify-between rounded-lg border-0 bg-[#ff2056] p-4 shadow-sm'>
+								<View className='flex flex-row items-center gap-4'>
+									<Text className='text-sm font-bold text-white'>
 										{cashback_rate}%
 									</Text>
-									<Text className="text-sm font-bold text-white">TODAY</Text>
+									<Text className='text-sm font-bold text-white'>TODAY</Text>
 								</View>
-								<View className="flex flex-row items-center gap-4">
-									<Text className="text-sm font-bold text-white">
+								<View className='flex flex-row items-center gap-4'>
+									<Text className='text-sm font-bold text-white'>
 										VIEW ALL WEEKDAYS
 									</Text>
 									<Animated.View style={animatedStyle}>
 										<ChevronDown
 											size={24}
-											color="white"
+											color='white'
 										/>
 									</Animated.View>
 								</View>
@@ -315,13 +315,13 @@ export default function RestaurantModalContent({
 							{cashback_rates?.map((rate, index) => (
 								<View
 									key={index}
-									className="m-2 flex flex-row items-center justify-between rounded-lg border-0 bg-white p-4 shadow-sm"
+									className='m-2 flex flex-row items-center justify-between rounded-lg border-0 bg-white p-4 shadow-sm'
 								>
-									<View className="flex flex-row items-center gap-4">
-										<Text className="text-sm font-bold text-black">
+									<View className='flex flex-row items-center gap-4'>
+										<Text className='text-sm font-bold text-black'>
 											{rate.rate}%
 										</Text>
-										<Text className="text-sm font-bold text-black">
+										<Text className='text-sm font-bold text-black'>
 											{rate.weekday}
 										</Text>
 									</View>
@@ -330,51 +330,51 @@ export default function RestaurantModalContent({
 						</CollapsibleContent>
 					</Collapsible>
 				</View>
-				<Separator className="my-5 h-[3px] bg-gray-200" />
+				<Separator className='my-5 h-[3px] bg-gray-200' />
 				{/* Basic info */}
-				<View className="flex flex-col px-4">
+				<View className='flex flex-col px-4'>
 					{restaurant.tags.length > 0 && (
 						<>
-							<View className="flex flex-row items-center gap-4">
+							<View className='flex flex-row items-center gap-4'>
 								<Utensils
 									size={24}
 									strokeWidth={1.5}
-									color="black"
+									color='black'
 								/>
-								<View className="flex flex-col justify-center gap-1">
-									<Text className="font-playfair-semibold text-xl text-black">
+								<View className='flex flex-col justify-center gap-1'>
+									<Text className='font-playfair-semibold text-xl text-black'>
 										Cuisine
 									</Text>
-									<Text className="mb-2 font-poppins text-lg text-black">
+									<Text className='mb-2 font-poppins text-lg text-black'>
 										{capitalizeFirstLetter(restaurant.tags[0])}
 									</Text>
 								</View>
 							</View>
-							<Separator className="my-2 h-[1px] bg-gray-200" />
+							<Separator className='my-2 h-[1px] bg-gray-200' />
 						</>
 					)}
 
 					<TouchableOpacity
-						className="flex flex-row items-center gap-4"
+						className='flex flex-row items-center gap-4'
 						onPress={handleOpenMap}
 						activeOpacity={0.7}
 					>
 						<MapPin
 							size={24}
 							strokeWidth={1.5}
-							color="black"
+							color='black'
 						/>
-						<View className="flex-1">
-							<Text className="font-playfair-semibold text-xl text-black">
+						<View className='flex-1'>
+							<Text className='font-playfair-semibold text-xl text-black'>
 								Address
 							</Text>
 							<Text
-								className="w-[80%] font-poppins text-[#ff2056]"
+								className='w-[80%] font-poppins text-[#ff2056]'
 								numberOfLines={2}
 							>
 								{restaurant.address}
 							</Text>
-							<Text className="mt-1 text-xs text-gray-500">
+							<Text className='mt-1 text-xs text-gray-500'>
 								Tap to get directions
 							</Text>
 						</View>
@@ -383,13 +383,13 @@ export default function RestaurantModalContent({
 				{/* Atmosphere */}
 				{atmosphere_images.length > 0 && (
 					<>
-						<Separator className="my-3 h-[2px] bg-gray-200" />
-						<View className="mb-2 mt-2 flex flex-col gap-4 px-4">
-							<Text className="text-playfair text-lg">Atmosphere</Text>
+						<Separator className='my-3 h-[2px] bg-gray-200' />
+						<View className='mb-2 mt-2 flex flex-col gap-4 px-4'>
+							<Text className='text-playfair text-lg'>Atmosphere</Text>
 							<ScrollView
 								horizontal={true}
 								showsHorizontalScrollIndicator={false}
-								className="overflow-hidden rounded-lg"
+								className='overflow-hidden rounded-lg'
 							>
 								{atmosphere_images.map((image, index) => (
 									<View
@@ -413,7 +413,7 @@ export default function RestaurantModalContent({
 												)}
 												<Image
 													source={image}
-													contentFit="cover"
+													contentFit='cover'
 													priority={index < 2 ? 'high' : 'normal'}
 													style={{
 														width: 250,
@@ -518,19 +518,19 @@ export default function RestaurantModalContent({
 					</View>
 				</View> */}
 			</ScrollView>
-			<View className="flex w-full flex-col items-center gap-2">
-				<Text className="font-semibold text-black">Activate Cashback</Text>
+			<View className='flex w-full flex-col items-center gap-2'>
+				<Text className='font-semibold text-black'>Activate Cashback</Text>
 				<Button
 					onPress={handleCheckIn}
-					className="mb-8 flex w-[80%] flex-row gap-5 rounded-full bg-[#ff2056]"
+					className='mb-8 flex w-[80%] flex-row gap-5 rounded-full bg-[#ff2056]'
 					disabled={isCheckedIn || isLoading}
 				>
 					<EggFried
 						size={16}
-						color="white"
+						color='white'
 					/>
 					<Text
-						className="!text-[10px] font-semibold text-white"
+						className='!text-[10px] font-semibold text-white'
 						style={{ lineHeight: 16 }}
 					>
 						{isCheckedIn ? 'CHECKED IN' : `CHECK IN TO EARN ${cashback_rate}% CASHBACK`}

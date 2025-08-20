@@ -37,17 +37,17 @@ export default function NearbyRestaurants({ locations, isLoading, error }: Nearb
 	}, [refetch]);
 
 	return (
-		<View className="border-t-1 flex w-full flex-col bg-white px-4">
-			<Text className="mt-4 font-playfair-semibold text-2xl text-black">
+		<View className='border-t-1 flex w-full flex-col bg-white px-4'>
+			<Text className='mt-4 font-playfair-semibold text-2xl text-black'>
 				Nearby Restaurants
 			</Text>
 			{isLoading ? (
-				<View className="mt-4 flex flex-col items-center justify-center gap-5">
+				<View className='mt-4 flex flex-col items-center justify-center gap-5'>
 					<RestaurantDisplaySkeleton />
 					<RestaurantDisplaySkeleton />
 				</View>
 			) : locations.length > 0 ? (
-				<View className="mt-4 flex flex-col gap-5 bg-white">
+				<View className='mt-4 flex flex-col gap-5 bg-white'>
 					{locations.map((restaurant, index) => (
 						<RestaurantModal
 							restaurant={restaurant}
@@ -56,15 +56,15 @@ export default function NearbyRestaurants({ locations, isLoading, error }: Nearb
 					))}
 				</View>
 			) : (
-				<View className="flex items-center justify-center gap-4 px-8 py-20">
+				<View className='flex items-center justify-center gap-4 px-8 py-20'>
 					<SearchX
 						size={48}
-						color="#9ca3af"
+						color='#9ca3af'
 					/>
-					<Text className="text-center font-playfair-semibold text-2xl text-gray-500">
+					<Text className='text-center font-playfair-semibold text-2xl text-gray-500'>
 						No Restaurants Found Nearby
 					</Text>
-					<Text className="text-center text-base text-gray-400">
+					<Text className='text-center text-base text-gray-400'>
 						{error
 							? 'There seems to be an error fetching nearby restaurants. Please check back later!'
 							: locationPermission

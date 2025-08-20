@@ -5,8 +5,8 @@ export default function RegisterLayout() {
 	return (
 		<AuthFormProvider>
 			<Stack screenOptions={{ headerShown: false }}>
-				<Stack.Screen name="email-register" />
-				<Stack.Screen name="pass-register" />
+				<Stack.Screen name='email-register' />
+				<Stack.Screen name='pass-register' />
 			</Stack>
 		</AuthFormProvider>
 	);

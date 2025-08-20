@@ -1,24 +1,87 @@
 import { Button } from '@/components/ui/button';
+import useAuth from '@/hooks/useAuth';
+import { isFavorite, modifyFavorite } from '@/services/favorites';
 import { Location } from '@/types/Location';
-import { Heart } from 'lucide-react-native';
-import { useState } from 'react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { Heart, Loader2 } from 'lucide-react-native';
+import { useEffect } from 'react';
+import Animated, {
+	Easing,
+	useAnimatedStyle,
+	useSharedValue,
+	withRepeat,
+	withTiming,
+} from 'react-native-reanimated';
 
 export default function FavoriteButton({ restaurant }: { restaurant: Location }) {
-	const [isFavorite, setIsFavorite] = useState(false);
+	const { user } = useAuth();
+	const queryClient = useQueryClient();
+
+	const rotation = useSharedValue(0);
+	useEffect(() => {
+		rotation.value = withRepeat(
+			withTiming(360, { duration: 800, easing: Easing.linear }),
+			-1,
+			false,
+		);
+	}, [rotation]);
+
+	const spinStyle = useAnimatedStyle(() => ({
+		transform: [{ rotate: `${rotation.value}deg` }],
+	}));
+
+	const queryKey = ['isFavorite', user?.id, restaurant.id] as const;
+
+	const { data: isFavoriteData, isFetching } = useQuery({
+		queryKey,
+		queryFn: () => isFavorite(user!.id, restaurant.id),
+		enabled: Boolean(user?.id && restaurant?.id),
+		staleTime: 1000 * 30,
+	});
+
+	const { mutate: favorite, isPending } = useMutation({
+		mutationFn: () => modifyFavorite(user!.id, restaurant.id),
+		onMutate: async () => {
+			await queryClient.cancelQueries({ queryKey });
+			const previous = queryClient.getQueryData<boolean>(queryKey);
+			queryClient.setQueryData<boolean>(queryKey, (old) => !old);
+			return { previous } as { previous: boolean | undefined };
+		},
+		onError: (_err, _vars, ctx) => {
+			if (ctx?.previous !== undefined) {
+				queryClient.setQueryData(queryKey, ctx.previous);
+			}
+		},
+		onSettled: () => {
+			queryClient.invalidateQueries({ queryKey });
+			queryClient.invalidateQueries({ queryKey: ['favorites', user?.id] });
+		},
+	});
 
 	return (
 		<Button
-			variant="ghost"
-			size="icon"
-			className="rounded-full bg-white shadow-sm"
-			onPress={() => {
-				setIsFavorite(!isFavorite);
-			}}
+			variant='ghost'
+			size='icon'
+			className='rounded-full bg-white shadow-sm'
+			onPress={() => favorite()}
+			disabled={!user?.id || isPending}
+			accessibilityRole='button'
+			accessibilityLabel={isFavoriteData ? 'Remove from favorites' : 'Add to favorites'}
 		>
-			<Heart
-				size={18}
-				color={isFavorite ? 'red' : 'black'}
-			/>
+			{isFetching || isPending ? (
+				<Animated.View style={spinStyle}>
+					<Loader2
+						size={18}
+						color='#ff2056'
+					/>
+				</Animated.View>
+			) : (
+				<Heart
+					size={18}
+					color={isFavoriteData ? '#ff2056' : 'black'}
+					strokeWidth={2.25}
+				/>
+			)}
 		</Button>
 	);
 }

@@ -62,7 +62,7 @@ export default function LocationLogo({
 					<Image
 						source={EggorLogo}
 						style={{ width: iconSize, height: iconSize }}
-						contentFit="contain"
+						contentFit='contain'
 					/>
 				</Animated.View>
 			)}
@@ -71,7 +71,7 @@ export default function LocationLogo({
 				<Image
 					source={{ uri: logo_url }}
 					style={{ width: '100%', height: '100%' }}
-					contentFit="cover"
+					contentFit='cover'
 					transition={200}
 					onLoadStart={() => setIsLoading(true)}
 					onLoad={() => setIsLoading(false)}
@@ -81,12 +81,12 @@ export default function LocationLogo({
 					}}
 				/>
 			) : (
-				<View className="flex h-full w-full flex-col items-center justify-center bg-gray-100">
+				<View className='flex h-full w-full flex-col items-center justify-center bg-gray-100'>
 					<UtensilsCrossed
 						size={iconSize}
-						color="#6B7280"
+						color='#6B7280'
 					/>
-					<Text className="mt-2 text-center text-xs text-gray-400">
+					<Text className='mt-2 text-center text-xs text-gray-400'>
 						No image available
 					</Text>
 				</View>

@@ -11,11 +11,11 @@ export default function BankAccountCard({
 }) {
 	return (
 		<View
-			className="flex flex-col gap-2 rounded-3xl border-2 bg-white p-4"
+			className='flex flex-col gap-2 rounded-3xl border-2 bg-white p-4'
 			style={{ borderColor: color ? color : '#ff2056' }}
 		>
-			<Text className="text-lg font-semibold">{account.name}</Text>
-			<Text className="text-sm">**** {account.mask}</Text>
+			<Text className='text-lg font-semibold'>{account.name}</Text>
+			<Text className='text-sm'>**** {account.mask}</Text>
 		</View>
 	);
 }

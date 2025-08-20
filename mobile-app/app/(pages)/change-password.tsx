@@ -40,17 +40,17 @@ export default function ChangePassword() {
 
 	if (isSuccess) {
 		return (
-			<SafeAreaView className="flex flex-1 flex-col bg-white">
-				<View className="mx-5 flex flex-1 flex-col items-center justify-center gap-4">
+			<SafeAreaView className='flex flex-1 flex-col bg-white'>
+				<View className='mx-5 flex flex-1 flex-col items-center justify-center gap-4'>
 					<PartyPopper
 						size={80}
-						color="#ff2056"
+						color='#ff2056'
 						strokeWidth={1.5}
 					/>
-					<Text className="text-center font-poppins text-2xl text-gray-500">
+					<Text className='text-center font-poppins text-2xl text-gray-500'>
 						Password updated successfully
 					</Text>
-					<Text className="text-md text-center font-poppins text-gray-500">
+					<Text className='text-md text-center font-poppins text-gray-500'>
 						You will be redirected to the account page in 3 seconds.
 					</Text>
 				</View>
@@ -59,91 +59,91 @@ export default function ChangePassword() {
 	}
 
 	return (
-		<SafeAreaView className="flex flex-1 flex-col bg-white">
-			<View className="mb-5 flex flex-col items-start gap-8">
+		<SafeAreaView className='flex flex-1 flex-col bg-white'>
+			<View className='mb-5 flex flex-col items-start gap-8'>
 				<Pressable
 					onPress={() => router.back()}
-					className="mx-5 mt-2"
+					className='mx-5 mt-2'
 				>
 					<ChevronLeft
 						size={20}
-						color="#ff2056"
+						color='#ff2056'
 					/>
 				</Pressable>
-				<View className="flex flex-col">
-					<Text className="ml-5 font-playfair-semibold text-6xl text-[#ff2056]">
+				<View className='flex flex-col'>
+					<Text className='ml-5 font-playfair-semibold text-6xl text-[#ff2056]'>
 						Choose a new password!
 					</Text>
 				</View>
 			</View>
 
-			<View className="m-4 mb-10 gap-12">
-				<View className="flex flex-col gap-4">
-					<Text className="font-poppins text-lg text-gray-500">Choose a password.</Text>
-					<View className="relative">
+			<View className='m-4 mb-10 gap-12'>
+				<View className='flex flex-col gap-4'>
+					<Text className='font-poppins text-lg text-gray-500'>Choose a password.</Text>
+					<View className='relative'>
 						<Input
-							placeholder="Password"
+							placeholder='Password'
 							value={password}
 							onChangeText={(text) => setPassword(text)}
-							autoComplete="password"
+							autoComplete='password'
 							secureTextEntry={!showPassword}
-							className="min-h-[70px] rounded-md border-0 bg-white p-6 text-black shadow-sm"
+							className='min-h-[70px] rounded-md border-0 bg-white p-6 text-black shadow-sm'
 						/>
 						<Pressable
-							className="absolute bottom-0 right-6 top-5 items-center justify-center"
+							className='absolute bottom-0 right-6 top-5 items-center justify-center'
 							onPress={() => setShowPassword(!showPassword)}
 						>
 							{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
 						</Pressable>
 					</View>
-					<View className="mt-6 flex flex-col">
-						<Text className="font-poppins text-sm text-gray-500">
+					<View className='mt-6 flex flex-col'>
+						<Text className='font-poppins text-sm text-gray-500'>
 							Password must include the following:
 						</Text>
-						<Text className="font-poppins text-sm text-gray-500">
+						<Text className='font-poppins text-sm text-gray-500'>
 							At least 1 uppercase letter
 						</Text>
-						<Text className="font-poppins text-sm text-gray-500">
+						<Text className='font-poppins text-sm text-gray-500'>
 							At least 1 lowercase letter
 						</Text>
-						<Text className="font-poppins text-sm text-gray-500">
+						<Text className='font-poppins text-sm text-gray-500'>
 							At least 1 number
 						</Text>
-						<Text className="font-poppins text-sm text-gray-500">
+						<Text className='font-poppins text-sm text-gray-500'>
 							At least 1 special character
 						</Text>
-						<Text className="font-poppins text-sm text-gray-500">
+						<Text className='font-poppins text-sm text-gray-500'>
 							At least 8 characters long
 						</Text>
 					</View>
 				</View>
-				<View className="gap-4">
-					<Text className="font-poppins text-lg text-gray-500">
+				<View className='gap-4'>
+					<Text className='font-poppins text-lg text-gray-500'>
 						Confirm your password.
 					</Text>
 					<Input
-						placeholder="Confirm Password"
+						placeholder='Confirm Password'
 						value={confirmPassword}
 						onChangeText={(text) => setConfirmPassword(text)}
-						autoCapitalize="none"
-						autoComplete="password"
+						autoCapitalize='none'
+						autoComplete='password'
 						secureTextEntry={true}
-						className="min-h-[70px] rounded-md border-0 bg-white p-6 text-black shadow-sm"
+						className='min-h-[70px] rounded-md border-0 bg-white p-6 text-black shadow-sm'
 					/>
-					<Text className="font-poppins text-sm text-gray-500">
+					<Text className='font-poppins text-sm text-gray-500'>
 						Must match the password above.
 					</Text>
 				</View>
 			</View>
 
-			<View className="mt-10 flex flex-col items-center justify-center">
+			<View className='mt-10 flex flex-col items-center justify-center'>
 				<Button
-					size="lg"
-					className="mb-10 w-[350px] items-center justify-center rounded-lg bg-[#ff2056]"
+					size='lg'
+					className='mb-10 w-[350px] items-center justify-center rounded-lg bg-[#ff2056]'
 					onPress={() => update()}
 					disabled={!isFormValid || isPending}
 				>
-					<Text className="font-poppins text-xl text-white">
+					<Text className='font-poppins text-xl text-white'>
 						{isPending ? 'UPDATING...' : 'UPDATE PASSWORD'}
 					</Text>
 				</Button>
