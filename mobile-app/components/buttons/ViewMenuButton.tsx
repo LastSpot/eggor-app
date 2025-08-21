@@ -1,8 +1,8 @@
-import { Linking, TouchableOpacity } from 'react-native';
-import { SquareMenu } from 'lucide-react-native';
-import { Text } from '../ui/text';
 import { getMenu } from '@/services/menu';
 import { useQuery } from '@tanstack/react-query';
+import { SquareMenu } from 'lucide-react-native';
+import { Linking, TouchableOpacity } from 'react-native';
+import { Text } from '../ui/text';
 
 export default function ViewMenuButton({ location_id }: { location_id: number }) {
 	const { data: menuUrl } = useQuery({

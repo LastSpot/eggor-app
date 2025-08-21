@@ -10,6 +10,7 @@ export function devEnv() {
 }
 
 export function capitalizeFirstLetter(str: string) {
+	if (!str) return '';
 	const str_split = str.split(' ');
 	const capitalized = str_split.map((word) => {
 		return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
@@ -37,4 +38,8 @@ export function formatDate(date: string) {
 		hour: '2-digit',
 		minute: '2-digit',
 	});
+}
+
+export function formatAddress(street_address: string, city: string, state: string, zip: string) {
+	return `${capitalizeFirstLetter(street_address)}, ${capitalizeFirstLetter(city)}, ${state} ${zip}`;
 }

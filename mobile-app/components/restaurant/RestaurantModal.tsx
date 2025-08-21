@@ -11,9 +11,9 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { ChevronDown } from 'lucide-react-native';
 import { useCallback, useEffect, useState } from 'react';
 import { Modal, Pressable, View } from 'react-native';
+import ShareButton from '../buttons/ShareButton';
 import RestaurantDisplayCard from './RestaurantDisplayCard';
 import RestaurantModalContent from './RestaurantModalContent';
-import ShareButton from '../buttons/ShareButton';
 
 interface RestaurantModalProps {
 	restaurant: Location;

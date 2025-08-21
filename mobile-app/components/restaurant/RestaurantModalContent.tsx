@@ -22,8 +22,8 @@ import {
 	View,
 } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
-import RestaurantAtmosphereSkeleton from './RestaurantAtmosphereSkeleton';
 import ViewMenuButton from '../buttons/ViewMenuButton';
+import RestaurantAtmosphereSkeleton from './RestaurantAtmosphereSkeleton';
 
 const { width: screenWidth } = Dimensions.get('window');
 
