@@ -6,7 +6,7 @@ import { useEffect, useMemo } from 'react';
 export default function PlaidRedirectPage() {
 	// Deep link to your app with original query params preserved (fallback/manual open)
 	const deepLink = useMemo(() => {
-		if (typeof window === 'undefined') return 'eggor://plaid-redirect';
+		if (typeof window === 'undefined') return 'eggor://wallet';
 		const search = window.location.search || '';
 		return `eggor://wallet${search}`;
 	}, []);
