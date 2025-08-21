@@ -19,7 +19,7 @@ export default function PlaidRedirectPage() {
 	}, []);
 
 	return (
-		<main className='flex min-h-screen items-center justify-center p-6'>
+		<main className='font-poppins flex min-h-screen items-center justify-center p-6'>
 			<div className='w-full max-w-md text-center'>
 				<h1 className='mb-3 text-2xl font-semibold'>Redirecting…</h1>
 				<p className='text-muted-foreground mb-6'>
@@ -32,12 +32,6 @@ export default function PlaidRedirectPage() {
 						className='bg-foreground text-background inline-flex items-center justify-center rounded-md px-4 py-2 hover:opacity-90'
 					>
 						Open Eggor app
-					</Link>
-					<Link
-						href='/'
-						className='text-primary text-sm underline underline-offset-4'
-					>
-						Return to website
 					</Link>
 				</div>
 
