@@ -145,6 +145,26 @@ async def process_added_transaction(transaction: TransactionInsert, user_id: str
 		latitude = transaction.location.lat
 		longitude = transaction.location.lon
 
+		# Insert all posted transactions
+		await insert_transaction(
+			user_id,
+			None,
+			amount,
+			0,
+			0,
+			authorized_date,
+			None,
+			None,
+			location_name,
+			address,
+			city,
+			state,
+			zipcode,
+			country,
+			latitude,
+			longitude,
+		)
+
 		location_response = await location_match(
 			location_name,
 			address,
