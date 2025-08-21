@@ -1,9 +1,9 @@
-import type { Metadata } from 'next';
-import { Poppins, Playfair } from 'next/font/google';
-import './globals.css';
-import { Analytics } from '@vercel/analytics/next';
-import { Toaster } from 'sonner';
 import { QueryProvider } from '@/components/QueryProvider';
+import { Analytics } from '@vercel/analytics/next';
+import type { Metadata } from 'next';
+import { Playfair, Poppins } from 'next/font/google';
+import { Toaster } from 'sonner';
+import './globals.css';
 
 const poppins = Poppins({
 	subsets: ['latin'],
@@ -27,12 +27,16 @@ export default function RootLayout({
 }>) {
 	return (
 		<QueryProvider>
-			<html lang="en" suppressHydrationWarning>
-				<body
-					className={`${playfair.className} ${poppins.className}  antialiased`}
-				>
+			<html
+				lang='en'
+				suppressHydrationWarning
+			>
+				<body className={`${playfair.className} ${poppins.className} antialiased`}>
 					{children}
-					<Toaster position="top-center" expand={true} />
+					<Toaster
+						position='top-center'
+						expand={true}
+					/>
 					<Analytics />
 				</body>
 			</html>

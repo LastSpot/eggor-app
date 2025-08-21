@@ -31,6 +31,7 @@ async def create_link_token(user_id: str, plaid_access_token: str = None):
 		client_name='Eggor',
 		country_codes=[CountryCode('US')],
 		language='en',
+		# redirect_uri='https://web.eggor.app/plaid-redirect.html',
 	)
 
 	# If an access_token is provided, we are in "update mode".

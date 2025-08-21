@@ -15,29 +15,27 @@ export async function updateSession(request: NextRequest) {
 					return request.cookies.getAll();
 				},
 				setAll(cookiesToSet) {
-					cookiesToSet.forEach(({ name, value }) =>
-						request.cookies.set(name, value)
-					);
+					cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
 					supabaseResponse = NextResponse.next({
 						request,
 					});
 					cookiesToSet.forEach(({ name, value, options }) =>
-						supabaseResponse.cookies.set(name, value, options)
+						supabaseResponse.cookies.set(name, value, options),
 					);
 				},
 			},
-		}
+		},
 	);
 
 	const authRoutes: (string | RegExp)[] = ['/reset-password'];
 
 	const legalRoutes: (string | RegExp)[] = ['/privacy', '/terms'];
 
+	const plaidRoutes: (string | RegExp)[] = ['/plaid-redirect'];
+
 	const matchesRoute = (pathname: string, patterns: (string | RegExp)[]) =>
 		patterns.some((pattern) =>
-			pattern instanceof RegExp
-				? pattern.test(pathname)
-				: pathname.startsWith(pattern)
+			pattern instanceof RegExp ? pattern.test(pathname) : pathname.startsWith(pattern),
 		);
 
 	const {
@@ -49,14 +47,13 @@ export async function updateSession(request: NextRequest) {
 	if (
 		!user &&
 		!matchesRoute(pathname, legalRoutes) &&
-		!matchesRoute(pathname, authRoutes)
+		!matchesRoute(pathname, authRoutes) &&
+		!matchesRoute(pathname, plaidRoutes)
 	) {
 		const url = request.nextUrl.clone();
 		url.pathname = '/';
 		url.search = '';
-		return NextResponse.redirect(
-			new URL(process.env.NEXT_PUBLIC_LANDING_URL!)
-		);
+		return NextResponse.redirect(new URL(process.env.NEXT_PUBLIC_LANDING_URL!));
 	}
 
 	// IMPORTANT: You *must* return the supabaseResponse object as it is.
