@@ -8,7 +8,7 @@ export default function PlaidRedirectPage() {
 	const deepLink = useMemo(() => {
 		if (typeof window === 'undefined') return 'eggor://plaid-redirect';
 		const search = window.location.search || '';
-		return `eggor://plaid-redirect${search}`;
+		return `eggor://wallet${search}`;
 	}, []);
 
 	useEffect(() => {
