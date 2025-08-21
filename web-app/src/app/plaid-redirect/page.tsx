@@ -12,16 +12,22 @@ export default function PlaidRedirectPage() {
 	}, []);
 
 	useEffect(() => {
-		// Helpful for verifying OAuth/Link redirect params in Safari
-		if (typeof window !== 'undefined') {
-			console.log('[Plaid Redirect] location:', window.location.href);
-		}
-	}, []);
+		if (typeof window === 'undefined') return;
+
+		// Try to auto-open the app
+		const t = setTimeout(() => {
+			// replace() avoids adding an extra entry in history
+			window.location.replace(deepLink);
+		}, 50);
+
+		// Cleanup
+		return () => clearTimeout(t);
+	}, [deepLink]);
 
 	return (
 		<main className='font-poppins flex min-h-screen items-center justify-center p-6'>
 			<div className='w-full max-w-md text-center'>
-				<h1 className='mb-3 text-2xl font-semibold'>Redirecting…</h1>
+				<h1 className='mb-3 text-2xl font-semibold text-[#ff2056]'>Redirecting…</h1>
 				<p className='text-muted-foreground mb-6'>
 					If your app didn’t open automatically, tap the button below.
 				</p>
@@ -29,7 +35,7 @@ export default function PlaidRedirectPage() {
 				<div className='flex flex-col items-center gap-3'>
 					<Link
 						href={deepLink}
-						className='bg-foreground text-background inline-flex items-center justify-center rounded-md px-4 py-2 hover:opacity-90'
+						className='inline-flex items-center justify-center rounded-md bg-[#ff2056] px-4 py-2 text-white hover:opacity-90'
 					>
 						Open Eggor app
 					</Link>
