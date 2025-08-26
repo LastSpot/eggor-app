@@ -20,8 +20,7 @@ async def get_current_user(token: str = Depends(oauth2_scheme)):
 		response = supabase_client.auth.get_user(token)
 		if not response or not response.user:
 			raise credentials_exception
-		user_id: str = response.user.id
-		return user_id
+		return {'user_id': response.user.id, 'email': response.user.email}
 	except Exception:
 		raise credentials_exception
 

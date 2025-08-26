@@ -12,9 +12,10 @@ from app.plaid.schemas import (
 )
 from app.plaid.services import (
 	create_link_token,
-	exchange_public_token,
+	get_access_token,
 	get_accounts,
 	remove_item,
+	success_link,
 )
 
 
@@ -24,10 +25,10 @@ plaid_router = APIRouter()
 @plaid_router.post('/create-link-token')
 async def create_link_token_route(
 	request: Request,
-	user_id: validate_user,
+	user_data: validate_user,
 	create_link_token_data: Optional[CreateLinkToken] = None,
 ):
-	params = {'user_id': user_id}
+	params = {'user_id': user_data['user_id']}
 
 	try:
 		if create_link_token_data and create_link_token_data.plaid_access_token:
@@ -46,12 +47,14 @@ async def create_link_token_route(
 @limiter.limit('10/minute')
 async def exchange_public_token_route(
 	request: Request,
-	user_id: validate_user,
+	user_data: validate_user,
 	exchange_public_token_data: ExchangePublicToken,
 ):
 	try:
-		response = await exchange_public_token(
-			user_id, exchange_public_token_data.public_token
+		response = await success_link(
+			user_data['user_id'],
+			exchange_public_token_data.institution_id,
+			exchange_public_token_data.public_token,
 		)
 		return response
 	except Exception as e:
@@ -60,10 +63,23 @@ async def exchange_public_token_route(
 		)
 
 
-@plaid_router.get('/get-accounts', response_model=List[GetAccountsResponse])
-async def get_accounts_route(request: Request, user_id: validate_user):
+@plaid_router.get('/get-access-token/{institution_id}')
+async def get_access_token_route(
+	request: Request, user_data: validate_user, institution_id: str
+):
 	try:
-		response = await get_accounts(user_id)
+		response = await get_access_token(user_data['user_id'], institution_id)
+		return {'access_token': response}
+	except Exception as e:
+		raise HTTPException(
+			status_code=400, detail=f'Error in get access token route: {str(e)}'
+		)
+
+
+@plaid_router.get('/get-accounts', response_model=List[GetAccountsResponse])
+async def get_accounts_route(request: Request, user_data: validate_user):
+	try:
+		response = await get_accounts(user_data['user_id'])
 		return response
 	except Exception as e:
 		raise HTTPException(
@@ -73,10 +89,10 @@ async def get_accounts_route(request: Request, user_id: validate_user):
 
 @plaid_router.post('/unlink-item')
 async def unlink_item_route(
-	request: Request, user_id: validate_user, remove_item_data: RemoveItem
+	request: Request, user_data: validate_user, remove_item_data: RemoveItem
 ):
 	try:
-		await remove_item(user_id, remove_item_data.institution_id)
+		await remove_item(user_data['user_id'], remove_item_data.institution_id)
 		return
 	except Exception as e:
 		raise HTTPException(

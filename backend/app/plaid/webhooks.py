@@ -22,7 +22,10 @@ async def log_transaction_route(
 	request: Request, sync_updates_webhook: SyncUpdatesWebhook
 ):
 	if sync_updates_webhook.webhook_type != 'TRANSACTIONS':
-		response_payload = {'message': 'Not a transaction webhook'}
+		response_payload = {
+			'message': 'Not a transaction webhook',
+			'item_id': sync_updates_webhook.item_id,
+		}
 		logger.info(
 			'POST /plaid/webhooks/log-transaction response: %s', response_payload
 		)
@@ -30,7 +33,8 @@ async def log_transaction_route(
 
 	if sync_updates_webhook.webhook_code != 'SYNC_UPDATES_AVAILABLE':
 		response_payload = {
-			'message': f'Not interested in this webhook - {sync_updates_webhook.webhook_code}'
+			'message': f'Not interested in this webhook - {sync_updates_webhook.webhook_code}',
+			'item_id': sync_updates_webhook.item_id,
 		}
 		logger.info(
 			'POST /plaid/webhooks/log-transaction response: %s', response_payload
@@ -41,7 +45,10 @@ async def log_transaction_route(
 		settings.app_environment == 'prod'
 		and sync_updates_webhook.environment != 'production'
 	):
-		response_payload = {'message': 'Not a production webhook'}
+		response_payload = {
+			'message': 'Not a production webhook',
+			'item_id': sync_updates_webhook.item_id,
+		}
 		logger.info(
 			'POST /plaid/webhooks/log-transaction response: %s', response_payload
 		)

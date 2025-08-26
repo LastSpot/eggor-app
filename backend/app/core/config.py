@@ -19,6 +19,8 @@ class Settings(BaseSettings):
 
 	redis_url: str
 
+	stripe_secret_key: str
+
 	model_config = SettingsConfigDict(env_file='.env', env_file_encoding='utf-8')
 
 

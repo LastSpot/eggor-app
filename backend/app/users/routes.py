@@ -21,9 +21,9 @@ async def log_in_route(request: Request, user_credentials: UserLogIn):
 
 @user_router.delete('/delete')
 @limiter.limit('5/minute')
-async def delete_user_route(request: Request, user_id: validate_user):
+async def delete_user_route(request: Request, user_data: validate_user):
 	try:
-		response = await delete_user(user_id)
+		response = await delete_user(user_data['user_id'])
 		return response
 	except Exception as e:
 		raise HTTPException(

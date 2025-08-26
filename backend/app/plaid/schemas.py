@@ -9,6 +9,7 @@ class CreateLinkToken(BaseModel):
 
 class ExchangePublicToken(BaseModel):
 	public_token: str
+	institution_id: str
 
 
 class Balance(BaseModel):
