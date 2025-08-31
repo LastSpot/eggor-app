@@ -62,7 +62,12 @@ export default function UnlinkDialog({
 							variant='outline'
 							className='bg-white text-black active:bg-white active:text-black'
 						>
-							<Text className='font-poppins-medium text-lg'>Cancel</Text>
+							<Text
+								className='text-center font-poppins-medium text-lg'
+								style={{ lineHeight: 20 }}
+							>
+								Cancel
+							</Text>
 						</Button>
 					</DialogClose>
 					<DialogClose asChild>
@@ -71,7 +76,10 @@ export default function UnlinkDialog({
 							className='bg-[#FF2056] active:bg-[#FF2056]'
 							disabled={loading}
 						>
-							<Text className='font-poppins-medium text-lg text-white'>
+							<Text
+								className='font-poppins-medium text-lg text-white'
+								style={{ lineHeight: 22 }}
+							>
 								{loading ? 'Unlinking...' : 'Unlink'}
 							</Text>
 						</Button>

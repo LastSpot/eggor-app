@@ -53,6 +53,20 @@ export default function AppDrawerContent(props: DrawerContentComponentProps) {
 							)}
 						</Pressable>
 						<Pressable
+							onPress={() => router.push('/(pages)/payout-account')}
+							className='px-4 py-3'
+						>
+							{({ pressed }) => (
+								<Text
+									className={`font-playfair-semibold text-2xl ${
+										pressed ? 'text-gray-600' : 'text-black'
+									}`}
+								>
+									Payout Account
+								</Text>
+							)}
+						</Pressable>
+						<Pressable
 							onPress={() =>
 								WebBrowser.openBrowserAsync('https://eggor.framer.website/contact')
 							}

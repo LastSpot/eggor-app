@@ -7,7 +7,7 @@ export default function NotFoundScreen() {
 	return (
 		<SafeAreaView className='flex-1 bg-white'>
 			<View className='flex-1 items-center justify-center gap-y-4 p-8'>
-				<Text className='animate-bounce text-9xl font-bold text-[#D2042D]'>404</Text>
+				<Text className='animate-bounce text-9xl font-bold text-[#ff2056]'>404</Text>
 				<View className='items-center'>
 					<Text className='text-3xl font-bold tracking-tighter'>
 						Oops! Page not found.
@@ -20,8 +20,13 @@ export default function NotFoundScreen() {
 					href='/'
 					asChild
 				>
-					<Button className='mt-4 rounded-full bg-[#D2042D] py-3'>
-						<Text className='text-xl font-semibold text-white'>Go to Homepage</Text>
+					<Button className='mt-4 rounded-full bg-[#ff2056] py-3'>
+						<Text
+							className='text-center text-xl font-semibold text-white'
+							style={{ lineHeight: 18 }}
+						>
+							Go to Homepage
+						</Text>
 					</Button>
 				</Link>
 			</View>

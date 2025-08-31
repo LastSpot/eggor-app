@@ -34,7 +34,7 @@ export default function BankCollapse({
 						.hex(),
 				}}
 			>
-				<View className='flex flex-row items-center gap-2'>
+				<View className='flex min-w-0 flex-1 flex-row items-center gap-2'>
 					{item.institution_logo ? (
 						<Image
 							src={`data:image/png;base64,${item.institution_logo}`}
@@ -50,12 +50,14 @@ export default function BankCollapse({
 						className={`text-sm font-semibold text-${
 							item.institution_color ?? 'black'
 						}`}
+						numberOfLines={2}
+						ellipsizeMode='tail'
 					>
 						{item.institution_name}
 					</Text>
 				</View>
 
-				<View className='flex flex-row items-center gap-2'>
+				<View className='flex shrink-0 flex-row items-center gap-2'>
 					<ModifyButton
 						institution_id={item.institution_id}
 						loading={loading}

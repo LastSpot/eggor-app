@@ -1,6 +1,4 @@
 import { api } from '@/lib/api';
-import { supabase } from '@/lib/supabase';
-import { devEnv } from '@/lib/utils';
 import type { PlaidItem } from '@/types/Plaid';
 import type { LinkSuccess } from 'react-native-plaid-link-sdk';
 
@@ -16,28 +14,15 @@ export const getPlaidLinkToken = async (access_token?: string) => {
 	}
 };
 
-export const checkLinkSession = async (metadata: LinkSuccess['metadata'], public_token: string) => {
+export const successLink = async (metadata: LinkSuccess['metadata'], public_token: string) => {
+	const account_ids = metadata.accounts.map((account) => account.id);
 	const institution_id = metadata.institution?.id;
-	const plaid_items_table = devEnv() ? 'dev_plaid_items' : 'plaid_items';
-
-	const { data, error } = await supabase
-		.from(plaid_items_table)
-		.select('*')
-		.eq('institution_id', institution_id);
-	if (error) {
-		throw error;
-	}
-	if (data.length === 0) {
-		await exchangePublicToken(public_token);
-	}
-	return;
-};
-
-const exchangePublicToken = async (publicToken: string) => {
 	const path = '/plaid/exchange-public-token';
 	try {
 		await api.post(path, {
-			public_token: publicToken,
+			public_token: public_token,
+			institution_id: institution_id,
+			account_ids: account_ids,
 		});
 		return;
 	} catch (error) {
@@ -45,18 +30,14 @@ const exchangePublicToken = async (publicToken: string) => {
 	}
 };
 
-export const getPlaidAccessToken = async (institution_id: string) => {
-	const plaid_items_table = devEnv() ? 'dev_plaid_items' : 'plaid_items';
-
-	const { data, error } = await supabase
-		.from(plaid_items_table)
-		.select('*')
-		.eq('institution_id', institution_id)
-		.single();
-	if (error) {
+export const getPlaidAccessToken = async (institution_id: string): Promise<string> => {
+	const path = `/plaid/get-access-token/${institution_id}`;
+	try {
+		const response = await api.get(path);
+		return response.data.access_token;
+	} catch (error) {
 		throw error;
 	}
-	return data.access_token;
 };
 
 export async function getPlaidAccounts(): Promise<PlaidItem[]> {

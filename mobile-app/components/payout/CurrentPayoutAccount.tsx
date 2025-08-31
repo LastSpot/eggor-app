@@ -1,0 +1,42 @@
+import { Text } from '@/components/ui/text';
+import { CurrentPayoutAccountData } from '@/types/Payout';
+import { CreditCard } from 'lucide-react-native';
+import { View } from 'react-native';
+import { Separator } from '../ui/separator';
+
+export default function CurrentPayoutAccount({
+	currentPayoutAccount,
+}: {
+	currentPayoutAccount: CurrentPayoutAccountData | null;
+}) {
+	if (!currentPayoutAccount) return null;
+
+	return (
+		<View className='px-4'>
+			<View className='mb-4 mt-4 flex flex-row items-center justify-between'>
+				<Text className='text-lg font-semibold text-[#ff2056]'>Current payout account</Text>
+			</View>
+			<View className='flex flex-row items-center justify-between rounded-xl border border-gray-200 p-4'>
+				<View className='flex min-w-0 flex-1 flex-row items-center gap-3'>
+					<CreditCard
+						size={20}
+						color='#374151'
+					/>
+					<View className='min-w-0 flex-1'>
+						<Text
+							className='text-base font-medium text-black'
+							numberOfLines={1}
+							ellipsizeMode='tail'
+						>
+							{currentPayoutAccount.institution_name}
+						</Text>
+						<Text className='text-xs text-gray-700'>
+							Account ending in {currentPayoutAccount.plaid_account_mask}
+						</Text>
+					</View>
+				</View>
+			</View>
+			<Separator className='my-6 bg-gray-400' />
+		</View>
+	);
+}

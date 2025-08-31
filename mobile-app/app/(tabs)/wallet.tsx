@@ -2,6 +2,7 @@ import { Separator } from '@/components/ui/separator';
 import { Text } from '@/components/ui/text';
 import AddBankButton from '@/components/wallet/AddBankButton';
 import BankCollapse from '@/components/wallet/BankCollapse';
+import { formatCurrency } from '@/lib/utils';
 import { getBalance } from '@/services/balance';
 import { getPlaidAccounts } from '@/services/plaid';
 import { PlaidItem } from '@/types/Plaid';
@@ -42,7 +43,11 @@ export default function Wallet() {
 						Rewards Balance
 					</Text>
 					<Text className='text-4xl text-white'>
-						{isFetching ? '$0' : walletData ? `$${walletData?.balance}` : '$0'}
+						{isFetching
+							? '$0'
+							: walletData
+								? formatCurrency(walletData?.balance)
+								: '$0'}
 					</Text>
 				</View>
 				<View className='mb-5 mt-5 flex flex-col gap-4 px-2'>
@@ -73,7 +78,7 @@ export default function Wallet() {
 					) : walletData && walletData?.accounts?.length > 0 ? (
 						walletData?.accounts.map((account: PlaidItem, index: number) => (
 							<BankCollapse
-								key={`${account.institution_id}-${index}`}
+								key={`${index}`}
 								item={account}
 								loading={isFetching}
 								onSuccess={refetch}
@@ -101,7 +106,7 @@ export default function Wallet() {
 					loading={isFetching}
 					onSuccess={refetch}
 				/>
-				<Text className='text-center text-gray-500'>
+				<Text className='mb-10 text-center text-gray-500'>
 					Note: always select all the accounts you want to connect regardless of session.
 				</Text>
 			</ScrollView>

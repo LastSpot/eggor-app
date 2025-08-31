@@ -5,6 +5,7 @@ import type {
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { type ParamListBase, type TabNavigationState } from '@react-navigation/native';
 import { withLayoutContext } from 'expo-router';
+import { Text } from 'react-native';
 
 const { Navigator } = createMaterialTopTabNavigator();
 
@@ -48,19 +49,70 @@ export default function TopTabs() {
 			<MaterialTopTabs.Screen
 				name='transactions'
 				options={{
-					title: 'TRANSACTIONS',
+					tabBarLabel: ({ color }) => (
+						<Text
+							numberOfLines={1}
+							ellipsizeMode='tail'
+							adjustsFontSizeToFit
+							minimumFontScale={0.8}
+							style={{
+								color,
+								fontSize: 12,
+								textTransform: 'uppercase',
+								fontWeight: 'bold',
+								fontFamily: 'Poppins',
+								textAlign: 'center',
+							}}
+						>
+							Transactions
+						</Text>
+					),
 				}}
 			/>
 			<MaterialTopTabs.Screen
 				name='checkins'
 				options={{
-					title: 'CHECK INS',
+					tabBarLabel: ({ color }) => (
+						<Text
+							numberOfLines={1}
+							ellipsizeMode='tail'
+							adjustsFontSizeToFit
+							minimumFontScale={0.8}
+							style={{
+								color,
+								fontSize: 12,
+								textTransform: 'uppercase',
+								fontWeight: 'bold',
+								fontFamily: 'Poppins',
+								textAlign: 'center',
+							}}
+						>
+							Check Ins
+						</Text>
+					),
 				}}
 			/>
 			<MaterialTopTabs.Screen
 				name='favorites'
 				options={{
-					title: 'FAVORITES',
+					tabBarLabel: ({ color }) => (
+						<Text
+							numberOfLines={1}
+							ellipsizeMode='tail'
+							adjustsFontSizeToFit
+							minimumFontScale={0.8}
+							style={{
+								color,
+								fontSize: 12,
+								textTransform: 'uppercase',
+								fontWeight: 'bold',
+								fontFamily: 'Poppins',
+								textAlign: 'center',
+							}}
+						>
+							Favorites
+						</Text>
+					),
 				}}
 			/>
 		</MaterialTopTabs>

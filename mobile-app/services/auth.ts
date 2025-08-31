@@ -1,6 +1,7 @@
 import { api } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
 import { capitalizeFirstLetter, devEnv } from '@/lib/utils';
+import { insertBalance } from './balance';
 
 export async function emailRegister(name: string, email: string, password: string) {
 	const { data, error } = await supabase.auth.signUp({
@@ -15,10 +16,9 @@ export async function emailRegister(name: string, email: string, password: strin
 	if (error) {
 		throw error;
 	}
-	await supabase.from('balances').insert({
-		user_id: data.user?.id,
-		balance: 0,
-	});
+	if (data.user?.id) {
+		await insertBalance(data.user?.id, 0);
+	}
 }
 
 export async function emailLogin(email: string, password: string) {

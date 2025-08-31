@@ -18,9 +18,9 @@ export default function MapMarker({
 	showNames: boolean;
 }) {
 	const { data: todaysRate } = useQuery({
-		queryKey: ['cashbackRate', String(location?.id)],
+		queryKey: ['cashbackRate', location?.id],
 		queryFn: async () => {
-			const cashbackRates = await getCashbackRate(String(location?.id));
+			const cashbackRates = await getCashbackRate(location?.id);
 			if (!cashbackRates) return '0';
 
 			const weekdays = [
@@ -52,11 +52,21 @@ export default function MapMarker({
 			<Pressable onPress={() => setSelected(location)}>
 				<View className='items-center'>
 					<View className='h-10 w-10 items-center justify-center rounded-full'>
-						<Egg
-							size={42}
-							color='#ff2056'
-							fill={'#ff2056'}
-						/>
+						<View
+							style={{
+								shadowColor: '#000',
+								shadowOpacity: 0.22,
+								shadowRadius: 6,
+								shadowOffset: { width: 0, height: 2 },
+								elevation: 3,
+							}}
+						>
+							<Egg
+								size={42}
+								color='#ff2056'
+								fill={'#ff2056'}
+							/>
+						</View>
 						<Text
 							className='absolute p-1 font-poppins-medium text-xs font-bold text-white'
 							numberOfLines={1}

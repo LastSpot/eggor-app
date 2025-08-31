@@ -51,7 +51,7 @@ export default function RestaurantDisplayCard({
 				/>
 				{/* Rewards Badge */}
 				<View
-					className='absolute right-3 top-3 h-16 w-16 items-center justify-center rounded-full bg-[#ff2056]'
+					className='absolute right-3 top-3 h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-[#ff2056]'
 					style={{
 						backgroundColor: '#ff2056',
 						width: 56,
@@ -59,8 +59,20 @@ export default function RestaurantDisplayCard({
 						borderRadius: 28,
 					}}
 				>
-					<Text className='text-sm font-bold text-white'>{cashback_rate}%</Text>
-					<Text className='text-[6px] font-medium text-white'>REWARDS</Text>
+					<Text
+						className='text-lg font-bold text-white'
+						numberOfLines={1}
+						adjustsFontSizeToFit
+					>
+						{cashback_rate}%
+					</Text>
+					<Text
+						className='text-[8px] font-medium text-white'
+						numberOfLines={1}
+						adjustsFontSizeToFit
+					>
+						REWARDS
+					</Text>
 				</View>
 			</View>
 
