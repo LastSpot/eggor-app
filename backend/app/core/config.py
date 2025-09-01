@@ -7,7 +7,6 @@ from slowapi.util import get_remote_address
 
 class Settings(BaseSettings):
 	app_name: str = 'Eggor API'
-	app_version: str = '1.0.0'
 	app_environment: str = 'dev'
 
 	supabase_url: str

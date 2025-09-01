@@ -33,8 +33,8 @@ exclude = [
 line-length = 88
 indent-width = 4
 
-# Assume Python 3.9
-target-version = "py39"
+# Assume Python 3.11
+target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]
@@ -109,3 +109,35 @@ filterwarnings = [
 
 # Recommended to avoid asyncio warnings with pytest-asyncio + pytest 8
 asyncio_mode = "auto"
+[project]
+name = "eggor-api"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Michael"}
+]
+readme = "README.md"
+requires-python = ">=3.13,<4.0"
+dependencies = [
+    "fastapi[all] (>=0.116.1,<0.117.0)",
+    "supabase (>=2.18.1,<3.0.0)",
+    "plaid-python (>=36.0.0,<37.0.0)",
+    "stripe (>=12.5.0,<13.0.0)",
+    "pytest (>=8.4.1,<9.0.0)",
+    "pydantic (>=2.11.7,<3.0.0)",
+    "slowapi (>=0.1.9,<0.2.0)",
+    "redis (>=6.4.0,<7.0.0)",
+    "rq (>=2.5.0,<3.0.0)",
+    "ruff (>=0.12.11,<0.13.0)",
+    "pydantic-settings (>=2.10.1,<3.0.0)",
+    "sentry-sdk (>=2.35.1,<3.0.0)",
+    "pytest-asyncio (>=1.1.0,<2.0.0)"
+]
+
+[tool.poetry]
+packages = [{ include = "app" }]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

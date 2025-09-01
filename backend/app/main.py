@@ -81,7 +81,6 @@ async def custom_rate_limit_exceeded_handler(request: Request, exc: RateLimitExc
 async def info():
 	return {
 		'api_name': settings.app_name,
-		'api_version': settings.app_version,
 		'app_environment': settings.app_environment,
 	}
 

@@ -9,6 +9,17 @@ async def test_modify_user_balance(test_user_id):
 	user_id = test_user_id
 	amount = 100.5
 
+	current_balance_response = (
+		supabase_client.table('balances')
+		.select('balance')
+		.eq('user_id', user_id)
+		.limit(1)
+		.maybe_single()
+		.execute()
+	)
+
+	current_balance = current_balance_response.data['balance']
+
 	await modify_user_balance(user_id, amount)
 
 	response = (
@@ -20,7 +31,9 @@ async def test_modify_user_balance(test_user_id):
 		.execute()
 	)
 
-	assert response.data['balance'] == amount, 'Addition to balance does not match'
+	assert response.data['balance'] == current_balance + amount, (
+		'Addition to balance does not match'
+	)
 
 	await modify_user_balance(user_id, amount * -1)
 
@@ -33,4 +46,6 @@ async def test_modify_user_balance(test_user_id):
 		.execute()
 	)
 
-	assert response.data['balance'] == 0, 'Subtraction from balance does not match'
+	assert response.data['balance'] == current_balance, (
+		'Subtraction from balance does not match'
+	)
