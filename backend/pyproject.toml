@@ -33,8 +33,8 @@ exclude = [
 line-length = 88
 indent-width = 4
 
-# Assume Python 3.11
-target-version = "py311"
+# Assume Python 3.13
+target-version = "py313"
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]
@@ -117,7 +117,7 @@ authors = [
     {name = "Michael"}
 ]
 readme = "README.md"
-requires-python = ">=3.13,<4.0"
+requires-python = ">=3.13,<3.14"
 dependencies = [
     "fastapi[all] (>=0.116.1,<0.117.0)",
     "supabase (>=2.18.1,<3.0.0)",

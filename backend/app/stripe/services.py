@@ -18,11 +18,19 @@ async def create_account(user_id: str, email: str):
 			capabilities={'transfers': {'requested': True}},
 		)
 		await insert_stripe_account(user_id, account.id)
-		await generate_onboarding_link(user_id)
+		onboarding_link = await generate_onboarding_link(user_id)
 
-		return account
+		return onboarding_link
 	except Exception as e:
 		raise HTTPException(status_code=400, detail=f'Error creating account: {str(e)}')
+
+
+async def delete_account(user_id: str):
+	try:
+		account = await get_stripe_account(user_id)
+		stripe.Account.delete(account['account_id'])
+	except Exception as e:
+		raise HTTPException(status_code=400, detail=f'Error deleting account: {str(e)}')
 
 
 async def insert_stripe_account(user_id: str, account_id: str):

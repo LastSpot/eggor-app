@@ -1,5 +1,5 @@
 from pydantic import BaseModel
 
 
-class TransferPayout(BaseModel):
+class Payout(BaseModel):
 	amount: int

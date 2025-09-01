@@ -1,8 +1,20 @@
 from fastapi import HTTPException
 
+from app.balances.services import insert_balance
 from app.core.config import settings
 from app.core.supabase import supabase_client
 from app.plaid.services import remove_item
+from app.stripe.services import delete_account
+
+
+async def set_up_user(user_id: str):
+	try:
+		await insert_balance(user_id, 0)
+
+	except Exception as e:
+		raise HTTPException(
+			status_code=400, detail=f'Error in set up user service: {str(e)}'
+		)
 
 
 async def log_in(email: str, password: str):
@@ -36,8 +48,9 @@ async def delete_user(user_id: str):
 		for item in item_response.data:
 			await remove_item(user_id, item['institution_id'])
 
-		delete_response = supabase_client.auth.admin.delete_user(user_id)
-		return delete_response
+		supabase_client.auth.admin.delete_user(user_id)
+		await delete_account(user_id)
+		return
 	except Exception as e:
 		raise HTTPException(
 			status_code=400, detail=f'Error in delete user service: {str(e)}'

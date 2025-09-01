@@ -16,7 +16,14 @@ This backend is built with a modern and robust technology stack:
 
 ## Documentation
 
-For detailed documentation, including setup, configuration, and available commands, please see the [**docs**](./docs/README.md) directory.
+For setup, configuration, Poetry workflow, and commands, see the [**docs**](./docs/README.md) directory. Quick start:
+
+```bash
+# from repo root
+poetry --directory backend env use 3.13.7
+poetry --directory backend install
+poetry --directory backend run fastapi dev
+```
 
 ## Contact
 

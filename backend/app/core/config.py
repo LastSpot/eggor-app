@@ -20,6 +20,8 @@ class Settings(BaseSettings):
 
 	stripe_secret_key: str
 
+	internal_secret_key: str
+
 	model_config = SettingsConfigDict(env_file='.env', env_file_encoding='utf-8')
 
 

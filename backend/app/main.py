@@ -10,6 +10,8 @@ from app.core.config import limiter, settings
 from app.core.logging_config import setup_logging
 from app.core.middleware import LoggingMiddleware
 from app.core.security import get_current_user
+from app.internal.plaid.routes import plaid_internal_router
+from app.internal.security import validate_internal_secret_key
 from app.plaid.routes import plaid_router
 from app.plaid.sandbox.webhooks import plaid_sandbox_webhooks_router
 from app.plaid.webhooks import plaid_webhooks_router
@@ -62,6 +64,12 @@ app.include_router(
 	plaid_sandbox_webhooks_router,
 	prefix='/plaid/sandbox/webhooks',
 	tags=['Plaid Sandbox Webhooks'],
+)
+app.include_router(
+	plaid_internal_router,
+	prefix='/internal',
+	tags=['Internal'],
+	dependencies=[Depends(validate_internal_secret_key)],
 )
 
 

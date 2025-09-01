@@ -1,75 +1,95 @@
 # Project Commands
 
-This document lists the essential commands for managing and running the backend application.
+This document lists the essential commands for managing and running the backend application using Poetry.
 
 ---
 
-## Environment Setup
+## Environment Setup (Poetry)
 
-### Windows PowerShell
+All commands are intended to run from the `backend` directory (or use `--directory backend`).
 
-To set up the development environment on Windows:
+### 1) Ensure Poetry and Python are available (Python 3.13.7)
 
-```powershell
-cd backend
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-```
+-   Install Poetry: https://python-poetry.org/docs/#installation
+-   Use a consistent Python version on macOS and Windows (recommended: 3.11 or 3.12)
 
-To use a specific Python version (via the Python launcher):
+Set Poetry to use Python 3.13.7 for this project:
 
 ```powershell
-py -3.10 -m venv .venv
+# Windows PowerShell
+poetry env use 3.13.7
 ```
-
-### Linux/macOS
-
-To set up the development environment on Linux or macOS:
 
 ```bash
-cd backend
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+# Linux/macOS
+poetry env use python3.13
 ```
 
-To use a specific Python version (if installed from the python.org installer):
+### 2) Install dependencies
 
 ```bash
-python3.10 -m venv .venv
+poetry install
 ```
 
-Replace 3.10 with your installed version (e.g., 3.11, 3.12).
+Tip: From the repo root, you can run `poetry --directory backend install`.
+
+### 3) Running commands with Poetry
+
+There are two ways:
+
+-   Way 1 — Use the `poetry run` prefix (simple, recommended)
+
+```bash
+poetry run fastapi dev
+poetry run uvicorn app.main:app --reload
+```
+
+-   Way 2 — Activate the venv from the command Poetry prints (Poetry 2.x)
+
+Windows PowerShell (run inside backend/):
+
+```powershell
+poetry env activate
+# Copy the printed command (starts with & "C:\\...Activate.ps1") and run it
+fastapi dev
+```
+
+Linux/macOS (run inside backend/):
+
+```bash
+poetry env activate
+# Copy the printed command (source .../bin/activate) and run it
+fastapi dev
+```
+
+Note: In Poetry 2.x, `poetry shell` is not available. Use one of the two methods above.
 
 ---
 
 ## Running the Application
 
-The following commands are cross-platform and should be run in the terminal where you activated the virtual environment.
-
 ### Development Server
 
-This command starts the FastAPI development server with hot-reloading enabled. The application will be available at `http://localhost:8000`.
+Start the FastAPI dev server with hot-reload at `http://localhost:8000`:
 
 ```bash
-fastapi dev
+poetry run fastapi dev
 ```
 
 ### Production Server
 
-To start the FastAPI server in production mode:
+Start the FastAPI server in production mode:
 
 ```bash
-fastapi run
+poetry run fastapi run
 ```
 
-### Custom Server Configuration
+### Custom Server Configuration (uvicorn)
 
-For custom server configurations using uvicorn directly (example with uvicorn):
+Run uvicorn directly (example with reload during development):
 
 ```bash
-uvicorn app.main:app --host 0.0.0.0 --reload
+poetry run uvicorn app.main:app --host 0.0.0.0 --reload
 ```
 
 ### Exposing Local Server with Ngrok
@@ -122,6 +142,52 @@ For a quick, temporary tunnel without any pre-configuration, use the following c
 
 ```bash
 ngrok http 8000
+```
+
+---
+
+## Common Poetry Commands
+
+-   Install deps (create/update venv as needed):
+
+```bash
+poetry install
+```
+
+-   Add a runtime dependency (example):
+
+```bash
+poetry add requests
+```
+
+-   Add a dev dependency (example):
+
+```bash
+poetry add --group dev pytest
+```
+
+-   Update lockfile and install changes:
+
+```bash
+poetry lock --no-update && poetry install
+```
+
+-   Export pinned requirements.txt (if a deployment still needs it):
+
+```bash
+poetry export -f requirements.txt -o requirements.txt --without-hashes
+```
+
+-   Show dependency tree:
+
+```bash
+poetry show --tree
+```
+
+-   Validate `pyproject.toml`:
+
+```bash
+poetry check
 ```
 
 Once executed, ngrok will provide a public URL that you can use to access your local application from the internet.
