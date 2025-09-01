@@ -12,6 +12,7 @@ from app.core.middleware import LoggingMiddleware
 from app.core.security import get_current_user
 from app.internal.plaid.routes import plaid_internal_router
 from app.internal.security import validate_internal_secret_key
+from app.payout.routes import payout_router
 from app.plaid.routes import plaid_router
 from app.plaid.sandbox.webhooks import plaid_sandbox_webhooks_router
 from app.plaid.webhooks import plaid_webhooks_router
@@ -49,6 +50,8 @@ if settings.app_environment == 'dev':
 
 app.add_middleware(SlowAPIMiddleware)
 
+# Routes
+app.include_router(user_router, prefix='/user', tags=['User Auth'])
 
 app.include_router(
 	plaid_router,
@@ -56,7 +59,6 @@ app.include_router(
 	tags=['Plaid'],
 	dependencies=[Depends(get_current_user)],
 )
-app.include_router(user_router, prefix='/user', tags=['User Auth'])
 app.include_router(
 	plaid_webhooks_router, prefix='/plaid/webhooks', tags=['Plaid Webhooks']
 )
@@ -65,6 +67,14 @@ app.include_router(
 	prefix='/plaid/sandbox/webhooks',
 	tags=['Plaid Sandbox Webhooks'],
 )
+
+app.include_router(
+	payout_router,
+	prefix='/payout',
+	tags=['Payout'],
+	dependencies=[Depends(get_current_user)],
+)
+
 app.include_router(
 	plaid_internal_router,
 	prefix='/internal',
