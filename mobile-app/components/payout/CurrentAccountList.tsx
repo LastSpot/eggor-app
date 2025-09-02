@@ -8,14 +8,10 @@ export default function CurrentAccountList({
 	sections,
 	selectedAccount,
 	setSelectedAccount,
-	isFetching,
-	refetch,
 }: {
 	sections: { title: string; color?: string; access_token: string; data: PlaidAccount[] }[];
 	selectedAccount: { account_id: string; access_token: string } | null;
 	setSelectedAccount: (account: { account_id: string; access_token: string }) => void;
-	isFetching: boolean;
-	refetch: () => void;
 }) {
 	return (
 		<View className='flex-1 px-4'>
@@ -68,8 +64,6 @@ export default function CurrentAccountList({
 				)}
 				ItemSeparatorComponent={() => <View className='h-2' />}
 				stickySectionHeadersEnabled={false}
-				refreshing={isFetching}
-				onRefresh={refetch}
 				ListFooterComponent={<View className='h-6' />}
 			/>
 		</View>

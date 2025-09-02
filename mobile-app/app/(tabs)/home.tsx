@@ -1,7 +1,7 @@
 import SearchBar from '@/components/home/SearchBar';
 import NearbyRestaurants from '@/components/restaurant/NearbyRestaurants';
 import { getNearbyLocations } from '@/services/locations';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useCallback } from 'react';
 import {
 	Keyboard,
@@ -22,7 +22,9 @@ export default function Home() {
 	} = useQuery({
 		queryKey: ['nearbyLocations'],
 		queryFn: () => getNearbyLocations(['restaurant']),
-		staleTime: 0,
+		staleTime: 60000,
+		refetchOnWindowFocus: false,
+		placeholderData: keepPreviousData,
 	});
 
 	const onRefresh = useCallback(() => {
@@ -38,7 +40,7 @@ export default function Home() {
 				<ScrollView
 					refreshControl={
 						<RefreshControl
-							refreshing={isLoading}
+							refreshing={isFetching}
 							onRefresh={onRefresh}
 							tintColor='#ff2056' // iOS loading wheel color - rose
 							colors={['#ff2056', '#e01c4a']} // Android loading wheel colors - rose shades
@@ -50,7 +52,7 @@ export default function Home() {
 						<SearchBar />
 						<NearbyRestaurants
 							locations={nearbyLocations || []}
-							isLoading={isFetching}
+							isLoading={isLoading}
 							error={error ? true : false}
 						/>
 					</View>

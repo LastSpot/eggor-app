@@ -7,7 +7,7 @@ import { getLocationImages } from '@/services/locations';
 import { getCashbackRate } from '@/services/rates';
 import { CashbackRate } from '@/types/CashbackRate';
 import { Location } from '@/types/Location';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ChevronDown } from 'lucide-react-native';
 import { useCallback, useEffect, useState } from 'react';
 import { Modal, Pressable, View } from 'react-native';
@@ -39,6 +39,7 @@ export default function RestaurantModal({
 }: RestaurantModalProps) {
 	const { user } = useAuth();
 	const [isModalVisible, setIsModalVisible] = useState(visible);
+	const queryClient = useQueryClient();
 
 	const {
 		data: modalData,
@@ -87,13 +88,25 @@ export default function RestaurantModal({
 			}
 			return insertCheckin(user.id, String(restaurant.id));
 		},
-		onSuccess: () => {
-			refetch();
+		onMutate: async () => {
+			await queryClient.cancelQueries({ queryKey: ['checkedIn', restaurant.id] });
+			const previous = queryClient.getQueryData(['checkedIn', restaurant.id]);
+			queryClient.setQueryData(['checkedIn', restaurant.id], true);
+			return { previous };
 		},
-		onError: (error) => {
+		onError: (error, _variables, context) => {
+			if (context?.previous !== undefined) {
+				queryClient.setQueryData(['checkedIn', restaurant.id], context.previous);
+			}
 			if (devEnv()) {
 				console.error('Check-in failed:', error);
 			}
+		},
+		onSuccess: () => {
+			refetch();
+			queryClient.invalidateQueries({ queryKey: ['modalData', restaurant.id] });
+			// Do not invalidate the whole nearby list to avoid list refresh/blink
+			queryClient.invalidateQueries({ queryKey: ['checkedIn', restaurant.id] });
 		},
 	});
 
