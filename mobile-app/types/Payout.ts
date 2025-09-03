@@ -1,5 +1,4 @@
 export type CurrentPayoutAccountData = {
-	plaid_account_id: string;
-	plaid_account_mask: string;
-	institution_name: string;
+	bank_name: string;
+	last4: string;
 };

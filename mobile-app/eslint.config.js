@@ -18,14 +18,16 @@ module.exports = defineConfig([
 			'@typescript-eslint/no-explicit-any': 'error',
 			'simple-import-sort/imports': 'off',
 			'simple-import-sort/exports': 'off',
-			'unused-imports/no-unused-imports': 'error',
-			'unused-imports/no-unused-vars': [
+			'unused-imports/no-unused-imports': 'off',
+			'unused-imports/no-unused-vars': 'off',
+			'@typescript-eslint/no-unused-vars': [
 				'error',
 				{
 					vars: 'all',
 					varsIgnorePattern: '^_',
 					args: 'after-used',
 					argsIgnorePattern: '^_',
+					ignoreRestSiblings: true,
 				},
 			],
 			'sort-imports': 'off',

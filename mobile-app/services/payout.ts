@@ -4,25 +4,13 @@ import { supabase } from '@/lib/supabase';
 export const getCurrentPayoutAccount = async () => {
 	const { data, error } = await supabase
 		.from('payout_accounts')
-		.select('plaid_account_id, plaid_account_mask, institution_name')
+		.select('bank_name, last4')
 		.limit(1)
 		.maybeSingle();
 	if (error) {
 		throw error;
 	}
 	return data;
-};
-
-export const payoutSetupCheck = async () => {
-	const { data, error } = await supabase
-		.from('stripe_accounts')
-		.select('account_id')
-		.limit(1)
-		.maybeSingle();
-	if (error) {
-		throw error;
-	}
-	return data?.account_id ? true : false;
 };
 
 export const payoutSetupStart = async () => {
@@ -40,15 +28,16 @@ export const payoutSetupStart = async () => {
 	}
 };
 
-export const updatePayoutAccount = async (
-	account_id: string,
-	access_token: string,
-	institution_name: string,
-) => {
+export const updatePayoutAccount = async () => {
 	const path = '/payout/update-account';
 	try {
-		const response = await api.post(path, { account_id, access_token, institution_name });
-		return response.data;
+		const response = await api.get(path);
+		const link = response.data.update_account_link;
+		const url: unknown = typeof link === 'string' ? link : link?.url;
+		if (typeof url !== 'string' || !/^https?:\/\//.test(url)) {
+			throw new Error('Invalid Stripe update account link');
+		}
+		return url;
 	} catch (error) {
 		throw error;
 	}

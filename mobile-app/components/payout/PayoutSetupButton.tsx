@@ -6,7 +6,7 @@ import { Alert, Linking, View } from 'react-native';
 
 export default function PayoutSetupButton() {
 	const { mutate, isPending } = useMutation({
-		mutationFn: () => payoutSetupStart(),
+		mutationFn: payoutSetupStart,
 		onSuccess(data) {
 			const handleSuccess = async () => {
 				try {
@@ -14,7 +14,7 @@ export default function PayoutSetupButton() {
 					if (!supported) throw new Error('Unsupported URL');
 					await Linking.openURL(data);
 				} catch {
-					Alert.alert('Error opening URL');
+					Alert.alert('Error opening setup account link');
 				}
 			};
 			handleSuccess();
