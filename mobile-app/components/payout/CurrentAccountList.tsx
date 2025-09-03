@@ -9,9 +9,18 @@ export default function CurrentAccountList({
 	selectedAccount,
 	setSelectedAccount,
 }: {
-	sections: { title: string; color?: string; access_token: string; data: PlaidAccount[] }[];
-	selectedAccount: { account_id: string; access_token: string } | null;
-	setSelectedAccount: (account: { account_id: string; access_token: string }) => void;
+	sections: {
+		institution_name: string;
+		color?: string;
+		access_token: string;
+		data: PlaidAccount[];
+	}[];
+	selectedAccount: { account_id: string; access_token: string; institution_name: string } | null;
+	setSelectedAccount: (account: {
+		account_id: string;
+		access_token: string;
+		institution_name: string;
+	}) => void;
 }) {
 	return (
 		<View className='flex-1 px-4'>
@@ -20,7 +29,9 @@ export default function CurrentAccountList({
 				keyExtractor={(item: PlaidAccount) => item.account_id}
 				renderSectionHeader={({ section }) => (
 					<View className='mb-4 mt-4 flex flex-row items-center justify-between'>
-						<Text className='text-lg font-semibold text-black'>{section.title}</Text>
+						<Text className='text-lg font-semibold text-black'>
+							{section.institution_name}
+						</Text>
 					</View>
 				)}
 				renderItem={({ item, section }) => (
@@ -29,6 +40,7 @@ export default function CurrentAccountList({
 							setSelectedAccount({
 								account_id: item.account_id,
 								access_token: section.access_token,
+								institution_name: section.institution_name,
 							})
 						}
 						className='flex flex-row items-center justify-between rounded-xl border border-gray-200 p-4'
@@ -57,6 +69,7 @@ export default function CurrentAccountList({
 								setSelectedAccount({
 									account_id: item.account_id,
 									access_token: section.access_token,
+									institution_name: section.institution_name,
 								})
 							}
 						/>

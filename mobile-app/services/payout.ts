@@ -22,17 +22,13 @@ export const payoutSetupCheck = async () => {
 	if (error) {
 		throw error;
 	}
-	return data ? true : false;
+	return data?.account_id ? true : false;
 };
 
-export const payoutSetupStart = async (
-	account_id: string,
-	access_token: string,
-	institution_name: string,
-) => {
+export const payoutSetupStart = async () => {
 	const path = '/payout/set-up';
 	try {
-		const response = await api.post(path, { account_id, access_token, institution_name });
+		const response = await api.get(path);
 		const link = response.data.onboarding_link;
 		const url: unknown = typeof link === 'string' ? link : link?.url;
 		if (typeof url !== 'string' || !/^https?:\/\//.test(url)) {

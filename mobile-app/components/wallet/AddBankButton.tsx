@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { devEnv } from '@/lib/utils';
-import { successLink, getPlaidLinkToken } from '@/services/plaid';
+import { getPlaidLinkToken, successLink } from '@/services/plaid';
 import { useMutation } from '@tanstack/react-query';
 import { Text } from 'react-native';
 import { LinkSuccess, create, open } from 'react-native-plaid-link-sdk';
