@@ -1,6 +1,6 @@
+import { getCurrentWeekdayRate } from '@/lib/utils';
 import { recentlyCheckedIn } from '@/services/check-in';
 import { getCashbackRate } from '@/services/rates';
-import { CashbackRate } from '@/types/CashbackRate';
 import { Location } from '@/types/Location';
 import { MarkerView } from '@rnmapbox/maps';
 import { useQuery } from '@tanstack/react-query';
@@ -25,24 +25,7 @@ export default function MapMarker({
 
 			if (!cashbackRates) return '0';
 
-			const weekdays = [
-				'Sunday',
-				'Monday',
-				'Tuesday',
-				'Wednesday',
-				'Thursday',
-				'Friday',
-				'Saturday',
-			];
-			const currentWeekday = new Date().getDay();
-			const currentWeekdayName = weekdays[currentWeekday];
-
-			const todaysRate =
-				(cashbackRates as CashbackRate[])?.find(
-					(rate) => rate.weekday === currentWeekdayName,
-				)?.rate ?? '0';
-
-			return todaysRate;
+			return getCurrentWeekdayRate(cashbackRates);
 		},
 	});
 

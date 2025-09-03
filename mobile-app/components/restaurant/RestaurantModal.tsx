@@ -1,11 +1,11 @@
 import FavoriteButton from '@/components/buttons/FavoriteButton';
 import { Button } from '@/components/ui/button';
 import useAuth from '@/hooks/useAuth';
-import { devEnv } from '@/lib/utils';
+import { devEnv, getCurrentWeekdayRate } from '@/lib/utils';
 import { insertCheckin, recentlyCheckedIn } from '@/services/check-in';
 import { getLocationImages } from '@/services/locations';
 import { getCashbackRate } from '@/services/rates';
-import { CashbackRate } from '@/types/CashbackRate';
+
 import { Location } from '@/types/Location';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ChevronDown } from 'lucide-react-native';
@@ -54,28 +54,11 @@ export default function RestaurantModal({
 				getCashbackRate(restaurant.id),
 			]);
 
-			const weekdays = [
-				'Sunday',
-				'Monday',
-				'Tuesday',
-				'Wednesday',
-				'Thursday',
-				'Friday',
-				'Saturday',
-			];
-			const currentWeekday = new Date().getDay();
-			const currentWeekdayName = weekdays[currentWeekday];
-
-			const todaysRate =
-				(cashbackRates as CashbackRate[])?.find(
-					(rate) => rate.weekday === currentWeekdayName,
-				)?.rate ?? '0';
-
 			return {
 				isCheckedIn,
 				foodImages: food_urls,
 				atmosphereImages: atmosphere_urls,
-				cashbackRate: todaysRate,
+				cashbackRate: getCurrentWeekdayRate(cashbackRates),
 				cashbackRates,
 			};
 		},
