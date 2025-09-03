@@ -1,4 +1,4 @@
-import { CashbackRate } from '@/types/CashbackRate';
+import { Rate } from '@/types/Rate';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
@@ -45,15 +45,14 @@ export function formatAddress(street_address: string, city: string, state: strin
 	return `${capitalizeFirstLetter(street_address)}, ${capitalizeFirstLetter(city)}, ${state} ${zip}`;
 }
 
-export function getCurrentWeekdayRate(cashbackRates: CashbackRate[]) {
+export function getCurrentWeekdayRate(rates: Rate[]) {
 	const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 	const currentWeekday = new Date().getDay();
 	const currentWeekdayName = weekdays[currentWeekday];
 
 	const todaysRate =
-		(cashbackRates as CashbackRate[])?.find((rate) => rate.weekday === currentWeekdayName)
-			?.rate ?? '0';
+		(rates as Rate[])?.find((rate) => rate.weekday === currentWeekdayName)?.cashback ?? 0;
 
 	return todaysRate;
 }

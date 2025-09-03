@@ -20,7 +20,7 @@ export default function RestaurantDisplayCard({
 	handleCheckIn: () => void;
 	isLoading: boolean;
 	displayImage: string;
-	cashback_rate: string;
+	cashback_rate: number;
 }) {
 	return (
 		<View

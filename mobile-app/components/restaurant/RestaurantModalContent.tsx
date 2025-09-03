@@ -4,8 +4,8 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { Separator } from '@/components/ui/separator';
 import { Text } from '@/components/ui/text';
 import { capitalizeFirstLetter } from '@/lib/utils';
-import { CashbackRate } from '@/types/CashbackRate';
 import { Location } from '@/types/Location';
+import { Rate } from '@/types/Rate';
 import { Image } from 'expo-image';
 import { ChevronDown, EggFried, MapPin, Utensils } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
@@ -43,8 +43,8 @@ export default function RestaurantModalContent({
 	isLoading: boolean;
 	foods_images: string[];
 	atmosphere_images: string[];
-	cashback_rate: string;
-	cashback_rates: CashbackRate[];
+	cashback_rate: number;
+	cashback_rates: Rate[];
 }) {
 	const scrollViewRef = useRef<ScrollView>(null);
 	const [currentIndex, setCurrentIndex] = useState(0);
@@ -305,7 +305,7 @@ export default function RestaurantModalContent({
 								>
 									<View className='flex flex-row items-center gap-4'>
 										<Text className='text-sm font-bold text-black'>
-											{rate.rate}%
+											{rate.cashback}%
 										</Text>
 										<Text className='text-sm font-bold text-black'>
 											{rate.weekday}

@@ -22,9 +22,6 @@ export default function MapMarker({
 		queryKey: ['cashbackRate', location?.id],
 		queryFn: async () => {
 			const cashbackRates = await getCashbackRate(location?.id);
-
-			if (!cashbackRates) return '0';
-
 			return getCurrentWeekdayRate(cashbackRates);
 		},
 	});
@@ -86,7 +83,7 @@ export default function MapMarker({
 							numberOfLines={1}
 							adjustsFontSizeToFit
 						>
-							{cashbackRate ?? '0'}%
+							{cashbackRate ?? 0}%
 						</Text>
 					</View>
 					{showNames && (

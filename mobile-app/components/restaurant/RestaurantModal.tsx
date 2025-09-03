@@ -143,7 +143,7 @@ export default function RestaurantModal({
 					isLoading={isBusy}
 					foods_images={modalData?.foodImages ?? []}
 					atmosphere_images={modalData?.atmosphereImages ?? []}
-					cashback_rate={modalData?.cashbackRate ?? '0'}
+					cashback_rate={modalData?.cashbackRate ?? 0}
 					cashback_rates={modalData?.cashbackRates ?? []}
 				/>
 			</Modal>
@@ -160,7 +160,7 @@ export default function RestaurantModal({
 						handleCheckIn={handleCheckIn}
 						isLoading={isBusy}
 						displayImage={modalData?.foodImages[0] ?? ''}
-						cashback_rate={modalData?.cashbackRate ?? '0'}
+						cashback_rate={modalData?.cashbackRate ?? 0}
 					/>
 				</Pressable>
 			)}
