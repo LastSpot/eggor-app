@@ -26,6 +26,13 @@ export function formatCurrency(amount: number) {
 	});
 }
 
+export function formatCentsDisplay(centsStr: string) {
+	if (!centsStr) return '';
+	const cents = parseInt(centsStr, 10);
+	if (isNaN(cents)) return '';
+	return (cents / 100).toFixed(2);
+}
+
 export function isValidEmail(email: string) {
 	const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 	return emailRegex.test(email);

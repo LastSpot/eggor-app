@@ -7,8 +7,9 @@ import { getBalance } from '@/services/balance';
 import { getPlaidAccounts } from '@/services/plaid';
 import { PlaidItem } from '@/types/Plaid';
 import { useQuery } from '@tanstack/react-query';
-import { EggFried, Landmark, SearchX } from 'lucide-react-native';
-import { RefreshControl, SafeAreaView, ScrollView, View } from 'react-native';
+import { Link } from 'expo-router';
+import { EggFried, HandCoins, Landmark, SearchX } from 'lucide-react-native';
+import { RefreshControl, SafeAreaView, ScrollView, TouchableOpacity, View } from 'react-native';
 
 export default function Wallet() {
 	const {
@@ -54,9 +55,24 @@ export default function Wallet() {
 					<Text className='font-playfair-semibold text-4xl text-white'>
 						Rewards Balance
 					</Text>
-					<Text className='text-4xl text-white'>
-						{balanceIsFetching ? '$0' : balance ? formatCurrency(balance) : '$0'}
-					</Text>
+					<View className='flex flex-row items-center justify-between'>
+						<Text className='text-4xl text-white'>
+							{balanceIsFetching ? '$0' : balance ? formatCurrency(balance) : '$0'}
+						</Text>
+						{balance && balance > 0 && (
+							<Link
+								href='/withdraw-balance'
+								asChild
+							>
+								<TouchableOpacity className='flex items-center justify-center'>
+									<HandCoins
+										size={24}
+										color='white'
+									/>
+								</TouchableOpacity>
+							</Link>
+						)}
+					</View>
 				</View>
 				<View className='mb-5 mt-5 flex flex-col gap-4 px-2'>
 					{balanceIsError || accountsIsError ? (
