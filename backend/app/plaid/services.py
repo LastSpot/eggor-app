@@ -124,20 +124,6 @@ async def exchange_public_token(user_id: str, public_token: str):
 		)
 
 
-async def create_stripe_token_from_plaid(plaid_access_token: str, account_id: str):
-	try:
-		request = ProcessorStripeBankAccountTokenCreateRequest(
-			access_token=plaid_access_token,
-			account_id=account_id,
-		)
-		response = plaid_client.processor_stripe_bank_account_token_create(request)
-		return response['stripe_bank_account_token']
-	except Exception as e:
-		raise HTTPException(
-			status_code=400, detail=f'Error in create stripe token service: {str(e)}'
-		)
-
-
 async def get_item(access_token: str):
 	try:
 		request = ItemGetRequest(access_token=access_token)
@@ -192,21 +178,37 @@ async def get_accounts(user_id: str):
 		)
 
 
-async def get_access_token(user_id: str, institution_id: str):
+async def get_access_token(item_id: str):
 	try:
 		response = (
 			supabase_client.table(get_plaid_items_table())
 			.select('access_token')
-			.eq('user_id', user_id)
-			.eq('institution_id', institution_id)
+			.eq('item_id', item_id)
 			.limit(1)
-			.maybe_single()
+			.single()
 			.execute()
 		)
 		return response.data['access_token']
 	except Exception as e:
 		raise HTTPException(
 			status_code=400, detail=f'Error in get access token service: {str(e)}'
+		)
+
+
+async def create_stripe_token_from_plaid(item_id: str, account_id: str):
+	try:
+		access_token = await get_access_token(item_id)
+
+		request = ProcessorStripeBankAccountTokenCreateRequest(
+			access_token=access_token,
+			account_id=account_id,
+		)
+		response = plaid_client.processor_stripe_bank_account_token_create(request)
+
+		return response['stripe_bank_account_token']
+	except Exception as e:
+		raise HTTPException(
+			status_code=400, detail=f'Error in create stripe token service: {str(e)}'
 		)
 
 
@@ -256,4 +258,19 @@ async def transactions_sync(access_token: str, cursor: str = None):
 		raise HTTPException(
 			status_code=400,
 			detail=f'Error in transactions sync service: {str(e)}',
+		)
+
+
+async def check_item_exists(item_id: str):
+	try:
+		response = (
+			supabase_client.table(get_plaid_items_table())
+			.select('*')
+			.eq('item_id', item_id)
+			.execute()
+		)
+		return response.data
+	except Exception as e:
+		raise HTTPException(
+			status_code=400, detail=f'Error in check item exists service: {str(e)}'
 		)

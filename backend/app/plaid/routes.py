@@ -12,7 +12,6 @@ from app.plaid.schemas import (
 )
 from app.plaid.services import (
 	create_link_token,
-	get_access_token,
 	get_accounts,
 	remove_item,
 	success_link,
@@ -60,19 +59,6 @@ async def exchange_public_token_route(
 	except Exception as e:
 		raise HTTPException(
 			status_code=400, detail=f'Error in exchange public token route: {str(e)}'
-		)
-
-
-@plaid_router.get('/get-access-token/{institution_id}')
-async def get_access_token_route(
-	request: Request, user_data: validate_user, institution_id: str
-):
-	try:
-		response = await get_access_token(user_data['user_id'], institution_id)
-		return {'access_token': response}
-	except Exception as e:
-		raise HTTPException(
-			status_code=400, detail=f'Error in get access token route: {str(e)}'
 		)
 
 

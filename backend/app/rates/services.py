@@ -10,11 +10,11 @@ from app.rates.schemas import CashbackRate
 logger = logging.getLogger(__name__)
 
 
-async def get_rate(location_id: str):
+async def get_rate(location_id: int):
 	try:
 		response = (
 			supabase_client.table('rates')
-			.select('*')
+			.select('rate')
 			.eq('location_id', location_id)
 			.limit(1)
 			.single()
@@ -27,7 +27,7 @@ async def get_rate(location_id: str):
 		)
 
 
-def get_today_rate(cashback_rate: list[CashbackRate]):
+def get_today_rate(rates: list[CashbackRate]):
 	current_date = datetime.now().weekday()
 	weekday_dict = {
 		0: 'Monday',
@@ -40,12 +40,11 @@ def get_today_rate(cashback_rate: list[CashbackRate]):
 	}
 	weekday = weekday_dict[current_date]
 
-	rate = next(
-		(
-			entry.get('rate')
-			for entry in cashback_rate
-			if isinstance(entry, dict) and entry.get('weekday') == weekday
-		),
+	match = next(
+		(rates for rate in rates if rate.get('weekday') == weekday),
 		None,
 	)
-	return int(rate) if rate else 0
+	return {
+		'cashback': match.get('cashback'),
+		'total': match.get('total'),
+	}

@@ -4,7 +4,7 @@ from app.balances.services import insert_balance
 from app.core.config import settings
 from app.core.supabase import supabase_client
 from app.plaid.services import remove_item
-from app.stripe.services import delete_account
+from app.stripe.services import delete_stripe_account
 
 
 async def set_up_user(user_id: str):
@@ -49,8 +49,8 @@ async def delete_user(user_id: str):
 			await remove_item(user_id, item['institution_id'])
 
 		supabase_client.auth.admin.delete_user(user_id)
-		await delete_account(user_id)
-		return
+		await delete_stripe_account(user_id)
+
 	except Exception as e:
 		raise HTTPException(
 			status_code=400, detail=f'Error in delete user service: {str(e)}'

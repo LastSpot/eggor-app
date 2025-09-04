@@ -3,10 +3,11 @@ import logging
 from fastapi import APIRouter, Request
 from rq import Retry
 
-from app.core.config import limiter, settings
+from app.core.config import limiter
 from app.plaid.schemas import (
 	SyncUpdatesWebhook,
 )
+from app.plaid.services import check_item_exists
 from app.tasks.jobs import log_transaction_job
 from app.tasks.queue import transactions_queue
 
@@ -41,12 +42,12 @@ async def log_transaction_route(
 		)
 		return response_payload
 
-	if (
-		settings.app_environment == 'prod'
-		and sync_updates_webhook.environment != 'production'
-	):
+	item_exists = await check_item_exists(sync_updates_webhook.item_id)
+
+	if not item_exists:
 		response_payload = {
-			'message': 'Not a production webhook',
+			'message': 'Item not found in database',
+			'environment': sync_updates_webhook.environment,
 			'item_id': sync_updates_webhook.item_id,
 		}
 		logger.info(

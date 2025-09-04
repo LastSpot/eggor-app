@@ -1,22 +1,28 @@
 from fastapi import APIRouter, HTTPException, Request
 
 from app.core.security import validate_user
-from app.payout.schemas import Payout
-from app.payout.services import create_payout, set_up_payout
+from app.payout.schemas import SetupPayoutAccount
+from app.payout.services import set_up_payout, update_payout_account
 
 
 payout_router = APIRouter()
 
 
-@payout_router.get('/set-up')
-async def set_up_payout_route(request: Request, user_data: validate_user):
+@payout_router.post('/set-up')
+async def set_up_payout_route(
+	request: Request, user_data: validate_user, payout_data: SetupPayoutAccount
+):
 	try:
-		onboarding_link = await set_up_payout(user_data['user_id'], user_data['email'])
+		onboarding_link = await set_up_payout(
+			user_data['user_id'],
+			user_data['email'],
+			payout_data.item_id,
+			payout_data.account_id,
+		)
+
 		return {
 			'onboarding_link': onboarding_link,
 			'message': 'Payout set up successfully',
-			'user_id': user_data['user_id'],
-			'user_email': user_data['email'],
 		}
 	except Exception as e:
 		raise HTTPException(
@@ -24,16 +30,12 @@ async def set_up_payout_route(request: Request, user_data: validate_user):
 		)
 
 
-@payout_router.post('/create-payout')
-async def create_payout_route(
-	request: Request,
-	user_data: validate_user,
-	payout_data: Payout,
-):
+@payout_router.get('/update-account')
+async def update_payout_route(request: Request, user_data: validate_user):
 	try:
-		await create_payout(user_data['user_id'], payout_data.amount)
-		return {'message': 'Payout created successfully'}
+		await update_payout_account(user_data['user_id'])
+		return {'message': 'Payout updated successfully'}
 	except Exception as e:
 		raise HTTPException(
-			status_code=400, detail=f'Error in create payout route: {str(e)}'
+			status_code=400, detail=f'Error in update payout route: {str(e)}'
 		)

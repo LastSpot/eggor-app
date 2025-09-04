@@ -2,5 +2,6 @@ from pydantic import BaseModel
 
 
 class CashbackRate(BaseModel):
-	rate: str
+	cashback: int
+	total: int
 	weekday: str
