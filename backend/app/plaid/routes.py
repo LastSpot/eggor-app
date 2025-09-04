@@ -12,6 +12,7 @@ from app.plaid.schemas import (
 )
 from app.plaid.services import (
 	create_link_token,
+	get_access_token_by_institution_id,
 	get_accounts,
 	remove_item,
 	success_link,
@@ -70,6 +71,21 @@ async def get_accounts_route(request: Request, user_data: validate_user):
 	except Exception as e:
 		raise HTTPException(
 			status_code=400, detail=f'Error in get accounts route: {str(e)}'
+		)
+
+
+@plaid_router.get('/get-access-token/{institution_id}')
+async def get_access_token_route(
+	request: Request, user_data: validate_user, institution_id: str
+):
+	try:
+		response = await get_access_token_by_institution_id(
+			institution_id, user_data['user_id']
+		)
+		return response
+	except Exception as e:
+		raise HTTPException(
+			status_code=400, detail=f'Error in get access token route: {str(e)}'
 		)
 
 

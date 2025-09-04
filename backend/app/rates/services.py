@@ -41,7 +41,7 @@ def get_today_rate(rates: list[CashbackRate]):
 	weekday = weekday_dict[current_date]
 
 	match = next(
-		(rates for rate in rates if rate.get('weekday') == weekday),
+		(rate for rate in rates if rate.get('weekday') == weekday),
 		None,
 	)
 	return {

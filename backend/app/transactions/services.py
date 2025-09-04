@@ -190,6 +190,8 @@ async def process_added_transaction(transaction: TransactionInsert, user_id: str
 
 			rate = get_today_rate(rates)
 
+			cashback_rate = rate['cashback']
+
 			if rate:
 				cashback_amount = round(amount * (rate['cashback'] / 100), 2)
 			else:
@@ -200,7 +202,7 @@ async def process_added_transaction(transaction: TransactionInsert, user_id: str
 				transaction_id,
 				amount,
 				cashback_amount,
-				rate,
+				cashback_rate,
 				authorized_date,
 				posted_date,
 				location_id,
