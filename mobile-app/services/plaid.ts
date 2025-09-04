@@ -30,7 +30,7 @@ export const successLink = async (metadata: LinkSuccess['metadata'], public_toke
 	}
 };
 
-export async function getPlaidAccounts(): Promise<PlaidItem[]> {
+export const getPlaidAccounts = async () => {
 	const path = '/plaid/get-accounts';
 
 	try {
@@ -39,7 +39,18 @@ export async function getPlaidAccounts(): Promise<PlaidItem[]> {
 	} catch (error) {
 		throw error;
 	}
-}
+};
+
+export const getAccessTokenByInstitutionId = async (institution_id: string) => {
+	const path = `/plaid/get-access-token/${institution_id}`;
+
+	try {
+		const response = await api.get(path);
+		return response.data;
+	} catch (error) {
+		throw error;
+	}
+};
 
 export const unlinkBank = async (institution_id: string) => {
 	const path = '/plaid/unlink-item';

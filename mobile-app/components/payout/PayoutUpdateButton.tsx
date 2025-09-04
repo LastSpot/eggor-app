@@ -28,7 +28,7 @@ export default function PayoutUpdateButton() {
 				disabled={isPending}
 				className='rounded-3xl bg-[#ff2056]'
 			>
-				<Text>{isPending ? 'Updating payout...' : 'Change payout account'}</Text>
+				<Text>{isPending ? 'Getting information...' : 'Change payout account'}</Text>
 			</Button>
 		</View>
 	);

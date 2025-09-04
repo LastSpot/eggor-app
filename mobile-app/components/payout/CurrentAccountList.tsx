@@ -1,6 +1,6 @@
 import { Checkbox } from '@/components/ui/checkbox';
 import { Text } from '@/components/ui/text';
-import { PlaidAccount } from '@/types/Plaid';
+import { PlaidAccount, PlaidItem } from '@/types/Plaid';
 import { Landmark } from 'lucide-react-native';
 import { SectionList, TouchableOpacity, View } from 'react-native';
 
@@ -9,23 +9,17 @@ export default function CurrentAccountList({
 	selectedAccount,
 	setSelectedAccount,
 }: {
-	sections: {
-		institution_name: string;
-		color?: string;
-		access_token: string;
-		data: PlaidAccount[];
-	}[];
-	selectedAccount: { account_id: string; access_token: string; institution_name: string } | null;
-	setSelectedAccount: (account: {
-		account_id: string;
-		access_token: string;
-		institution_name: string;
-	}) => void;
+	sections: PlaidItem[];
+	selectedAccount: { account_id: string; institution_id: string } | null;
+	setSelectedAccount: (account: { account_id: string; institution_id: string }) => void;
 }) {
 	return (
 		<View className='flex-1 px-4'>
 			<SectionList
-				sections={sections}
+				sections={sections.map((section) => ({
+					...section,
+					data: section.accounts,
+				}))}
 				keyExtractor={(item: PlaidAccount) => item.account_id}
 				renderSectionHeader={({ section }) => (
 					<View className='mb-4 mt-4 flex flex-row items-center justify-between'>
@@ -39,8 +33,7 @@ export default function CurrentAccountList({
 						onPress={() =>
 							setSelectedAccount({
 								account_id: item.account_id,
-								access_token: section.access_token,
-								institution_name: section.institution_name,
+								institution_id: section.institution_id,
 							})
 						}
 						className='flex flex-row items-center justify-between rounded-xl border border-gray-200 p-4'
@@ -68,8 +61,7 @@ export default function CurrentAccountList({
 							onCheckedChange={() =>
 								setSelectedAccount({
 									account_id: item.account_id,
-									access_token: section.access_token,
-									institution_name: section.institution_name,
+									institution_id: section.institution_id,
 								})
 							}
 						/>

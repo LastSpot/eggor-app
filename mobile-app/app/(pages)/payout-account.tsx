@@ -14,19 +14,19 @@ export default function PayoutAccount() {
 	const router = useRouter();
 
 	const {
-		data: PayoutData,
+		data,
 		isFetching,
 		isError,
-		refetch,
+		refetch: payoutAccountRefetch,
 	} = useQuery({
-		queryKey: ['payoutAccounts'],
+		queryKey: ['payout_account'],
 		queryFn: getCurrentPayoutAccount,
 	});
 
 	useFocusEffect(
 		useCallback(() => {
-			refetch();
-		}, [refetch]),
+			payoutAccountRefetch();
+		}, [payoutAccountRefetch]),
 	);
 
 	return (
@@ -52,15 +52,15 @@ export default function PayoutAccount() {
 			</View>
 
 			<CurrentPayoutAccount
-				currentPayoutAccount={PayoutData!}
+				currentPayoutAccount={data!}
 				isLoading={isFetching}
 				isError={isError}
 			/>
 
-			{isError || isFetching ? (
+			{isFetching || isError ? (
 				<></>
-			) : !PayoutData ? (
-				<PayoutSetupButton />
+			) : !data ? (
+				<PayoutSetupButton loading={isFetching} />
 			) : (
 				<PayoutUpdateButton />
 			)}

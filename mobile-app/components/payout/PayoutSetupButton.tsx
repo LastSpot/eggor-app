@@ -4,7 +4,7 @@ import { payoutSetupStart } from '@/services/payout';
 import { useMutation } from '@tanstack/react-query';
 import { Alert, Linking, View } from 'react-native';
 
-export default function PayoutSetupButton() {
+export default function PayoutSetupButton({ loading }: { loading: boolean }) {
 	const { mutate, isPending } = useMutation({
 		mutationFn: payoutSetupStart,
 		onSuccess(data) {
@@ -25,7 +25,7 @@ export default function PayoutSetupButton() {
 		<View className='mx-10 flex flex-col gap-4'>
 			<Button
 				onPress={() => mutate()}
-				disabled={isPending}
+				disabled={isPending || loading}
 				className='rounded-3xl bg-[#ff2056]'
 			>
 				<Text>{isPending ? 'Setting up payout...' : 'Payout Setup'}</Text>

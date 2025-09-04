@@ -12,17 +12,29 @@ import { RefreshControl, SafeAreaView, ScrollView, View } from 'react-native';
 
 export default function Wallet() {
 	const {
-		data: walletData,
-		isFetching,
-		isError,
-		refetch,
+		data: balance,
+		isFetching: balanceIsFetching,
+		isError: balanceIsError,
+		refetch: balanceRefetch,
 	} = useQuery({
-		queryKey: ['walletData'],
-		queryFn: async () => {
-			const [accounts, balance] = await Promise.all([getPlaidAccounts(), getBalance()]);
-			return { accounts, balance };
-		},
+		queryKey: ['balance'],
+		queryFn: getBalance,
 	});
+
+	const {
+		data: accounts,
+		isFetching: accountsIsFetching,
+		isError: accountsIsError,
+		refetch: accountsRefetch,
+	} = useQuery({
+		queryKey: ['bank_accounts'],
+		queryFn: getPlaidAccounts,
+	});
+
+	const onRefresh = () => {
+		balanceRefetch();
+		accountsRefetch();
+	};
 
 	return (
 		<SafeAreaView className='flex-1 bg-white'>
@@ -30,8 +42,8 @@ export default function Wallet() {
 				className='flex flex-1 flex-col bg-white p-2'
 				refreshControl={
 					<RefreshControl
-						refreshing={isFetching}
-						onRefresh={refetch}
+						refreshing={balanceIsFetching || accountsIsFetching}
+						onRefresh={onRefresh}
 						tintColor='#ff2056' // iOS loading wheel color - rose
 						colors={['#ff2056', '#e01c4a']} // Android loading wheel colors - rose shades
 						progressBackgroundColor='#ff2056' // Android background - light rose
@@ -43,15 +55,11 @@ export default function Wallet() {
 						Rewards Balance
 					</Text>
 					<Text className='text-4xl text-white'>
-						{isFetching
-							? '$0'
-							: walletData
-								? formatCurrency(walletData?.balance)
-								: '$0'}
+						{balanceIsFetching ? '$0' : balance ? formatCurrency(balance) : '$0'}
 					</Text>
 				</View>
 				<View className='mb-5 mt-5 flex flex-col gap-4 px-2'>
-					{isError ? (
+					{balanceIsError || accountsIsError ? (
 						<View className='flex items-center justify-center gap-4 px-8 py-10'>
 							<SearchX
 								size={48}
@@ -65,7 +73,7 @@ export default function Wallet() {
 								later!
 							</Text>
 						</View>
-					) : isFetching ? (
+					) : balanceIsFetching || accountsIsFetching ? (
 						<View className='flex items-center justify-center gap-4 px-8 py-10'>
 							<EggFried
 								size={48}
@@ -75,13 +83,13 @@ export default function Wallet() {
 								Getting your accounts...
 							</Text>
 						</View>
-					) : walletData && walletData?.accounts?.length > 0 ? (
-						walletData?.accounts.map((account: PlaidItem, index: number) => (
+					) : accounts && accounts?.length > 0 ? (
+						accounts.map((account: PlaidItem, index: number) => (
 							<BankCollapse
 								key={`${index}`}
 								item={account}
-								loading={isFetching}
-								onSuccess={refetch}
+								loading={accountsIsFetching}
+								onSuccess={accountsRefetch}
 							/>
 						))
 					) : (
@@ -103,8 +111,8 @@ export default function Wallet() {
 				</Text>
 				<Separator className='my-2' />
 				<AddBankButton
-					loading={isFetching}
-					onSuccess={refetch}
+					loading={accountsIsFetching}
+					onSuccess={accountsRefetch}
 				/>
 				<Text className='mb-10 text-center text-gray-500'>
 					Note: always select all the accounts you want to connect regardless of session.

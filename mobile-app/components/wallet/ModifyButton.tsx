@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { devEnv } from '@/lib/utils';
-import { getPlaidAccessToken, getPlaidLinkToken } from '@/services/plaid';
+import { getAccessTokenByInstitutionId, getPlaidLinkToken } from '@/services/plaid';
 import { SquarePen } from 'lucide-react-native';
 import { create, open } from 'react-native-plaid-link-sdk';
 
@@ -21,7 +21,7 @@ export default function ModifyButton({
 
 	const handleClick = async () => {
 		try {
-			const access_token = await getPlaidAccessToken(institution_id);
+			const access_token = await getAccessTokenByInstitutionId(institution_id);
 			const link_token = await getPlaidLinkToken(access_token);
 			create({ token: link_token });
 			open({ onSuccess: handleSuccess, onExit });

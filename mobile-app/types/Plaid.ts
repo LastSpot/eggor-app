@@ -33,7 +33,6 @@ export interface PlaidItem {
 	institution_name: string;
 	institution_logo?: string | null; // base64 image
 	institution_color?: string | null; // hex color
-	access_token: string;
 	accounts: PlaidAccount[];
 }
 
