@@ -68,6 +68,23 @@ async def create_link_token(user_id: str, plaid_access_token: str = None):
 		)
 
 
+async def create_stripe_token_from_plaid(item_id: str, account_id: str):
+	try:
+		access_token = await get_access_token(item_id)
+
+		request = ProcessorStripeBankAccountTokenCreateRequest(
+			access_token=access_token,
+			account_id=account_id,
+		)
+		response = plaid_client.processor_stripe_bank_account_token_create(request)
+
+		return response['stripe_bank_account_token']
+	except Exception as e:
+		raise HTTPException(
+			status_code=400, detail=f'Error in create stripe token service: {str(e)}'
+		)
+
+
 async def success_link(user_id: str, institution_id: str, public_token: str):
 	plaid_items_table = get_plaid_items_table()
 	response = (
@@ -192,23 +209,6 @@ async def get_access_token(item_id: str):
 	except Exception as e:
 		raise HTTPException(
 			status_code=400, detail=f'Error in get access token service: {str(e)}'
-		)
-
-
-async def create_stripe_token_from_plaid(item_id: str, account_id: str):
-	try:
-		access_token = await get_access_token(item_id)
-
-		request = ProcessorStripeBankAccountTokenCreateRequest(
-			access_token=access_token,
-			account_id=account_id,
-		)
-		response = plaid_client.processor_stripe_bank_account_token_create(request)
-
-		return response['stripe_bank_account_token']
-	except Exception as e:
-		raise HTTPException(
-			status_code=400, detail=f'Error in create stripe token service: {str(e)}'
 		)
 
 

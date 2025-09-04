@@ -32,6 +32,35 @@ async def create_account(user_id: str, email: str, stripe_token: str):
 		raise HTTPException(status_code=400, detail=f'Error creating account: {str(e)}')
 
 
+async def generate_onboarding_link(account_id: str):
+	try:
+		onboard_link = stripe.AccountLink.create(
+			account=account_id,
+			refresh_url='https://web.eggor.app',
+			return_url='https://web.eggor.app',
+			type='account_onboarding',
+			collection_options={
+				'fields': 'eventually_due',
+				'future_requirements': 'include',
+			},
+		)
+		return onboard_link
+	except Exception as e:
+		raise HTTPException(
+			status_code=400, detail=f'Error generating onboarding link: {str(e)}'
+		)
+
+
+async def generate_login_link(account_id: str):
+	try:
+		login_link = stripe.Account.create_login_link(account_id)
+		return login_link
+	except Exception as e:
+		raise HTTPException(
+			status_code=400, detail=f'Error generating login link: {str(e)}'
+		)
+
+
 async def update_account(user_id: str):
 	try:
 		stripe_account_id = await get_stripe_account_id(user_id)
@@ -74,35 +103,6 @@ async def get_stripe_account_id(user_id: str):
 	except Exception as e:
 		raise HTTPException(
 			status_code=400, detail=f'Error getting stripe account: {str(e)}'
-		)
-
-
-async def generate_onboarding_link(account_id: str):
-	try:
-		onboard_link = stripe.AccountLink.create(
-			account=account_id,
-			refresh_url='https://web.eggor.app',
-			return_url='https://web.eggor.app',
-			type='account_onboarding',
-			collection_options={
-				'fields': 'eventually_due',
-				'future_requirements': 'include',
-			},
-		)
-		return onboard_link
-	except Exception as e:
-		raise HTTPException(
-			status_code=400, detail=f'Error generating onboarding link: {str(e)}'
-		)
-
-
-async def generate_login_link(account_id: str):
-	try:
-		login_link = stripe.Account.create_login_link(account_id)
-		return login_link
-	except Exception as e:
-		raise HTTPException(
-			status_code=400, detail=f'Error generating login link: {str(e)}'
 		)
 
 

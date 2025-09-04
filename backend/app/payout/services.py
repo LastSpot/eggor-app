@@ -20,15 +20,6 @@ async def set_up_payout(user_id: str, user_email: str, item_id: str, account_id:
 		)
 
 
-async def update_payout_account(user_id: str):
-	try:
-		pass
-	except Exception as e:
-		raise HTTPException(
-			status_code=400, detail=f'Error in update payout account service: {str(e)}'
-		)
-
-
 async def create_payout_transfer(user_id: str, amount: int):
 	try:
 		await transfer_payout(user_id, amount)
@@ -37,6 +28,15 @@ async def create_payout_transfer(user_id: str, amount: int):
 	except Exception as e:
 		raise HTTPException(
 			status_code=400, detail=f'Error in create payout service: {str(e)}'
+		)
+
+
+async def update_payout_account(user_id: str):
+	try:
+		pass
+	except Exception as e:
+		raise HTTPException(
+			status_code=400, detail=f'Error in update payout account service: {str(e)}'
 		)
 
 
