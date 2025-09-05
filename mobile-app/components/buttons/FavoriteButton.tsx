@@ -62,7 +62,7 @@ export default function FavoriteButton({ restaurant }: { restaurant: Location })
 		<Button
 			variant='ghost'
 			size='icon'
-			className='rounded-full bg-white shadow-sm'
+			className='rounded-full bg-white shadow-sm active:bg-white'
 			onPress={() => favorite()}
 			disabled={!user?.id || isPending}
 			accessibilityRole='button'

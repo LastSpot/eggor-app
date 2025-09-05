@@ -84,7 +84,7 @@ export default function LoginPage() {
 								autoCapitalize='none'
 								autoComplete='email'
 								keyboardType='email-address'
-								className='min-h-[70px] rounded-md border-0 bg-white p-6 text-black shadow-sm'
+								className='min-h-[50px] rounded-md border-0 bg-white px-5 text-black shadow-sm'
 							/>
 						</View>
 						<View className='flex flex-col gap-4'>
@@ -98,10 +98,10 @@ export default function LoginPage() {
 									onChangeText={setPassword}
 									autoComplete='password'
 									secureTextEntry={!showPassword}
-									className='min-h-[70px] rounded-md border-0 bg-white p-6 text-black shadow-sm'
+									className='min-h-[50px] rounded-md border-0 bg-white px-5 text-black shadow-sm'
 								/>
 								<Pressable
-									className='absolute bottom-0 right-6 top-8 items-center justify-center'
+									className='absolute bottom-0 right-6 top-2 items-center justify-center'
 									onPress={() => setShowPassword(!showPassword)}
 								>
 									{showPassword ? <EyeOff size={22} /> : <Eye size={22} />}

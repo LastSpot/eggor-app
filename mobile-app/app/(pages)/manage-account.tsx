@@ -39,7 +39,7 @@ export default function ManageAccount() {
 			<View className='flex flex-1 flex-col justify-between'>
 				<View className='flex flex-1 flex-col'>
 					<View className='mb-2 ml-5 mt-5 flex flex-col gap-4'>
-						<Pressable onPress={() => router.back()}>
+						<Pressable onPress={() => router.push('/(tabs)/account/transactions')}>
 							<Text className='text-sm font-bold text-gray-500'>BACK</Text>
 						</Pressable>
 						<Text className='mb-4 mt-3 font-playfair-semibold text-4xl text-[#ff2056]'>

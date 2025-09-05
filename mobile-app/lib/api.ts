@@ -1,4 +1,5 @@
-import axios, { InternalAxiosRequestConfig } from 'axios';
+import { signOut } from '@/services/auth';
+import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 import { supabase } from './supabase';
 import { devEnv } from './utils';
 
@@ -31,3 +32,15 @@ api.interceptors.request.use(async (config: InternalAxiosRequestConfig) => {
 		return config;
 	}
 });
+
+api.interceptors.response.use(
+	(response) => response,
+	async (error: AxiosError) => {
+		const status = error.response?.status;
+		if (status === 401 || status === 403) {
+			// Token invalid or revoked on server; ensure local sign-out
+			await signOut();
+		}
+		return Promise.reject(error);
+	},
+);

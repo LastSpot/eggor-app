@@ -32,7 +32,7 @@ export async function emailLogin(email: string, password: string) {
 }
 
 export async function signOut() {
-	const { error } = await supabase.auth.signOut();
+	const { error } = await supabase.auth.signOut({ scope: 'local' });
 	if (error) {
 		throw error;
 	}
@@ -73,7 +73,7 @@ export async function deleteUser() {
 	const path = '/user/delete';
 	try {
 		await api.delete(path);
-		await supabase.auth.signOut();
+		await signOut();
 	} catch (error) {
 		throw error;
 	}

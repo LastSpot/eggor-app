@@ -12,16 +12,9 @@ import { FlatList, SafeAreaView, View } from 'react-native';
 
 export default function Favorites() {
 	const { user } = useAuth();
-	const {
-		data: favorites,
-		isFetching,
-		refetch,
-	} = useQuery<Favorite[]>({
+	const { data, isFetching, refetch } = useQuery<Favorite[]>({
 		queryKey: ['favorites', user?.id],
-		queryFn: async () => {
-			return getFavorites(user?.id ?? '');
-		},
-		enabled: !!user?.id,
+		queryFn: () => getFavorites(user?.id ?? ''),
 	});
 
 	useFocusEffect(
@@ -30,10 +23,7 @@ export default function Favorites() {
 		}, [refetch]),
 	);
 
-	const locations = useMemo(
-		() => (favorites ?? []).map((f: Favorite) => f.locations),
-		[favorites],
-	);
+	const locations = useMemo(() => (data ?? []).map((f: Favorite) => f.locations), [data]);
 
 	const keyExtractor = useCallback((item: Favorite['locations']) => String(item.id), []);
 

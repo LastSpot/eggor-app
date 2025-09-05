@@ -14,7 +14,7 @@ export default function CurrentPayoutAccount({
 	isError: boolean;
 }) {
 	return (
-		<View className='px-4'>
+		<View className='mx-4'>
 			<View className='mb-4 mt-4 flex flex-row items-center justify-between'>
 				<Text className='text-lg font-semibold text-[#ff2056]'>Current payout account</Text>
 			</View>

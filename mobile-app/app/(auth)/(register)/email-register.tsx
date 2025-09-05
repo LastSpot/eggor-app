@@ -54,7 +54,7 @@ export default function EmailRegister() {
 							autoCapitalize='none'
 							autoComplete='name'
 							keyboardType='default'
-							className='min-h-[70px] rounded-md border-0 bg-white p-6 text-black shadow-sm'
+							className='min-h-[50px] rounded-md border-0 bg-white px-5 text-black shadow-sm'
 						/>
 					</View>
 					<View className='gap-4'>
@@ -68,7 +68,7 @@ export default function EmailRegister() {
 							autoCapitalize='none'
 							autoComplete='email'
 							keyboardType='email-address'
-							className='min-h-[70px] rounded-md border-0 bg-white p-6 text-black shadow-sm'
+							className='min-h-[50px] rounded-md border-0 bg-white px-5 text-black shadow-sm'
 						/>
 					</View>
 				</View>

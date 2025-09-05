@@ -82,8 +82,11 @@ export default function WithdrawBalance() {
 
 	return (
 		<SafeAreaView className='flex flex-1 flex-col bg-white'>
-			<View className='mb-2 ml-5 mt-5 flex flex-col gap-4'>
-				<Pressable onPress={() => router.push('/(tabs)/wallet')}>
+			<View className='mb-2 mt-5 flex flex-col gap-4'>
+				<Pressable
+					onPress={() => router.push('/(tabs)/wallet')}
+					className='ml-2'
+				>
 					<ChevronLeft
 						size={20}
 						color='#ff2056'
@@ -103,14 +106,15 @@ export default function WithdrawBalance() {
 						placeholder='0.00'
 						value={formatCentsDisplay(amountCents)}
 						onChangeText={onChangeAmount}
+						className='bg-white text-black'
 					/>
 					<Text className='mt-2 text-sm text-gray-600'>
 						Available:{' '}
 						{balanceIsFetching ? '$0' : balance ? formatCurrency(balance) : '$0'}
 					</Text>
 					<Button
-						className='mt-4 bg-[#ff2056]'
-						disabled={isPending || !payoutAccount}
+						className='mt-4 bg-[#ff2056] text-white'
+						disabled={isPending || !payoutAccount || payoutAccountIsError}
 						onPress={onWithdraw}
 					>
 						<Text>{isPending ? 'Withdrawing...' : 'Withdraw'}</Text>
