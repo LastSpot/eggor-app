@@ -31,7 +31,7 @@ export async function updateSession(request: NextRequest) {
 
 	const legalRoutes: (string | RegExp)[] = ['/privacy', '/terms'];
 
-	const plaidRoutes: (string | RegExp)[] = ['/plaid-redirect'];
+	const redirectRoutes: (string | RegExp)[] = ['/plaid-redirect', '/stripe-redirect'];
 
 	const matchesRoute = (pathname: string, patterns: (string | RegExp)[]) =>
 		patterns.some((pattern) =>
@@ -48,7 +48,7 @@ export async function updateSession(request: NextRequest) {
 		!user &&
 		!matchesRoute(pathname, legalRoutes) &&
 		!matchesRoute(pathname, authRoutes) &&
-		!matchesRoute(pathname, plaidRoutes)
+		!matchesRoute(pathname, redirectRoutes)
 	) {
 		const url = request.nextUrl.clone();
 		url.pathname = '/';
