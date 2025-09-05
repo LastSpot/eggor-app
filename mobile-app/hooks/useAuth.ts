@@ -1,71 +1,46 @@
-import { Session } from '@supabase/supabase-js';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useEffect } from 'react';
+import { Session, User } from '@supabase/supabase-js';
+import { useEffect, useState } from 'react';
 
 import { supabase } from '@/lib/supabase';
-import { signOut } from '@/services/auth';
-
-const AUTH_SESSION_QUERY_KEY = ['auth', 'session'] as const;
-
-async function fetchSession(): Promise<Session | null> {
-	try {
-		const {
-			data: { session },
-			error,
-		} = await supabase.auth.getSession();
-		if (error) {
-			// Clear any bad tokens and local state
-			await signOut();
-			return null;
-		}
-		return session ?? null;
-	} catch {
-		// Ensure local session is cleared on unexpected errors
-		await signOut();
-		return null;
-	}
-}
 
 export default function useAuth() {
-	const queryClient = useQueryClient();
-
-	const { data: session, isLoading } = useQuery({
-		queryKey: AUTH_SESSION_QUERY_KEY,
-		queryFn: fetchSession,
-	});
+	const [user, setUser] = useState<User | null>(null);
+	const [initializing, setInitializing] = useState(true);
 
 	useEffect(() => {
-		// Keep React Query cache in sync with Supabase auth changes
+		let isMounted = true;
+
+		// Load initial session
+		const loadInitialSession = async () => {
+			try {
+				const {
+					data: { session },
+				} = await supabase.auth.getSession();
+				if (!isMounted) return;
+				setUser(session?.user ?? null);
+			} catch {
+				if (!isMounted) return;
+				setUser(null);
+			} finally {
+				if (!isMounted) return;
+				setInitializing(false);
+			}
+		};
+
+		loadInitialSession();
+
+		// Listen for future auth state changes
 		const {
 			data: { subscription },
-		} = supabase.auth.onAuthStateChange(async (_event, newSession) => {
-			// If session becomes null (revoked/expired on server), enforce logout locally
-			if (!newSession) {
-				await signOut();
-			}
-			queryClient.setQueryData(AUTH_SESSION_QUERY_KEY, newSession ?? null);
+		} = supabase.auth.onAuthStateChange((_event, newSession: Session | null) => {
+			setUser(newSession?.user ?? null);
 		});
 
-		return () => subscription.unsubscribe();
-	}, [queryClient]);
+		return () => {
+			isMounted = false;
+			subscription.unsubscribe();
+		};
+	}, []);
 
-	useEffect(() => {
-		// Periodically validate session with server to detect remote revocations
-		const intervalId = setInterval(async () => {
-			const {
-				data: { session },
-			} = await supabase.auth.getSession();
-			if (!session) {
-				await signOut();
-				queryClient.setQueryData(AUTH_SESSION_QUERY_KEY, null);
-			}
-		}, 30000); // every 30s
-
-		return () => clearInterval(intervalId);
-	}, [queryClient]);
-
-	return {
-		user: session?.user ?? null,
-		initializing: isLoading,
-	};
+	return { user, initializing };
 }

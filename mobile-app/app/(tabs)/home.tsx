@@ -22,8 +22,7 @@ export default function Home() {
 	} = useQuery({
 		queryKey: ['nearbyLocations'],
 		queryFn: () => getNearbyLocations(['restaurant']),
-		staleTime: 60000,
-		refetchOnWindowFocus: false,
+		staleTime: 5000,
 		placeholderData: keepPreviousData,
 	});
 

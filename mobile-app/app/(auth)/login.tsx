@@ -108,7 +108,7 @@ export default function LoginPage() {
 								</Pressable>
 							</View>
 
-							<View className='mt-6 flex-row justify-start'>
+							<View className='mt-2 flex-row justify-start'>
 								<Link
 									href='/forgot-password'
 									asChild

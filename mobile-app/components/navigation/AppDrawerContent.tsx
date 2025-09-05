@@ -4,7 +4,6 @@ import useAuth from '@/hooks/useAuth';
 import { capitalizeFirstLetter } from '@/lib/utils';
 import { signOut } from '@/services/auth';
 import { DrawerContentComponentProps, DrawerContentScrollView } from '@react-navigation/drawer';
-import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import React from 'react';
@@ -14,12 +13,10 @@ export default function AppDrawerContent(props: DrawerContentComponentProps) {
 	const { user } = useAuth();
 	const router = useRouter();
 
-	const { mutate } = useMutation({
-		mutationFn: signOut,
-		onSuccess: () => {
-			router.push('/');
-		},
-	});
+	const handleSignOut = async () => {
+		await signOut();
+		router.replace('/');
+	};
 
 	return (
 		<DrawerContentScrollView
@@ -86,7 +83,7 @@ export default function AppDrawerContent(props: DrawerContentComponentProps) {
 				</View>
 				<View className='flex flex-col justify-end'>
 					<Pressable
-						onPress={() => mutate()}
+						onPress={handleSignOut}
 						className='px-4 py-3'
 					>
 						{({ pressed }) => (

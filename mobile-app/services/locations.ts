@@ -3,8 +3,9 @@ import type { Location as AppLocation, ImageRef } from '@/types/Location';
 import * as Location from 'expo-location';
 
 async function getUserLocation() {
-	const { status } = await Location.requestForegroundPermissionsAsync();
-	if (status !== 'granted') {
+	// Do not prompt here; just read current permission state so the data query resolves quickly
+	const { status } = await Location.getForegroundPermissionsAsync();
+	if (status !== Location.PermissionStatus.GRANTED) {
 		return {
 			latitude: null,
 			longitude: null,
