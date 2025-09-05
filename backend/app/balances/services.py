@@ -31,6 +31,9 @@ async def modify_user_balance(user_id: str, amount: float):
 			.execute()
 		)
 		balance = current_balance_response.data['balance']
+		if balance + amount < 0:
+			raise HTTPException(status_code=400, detail='Balance cannot be negative')
+
 		supabase_client.table('balances').upsert(
 			{'balance': balance + amount, 'user_id': user_id}, on_conflict='user_id'
 		).execute()

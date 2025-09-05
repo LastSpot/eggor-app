@@ -11,9 +11,6 @@ from plaid.model.item_public_token_exchange_request import (
 from plaid.model.item_remove_request import ItemRemoveRequest
 from plaid.model.link_token_create_request import LinkTokenCreateRequest
 from plaid.model.link_token_create_request_user import LinkTokenCreateRequestUser
-from plaid.model.processor_stripe_bank_account_token_create_request import (
-	ProcessorStripeBankAccountTokenCreateRequest,
-)
 from plaid.model.products import Products
 from plaid.model.transactions_sync_request import TransactionsSyncRequest
 
@@ -65,23 +62,6 @@ async def create_link_token(user_id: str, plaid_access_token: str = None):
 	except Exception as e:
 		raise HTTPException(
 			status_code=400, detail=f'Error in create link token service: {str(e)}'
-		)
-
-
-async def create_stripe_token_from_plaid(item_id: str, account_id: str):
-	try:
-		access_token = await get_access_token(item_id)
-
-		request = ProcessorStripeBankAccountTokenCreateRequest(
-			access_token=access_token,
-			account_id=account_id,
-		)
-		response = plaid_client.processor_stripe_bank_account_token_create(request)
-
-		return response['stripe_bank_account_token']
-	except Exception as e:
-		raise HTTPException(
-			status_code=400, detail=f'Error in create stripe token service: {str(e)}'
 		)
 
 
@@ -195,12 +175,13 @@ async def get_accounts(user_id: str):
 		)
 
 
-async def get_access_token(item_id: str):
+async def get_access_token_by_institution_id(institution_id: str, user_id: str):
 	try:
 		response = (
 			supabase_client.table(get_plaid_items_table())
 			.select('access_token')
-			.eq('item_id', item_id)
+			.eq('institution_id', institution_id)
+			.eq('user_id', user_id)
 			.limit(1)
 			.single()
 			.execute()

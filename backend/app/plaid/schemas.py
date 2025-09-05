@@ -36,7 +36,6 @@ class GetAccountsResponse(BaseModel):
 	institution_name: str
 	institution_logo: Optional[str] = None
 	institution_color: Optional[str] = None
-	access_token: str
 	accounts: List[Account]
 
 

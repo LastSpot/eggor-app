@@ -8,20 +8,18 @@ from app.core.supabase import supabase_client
 stripe.api_key = settings.stripe_secret_key
 
 
-async def create_account(user_id: str, email: str, stripe_token: str):
+async def create_account(user_id: str, email: str):
 	try:
 		account = stripe.Account.create(
 			country='US',
 			type='express',
 			email=email,
-			controllers={'stripe_dashboard': {'type': 'express'}},
 			business_type='individual',
 			business_profile={
 				'product_description': 'Cashback app payouts (consumer users)',
 				'url': 'https://eggor.app',
 			},
 			capabilities={'transfers': {'requested': True}},
-			external_accounts=stripe_token,
 		)
 		await insert_stripe_account(user_id, account.id)
 
@@ -29,7 +27,9 @@ async def create_account(user_id: str, email: str, stripe_token: str):
 
 		return onboarding_link
 	except Exception as e:
-		raise HTTPException(status_code=400, detail=f'Error creating account: {str(e)}')
+		raise HTTPException(
+			status_code=400, detail=f'Error creating stripe connect account: {str(e)}'
+		)
 
 
 async def generate_onboarding_link(account_id: str):
@@ -70,14 +70,6 @@ async def update_account(user_id: str):
 		raise HTTPException(status_code=400, detail=f'Error updating account: {str(e)}')
 
 
-async def delete_stripe_account(user_id: str):
-	try:
-		account = await get_stripe_account_id(user_id)
-		stripe.Account.delete(account['account_id'])
-	except Exception as e:
-		raise HTTPException(status_code=400, detail=f'Error deleting account: {str(e)}')
-
-
 async def insert_stripe_account(user_id: str, account_id: str):
 	try:
 		supabase_client.table('stripe_accounts').insert(
@@ -91,7 +83,7 @@ async def insert_stripe_account(user_id: str, account_id: str):
 
 async def get_stripe_account_id(user_id: str):
 	try:
-		account = (
+		response = (
 			supabase_client.table('stripe_accounts')
 			.select('account_id')
 			.eq('user_id', user_id)
@@ -99,23 +91,52 @@ async def get_stripe_account_id(user_id: str):
 			.maybe_single()
 			.execute()
 		)
-		return account.data
+		return response.data['account_id'] if response else None
 	except Exception as e:
 		raise HTTPException(
 			status_code=400, detail=f'Error getting stripe account: {str(e)}'
 		)
 
 
+async def get_default_external_account(account_id: str):
+	try:
+		external_accounts = stripe.Account.list_external_accounts(account_id)
+
+		default = next(
+			(
+				account
+				for account in external_accounts.data
+				if account.default_for_currency and account.currency == 'usd'
+			),
+			None,
+		)
+
+		if not default:
+			return None
+		else:
+			external_account_id = default.id
+			last4 = default.last4
+			bank_name = default.bank_name
+
+		return {
+			'external_account_id': external_account_id,
+			'last4': last4,
+			'bank_name': bank_name,
+		}
+	except Exception as e:
+		raise HTTPException(
+			status_code=400, detail=f'Error getting default external account: {str(e)}'
+		)
+
+
 async def transfer_payout(user_id: str, amount: int):
 	try:
-		account = await get_stripe_account_id(user_id)
-		if not account:
-			raise HTTPException(status_code=400, detail='Stripe account not found')
+		account_id = await get_stripe_account_id(user_id)
 
 		transfer = stripe.Transfer.create(
 			amount=amount,
 			currency='usd',
-			destination=account['account_id'],
+			destination=account_id,
 		)
 		return {
 			'transfer_id': transfer.id,
@@ -125,5 +146,19 @@ async def transfer_payout(user_id: str, amount: int):
 		}
 	except Exception as e:
 		raise HTTPException(
-			status_code=400, detail=f'Error transferring payout: {str(e)}'
+			status_code=400,
+			detail=f'Error in stripe transferring payout service: {str(e)}',
 		)
+
+
+async def delete_stripe_account(user_id: str):
+	try:
+		account = await get_stripe_account_id(user_id)
+		stripe.Account.delete(account['account_id'])
+
+		supabase_client.table('stripe_accounts').delete().eq(
+			'user_id', user_id
+		).execute()
+
+	except Exception as e:
+		raise HTTPException(status_code=400, detail=f'Error deleting account: {str(e)}')
