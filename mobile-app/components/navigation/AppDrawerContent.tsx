@@ -14,7 +14,7 @@ export default function AppDrawerContent(props: DrawerContentComponentProps) {
 	const { user } = useAuth();
 	const router = useRouter();
 
-	const { mutate: signOutMutation } = useMutation({
+	const { mutate } = useMutation({
 		mutationFn: signOut,
 		onSuccess: () => {
 			router.push('/');
@@ -86,7 +86,7 @@ export default function AppDrawerContent(props: DrawerContentComponentProps) {
 				</View>
 				<View className='flex flex-col justify-end'>
 					<Pressable
-						onPress={() => signOutMutation()}
+						onPress={() => mutate()}
 						className='px-4 py-3'
 					>
 						{({ pressed }) => (

@@ -122,7 +122,7 @@ export default function RestaurantModal({
 					<Button
 						variant='ghost'
 						size='icon'
-						className='rounded-full bg-white shadow-sm'
+						className='rounded-full bg-white shadow-sm active:bg-white'
 						onPress={closeModal}
 					>
 						<ChevronDown

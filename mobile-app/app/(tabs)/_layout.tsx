@@ -110,14 +110,6 @@ function TabsLayout() {
 					),
 				}}
 			/>
-			{/* For hidden routes in the tab router */}
-			{/* <Tabs.Screen
-				name="(hidden)/settings"
-				options={{
-					title: 'Settings',
-					href: null,
-				}}
-			/> */}
 		</Tabs>
 	);
 }
