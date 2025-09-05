@@ -36,8 +36,8 @@ async def generate_onboarding_link(account_id: str):
 	try:
 		onboard_link = stripe.AccountLink.create(
 			account=account_id,
-			refresh_url='https://web.eggor.app',
-			return_url='https://web.eggor.app',
+			refresh_url='https://web.eggor.app/stripe-redirect',
+			return_url='https://web.eggor.app/stripe-redirect',
 			type='account_onboarding',
 			collection_options={
 				'fields': 'eventually_due',
