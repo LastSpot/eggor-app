@@ -154,11 +154,11 @@ async def transfer_payout(user_id: str, amount: int):
 async def delete_stripe_account(user_id: str):
 	try:
 		account = await get_stripe_account_id(user_id)
-		stripe.Account.delete(account['account_id'])
-
-		supabase_client.table('stripe_accounts').delete().eq(
-			'user_id', user_id
-		).execute()
+		if not account:
+			return
+		stripe.Account.delete(account)
 
 	except Exception as e:
-		raise HTTPException(status_code=400, detail=f'Error deleting account: {str(e)}')
+		raise HTTPException(
+			status_code=400, detail=f'Error stripe deleting account: {str(e)}'
+		)

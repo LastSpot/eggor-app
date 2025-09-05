@@ -48,8 +48,9 @@ async def delete_user(user_id: str):
 		for item in item_response.data:
 			await remove_item(user_id, item['institution_id'])
 
-		supabase_client.auth.admin.delete_user(user_id)
 		await delete_stripe_account(user_id)
+
+		supabase_client.auth.admin.delete_user(user_id)
 
 	except Exception as e:
 		raise HTTPException(
