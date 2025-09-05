@@ -10,15 +10,9 @@ import { useCallback } from 'react';
 import { SafeAreaView, ScrollView, View } from 'react-native';
 
 export default function Transactions() {
-	const {
-		data: transactions,
-		isLoading,
-		refetch,
-	} = useQuery<Transaction[]>({
+	const { data, isLoading, refetch } = useQuery<Transaction[]>({
 		queryKey: ['transactions'],
-		queryFn: async () => {
-			return getTransactions();
-		},
+		queryFn: getTransactions,
 	});
 
 	useFocusEffect(
@@ -35,8 +29,8 @@ export default function Transactions() {
 						<View className='flex flex-col items-center justify-center gap-5'>
 							<Skeleton className='mx-4 h-[100px] w-[350px] rounded-lg' />
 						</View>
-					) : transactions && transactions.length > 0 ? (
-						transactions.map((transaction) => {
+					) : data && data.length > 0 ? (
+						data.map((transaction) => {
 							const isWithdrawal =
 								transaction.amount < 0 || transaction.location_name === '';
 

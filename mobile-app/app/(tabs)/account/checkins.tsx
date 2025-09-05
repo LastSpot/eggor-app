@@ -18,15 +18,9 @@ type PastCheckin = {
 };
 
 export default function Checkins() {
-	const {
-		data: checkins,
-		isLoading,
-		refetch,
-	} = useQuery<PastCheckin[]>({
+	const { data, isLoading, refetch } = useQuery<PastCheckin[]>({
 		queryKey: ['checkins'],
-		queryFn: async () => {
-			return getCheckins();
-		},
+		queryFn: getCheckins,
 	});
 
 	useFocusEffect(
@@ -43,8 +37,8 @@ export default function Checkins() {
 						<View className='mt-2 flex flex-col items-center justify-center gap-5'>
 							<Skeleton className='mx-4 h-[100px] w-[350px] rounded-lg' />
 						</View>
-					) : checkins && checkins.length > 0 ? (
-						checkins.map((checkin) => (
+					) : data && data.length > 0 ? (
+						data.map((checkin) => (
 							<View
 								key={checkin.id}
 								className='m-2 flex flex-col rounded-lg border-0 bg-white p-4 shadow-sm'

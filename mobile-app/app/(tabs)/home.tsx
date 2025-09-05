@@ -13,13 +13,7 @@ import {
 } from 'react-native';
 
 export default function Home() {
-	const {
-		data: nearbyLocations,
-		isLoading,
-		isFetching,
-		error,
-		refetch,
-	} = useQuery({
+	const { data, isFetching, error, refetch } = useQuery({
 		queryKey: ['nearbyLocations'],
 		queryFn: () => getNearbyLocations(['restaurant']),
 		staleTime: 5000,
@@ -50,8 +44,8 @@ export default function Home() {
 					<View className='flex flex-col items-center gap-2 bg-white'>
 						<SearchBar />
 						<NearbyRestaurants
-							locations={nearbyLocations || []}
-							isLoading={isLoading}
+							locations={data || []}
+							isLoading={isFetching}
 							error={error ? true : false}
 						/>
 					</View>
