@@ -26,9 +26,11 @@ export default function PayoutSetupButton({ loading }: { loading: boolean }) {
 			<Button
 				onPress={() => mutate()}
 				disabled={isPending || loading}
-				className='rounded-3xl bg-[#ff2056] text-white'
+				className='rounded-3xl bg-[#ff2056]'
 			>
-				<Text>{isPending ? 'Setting up payout...' : 'Payout Setup'}</Text>
+				<Text className='text-white'>
+					{isPending ? 'Setting up payout...' : 'Payout Setup'}
+				</Text>
 			</Button>
 		</View>
 	);

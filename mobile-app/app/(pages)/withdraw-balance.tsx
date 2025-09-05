@@ -113,11 +113,13 @@ export default function WithdrawBalance() {
 						{balanceIsFetching ? '$0' : balance ? formatCurrency(balance) : '$0'}
 					</Text>
 					<Button
-						className='mt-4 bg-[#ff2056] text-white'
+						className='mt-4 bg-[#ff2056]'
 						disabled={isPending || !payoutAccount || payoutAccountIsError}
 						onPress={onWithdraw}
 					>
-						<Text>{isPending ? 'Withdrawing...' : 'Withdraw'}</Text>
+						<Text className='text-white'>
+							{isPending ? 'Withdrawing...' : 'Withdraw'}
+						</Text>
 					</Button>
 				</View>
 			</View>

@@ -26,9 +26,11 @@ export default function PayoutUpdateButton() {
 			<Button
 				onPress={() => mutate()}
 				disabled={isPending}
-				className='rounded-3xl bg-[#ff2056] text-white'
+				className='rounded-3xl bg-[#ff2056]'
 			>
-				<Text>{isPending ? 'Getting information...' : 'Change payout account'}</Text>
+				<Text className='text-white'>
+					{isPending ? 'Getting information...' : 'Change payout account'}
+				</Text>
 			</Button>
 		</View>
 	);
