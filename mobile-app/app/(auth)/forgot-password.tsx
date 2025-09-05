@@ -3,13 +3,14 @@ import { forgotPassword } from '@/services/auth';
 import { useMutation } from '@tanstack/react-query';
 import { Link, useRouter } from 'expo-router';
 import { ChevronLeft } from 'lucide-react-native';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, Text, View } from 'react-native';
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
 
 export default function ForgotPassword() {
 	const [email, setEmail] = useState('');
+	const [countdown, setCountdown] = useState(3);
 	const router = useRouter();
 
 	const isFormValid = (email || '').trim() !== '' && isValidEmail(email);
@@ -21,17 +22,27 @@ export default function ForgotPassword() {
 		isError,
 	} = useMutation({
 		mutationFn: () => forgotPassword(email),
-		onSuccess: () => {
-			setTimeout(() => {
-				router.replace('/login');
-			}, 3000);
-		},
 		onError: () => {
 			setTimeout(() => {
 				router.replace('/login');
 			}, 3000);
 		},
 	});
+
+	useEffect(() => {
+		if (!isSuccess) return;
+		setCountdown(3);
+		const intervalId = setInterval(() => {
+			setCountdown((prev) => (prev > 0 ? prev - 1 : 0));
+		}, 1000);
+		const timeoutId = setTimeout(() => {
+			router.replace('/login');
+		}, 3000);
+		return () => {
+			clearInterval(intervalId);
+			clearTimeout(timeoutId);
+		};
+	}, [isSuccess, router]);
 
 	if (isSuccess) {
 		return (
@@ -40,7 +51,8 @@ export default function ForgotPassword() {
 					Reset Password Sent
 				</Text>
 				<Text className='ml-5 font-playfair-semibold text-xl text-black'>
-					Please check your email for a reset link. Redirecting to login in 3 seconds...
+					Please check your email for a reset link. Redirecting to login in {countdown}{' '}
+					second{countdown === 1 ? '' : 's'}...
 				</Text>
 			</SafeAreaView>
 		);
@@ -103,7 +115,7 @@ export default function ForgotPassword() {
 								autoCapitalize='none'
 								autoComplete='email'
 								keyboardType='email-address'
-								className='min-h-[70px] rounded-md border-0 bg-white p-6 text-black shadow-sm'
+								className='min-h-[50px] rounded-md border-0 bg-white px-5 text-black shadow-sm'
 							/>
 						</View>
 					</View>

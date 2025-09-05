@@ -45,9 +45,9 @@ export default function Wallet() {
 					<RefreshControl
 						refreshing={balanceIsFetching || accountsIsFetching}
 						onRefresh={onRefresh}
-						tintColor='#ff2056' // iOS loading wheel color - rose
-						colors={['#ff2056', '#e01c4a']} // Android loading wheel colors - rose shades
-						progressBackgroundColor='#ff2056' // Android background - light rose
+						tintColor='#ff2056'
+						colors={['#ff2056', '#e01c4a']}
+						progressBackgroundColor='#ff2056'
 					/>
 				}
 			>
@@ -59,7 +59,7 @@ export default function Wallet() {
 						<Text className='text-4xl text-white'>
 							{balanceIsFetching ? '$0' : balance ? formatCurrency(balance) : '$0'}
 						</Text>
-						{balance && balance > 0 && (
+						{(balance ?? 0) > 0 && (
 							<Link
 								href='/withdraw-balance'
 								asChild

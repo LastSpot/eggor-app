@@ -20,7 +20,7 @@ export default function ManageAccount() {
 	const { mutate: updateEmailMutation, isPending } = useMutation({
 		mutationFn: updateEmail,
 		onSuccess: () => {
-			router.back();
+			router.push('/(tabs)/account/transactions');
 			Alert.alert('Email updated successfully');
 		},
 	});

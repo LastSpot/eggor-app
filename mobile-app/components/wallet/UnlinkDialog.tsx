@@ -48,13 +48,15 @@ export default function UnlinkDialog({
 			<DialogContent className='bg-white'>
 				<DialogHeader>
 					<DialogTitle className='text-lg font-semibold text-[#FF2056]'>
-						Are you absolutely sure?
+						<Text className='text-black'>Are you absolutely sure?</Text>
 					</DialogTitle>
 				</DialogHeader>
 				<DialogDescription>
-					This action cannot be undone. This will remove this bank and all of its
-					associated accounts. Furthermore, you will no longer receive any rewards using
-					payment methods linked to this bank.
+					<Text className='text-center text-black'>
+						This action cannot be undone. This will remove this bank and all of its
+						associated accounts. Furthermore, you will no longer receive any rewards
+						using payment methods linked to this bank.
+					</Text>
 				</DialogDescription>
 				<DialogFooter>
 					<DialogClose asChild>

@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
-import { devEnv, isValidEmail } from '@/lib/utils';
+import { isValidEmail } from '@/lib/utils';
 import { emailLogin } from '@/services/auth';
 import { useMutation } from '@tanstack/react-query';
 import { Link, useRouter } from 'expo-router';
@@ -32,11 +32,9 @@ export default function LoginPage() {
 		onSuccess: () => {
 			router.push('/home');
 		},
-		onError: (error: Error) => {
-			if (devEnv()) {
-				console.error('Error logging in:', error);
-			}
+		onError: () => {
 			Alert.alert('Login failed');
+			setPassword('');
 		},
 	});
 

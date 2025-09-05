@@ -3,7 +3,7 @@ import { updatePassword } from '@/services/auth';
 import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { ChevronLeft, Eye, EyeOff, PartyPopper } from 'lucide-react-native';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Alert, Pressable, SafeAreaView, Text, View } from 'react-native';
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
@@ -12,6 +12,7 @@ export default function ChangePassword() {
 	const [showPassword, setShowPassword] = useState(false);
 	const [password, setPassword] = useState('');
 	const [confirmPassword, setConfirmPassword] = useState('');
+	const [countdown, setCountdown] = useState(3);
 	const router = useRouter();
 
 	const isFormValid =
@@ -25,11 +26,6 @@ export default function ChangePassword() {
 		isSuccess,
 	} = useMutation({
 		mutationFn: () => updatePassword(password),
-		onSuccess: () => {
-			setTimeout(() => {
-				router.back();
-			}, 3000);
-		},
 		onError: (error: Error) => {
 			if (devEnv()) {
 				console.error('Error updating password:', error);
@@ -37,6 +33,21 @@ export default function ChangePassword() {
 			Alert.alert('Error', error.message);
 		},
 	});
+
+	useEffect(() => {
+		if (!isSuccess) return;
+		setCountdown(3);
+		const intervalId = setInterval(() => {
+			setCountdown((prev) => (prev > 0 ? prev - 1 : 0));
+		}, 1000);
+		const timeoutId = setTimeout(() => {
+			router.push('/manage-account');
+		}, 3000);
+		return () => {
+			clearInterval(intervalId);
+			clearTimeout(timeoutId);
+		};
+	}, [isSuccess, router]);
 
 	if (isSuccess) {
 		return (
@@ -51,7 +62,8 @@ export default function ChangePassword() {
 						Password updated successfully
 					</Text>
 					<Text className='text-md text-center font-poppins text-gray-500'>
-						You will be redirected to the account page in 3 seconds.
+						You will be redirected to the account page in {countdown} second
+						{countdown === 1 ? '' : 's'}.
 					</Text>
 				</View>
 			</SafeAreaView>
@@ -62,7 +74,7 @@ export default function ChangePassword() {
 		<SafeAreaView className='flex flex-1 flex-col bg-white'>
 			<View className='mb-5 flex flex-col items-start gap-8'>
 				<Pressable
-					onPress={() => router.back()}
+					onPress={() => router.push('/manage-account')}
 					className='mx-5 mt-2'
 				>
 					<ChevronLeft
