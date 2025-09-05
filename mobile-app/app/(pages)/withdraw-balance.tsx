@@ -103,13 +103,14 @@ export default function WithdrawBalance() {
 						placeholder='0.00'
 						value={formatCentsDisplay(amountCents)}
 						onChangeText={onChangeAmount}
+						className='bg-white text-black'
 					/>
 					<Text className='mt-2 text-sm text-gray-600'>
 						Available:{' '}
 						{balanceIsFetching ? '$0' : balance ? formatCurrency(balance) : '$0'}
 					</Text>
 					<Button
-						className='mt-4 bg-[#ff2056]'
+						className='mt-4 bg-[#ff2056] text-white'
 						disabled={isPending || !payoutAccount}
 						onPress={onWithdraw}
 					>
