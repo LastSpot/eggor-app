@@ -13,6 +13,7 @@ from app.core.middleware import LoggingMiddleware
 from app.core.security import get_current_user
 from app.internal.plaid.routes import plaid_internal_router
 from app.internal.security import validate_internal_secret_key
+from app.internal.stripe.routes import stripe_internal_router
 from app.payout.routes import payout_router
 from app.plaid.routes import plaid_router
 from app.plaid.sandbox.routes import plaid_sandbox_router
@@ -79,7 +80,14 @@ app.include_router(
 app.include_router(
 	plaid_internal_router,
 	prefix='/internal',
-	tags=['Internal'],
+	tags=['Internal Plaid'],
+	dependencies=[Depends(validate_internal_secret_key)],
+)
+
+app.include_router(
+	stripe_internal_router,
+	prefix='/internal',
+	tags=['Internal Stripe'],
 	dependencies=[Depends(validate_internal_secret_key)],
 )
 
