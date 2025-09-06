@@ -3,4 +3,4 @@ NIXPACKS_PYTHON_VERSION = "3.13.7"
 NIXPACKS_POETRY_VERSION = "2.1.4"
 
 [phases.install]
-commands = ["poetry install --no-interaction --no-ansi"]
+commands = ["python -m venv --copies /opt/venv && . /opt/venv/bin/activate && pip install poetry==$NIXPACKS_POETRY_VERSION && poetry install --no-interaction --no-ansi"]
