@@ -10,6 +10,10 @@ stripe.api_key = settings.stripe_secret_key
 
 async def create_account(user_id: str, email: str):
 	try:
+		existing_account_id = await get_stripe_account_id(user_id)
+		if existing_account_id:
+			return await generate_onboarding_link(existing_account_id)
+
 		account = stripe.Account.create(
 			country='US',
 			type='express',
