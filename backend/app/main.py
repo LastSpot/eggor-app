@@ -1,6 +1,7 @@
 import logging
 
-from fastapi import Depends, FastAPI, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
+from redis.exceptions import RedisError
 import sentry_sdk
 from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
@@ -14,8 +15,8 @@ from app.internal.plaid.routes import plaid_internal_router
 from app.internal.security import validate_internal_secret_key
 from app.payout.routes import payout_router
 from app.plaid.routes import plaid_router
-from app.plaid.sandbox.webhooks import plaid_sandbox_webhooks_router
-from app.plaid.webhooks import plaid_webhooks_router
+from app.plaid.sandbox.routes import plaid_sandbox_router
+from app.transactions.routes import transactions_router
 from app.users.routes import user_router
 
 
@@ -59,13 +60,13 @@ app.include_router(
 	tags=['Plaid'],
 	dependencies=[Depends(get_current_user)],
 )
+
+app.include_router(transactions_router, prefix='/transactions', tags=['Transactions'])
+
 app.include_router(
-	plaid_webhooks_router, prefix='/plaid/webhooks', tags=['Plaid Webhooks']
-)
-app.include_router(
-	plaid_sandbox_webhooks_router,
-	prefix='/plaid/sandbox/webhooks',
-	tags=['Plaid Sandbox Webhooks'],
+	plaid_sandbox_router,
+	prefix='/plaid/sandbox',
+	tags=['Plaid Sandbox'],
 )
 
 app.include_router(
@@ -89,10 +90,15 @@ async def custom_rate_limit_exceeded_handler(request: Request, exc: RateLimitExc
 	"""
 	Custom handler to return a specific JSON response when the rate limit is exceeded.
 	"""
-	return JSONResponse(
+	return HTTPException(
 		status_code=429,
 		content={'detail': 'Too many requests, rate limit exceeded. Try again later.'},
 	)
+
+
+@app.exception_handler(RedisError)
+async def redis_unavailable_handler(request, exc):
+	return JSONResponse({'error': 'Redis is not on right now'}, status_code=503)
 
 
 @app.get('/info')

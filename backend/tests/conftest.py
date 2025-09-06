@@ -3,4 +3,4 @@ import pytest
 
 @pytest.fixture(scope='session')
 def test_user_id() -> str:
-	return '26a8b7fd-3d14-4a01-b991-ed635734ba55'
+	return '6f7b9532-44f9-4b63-ba36-ac6ed8e29b32'

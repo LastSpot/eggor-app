@@ -1,12 +1,19 @@
+import base64
+import os
 from typing import Annotated
 
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 
+from app.core.config import settings
 from app.core.supabase import supabase_client
 
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl='login')
+
+raw_key = base64.b64decode(settings.internal_encryption_key)
+aesgcm = AESGCM(raw_key)
 
 
 async def get_current_user(token: str = Depends(oauth2_scheme)):
@@ -26,3 +33,16 @@ async def get_current_user(token: str = Depends(oauth2_scheme)):
 
 
 validate_user = Annotated[str, Depends(get_current_user)]
+
+
+def encrypt_data(data: str):
+	nonce = os.urandom(12)
+	ciphertext = aesgcm.encrypt(nonce, data.encode(), None)
+	return base64.b64encode(nonce + ciphertext).decode()
+
+
+def decrypt_data(data: str):
+	data = base64.b64decode(data)
+	nonce, ciphertext = data[:12], data[12:]
+	plaintext = aesgcm.decrypt(nonce, ciphertext, None)
+	return plaintext.decode()

@@ -1,4 +1,3 @@
-import datetime
 import types
 
 import pytest
@@ -6,72 +5,7 @@ import pytest
 from app.core.supabase import supabase_client
 import app.transactions.services as ts
 from app.transactions.services import process_added_transaction
-
-
-mock_added_transactions = [
-	{
-		'account_id': '4Doe9Ra8GDIoBl397mm8T4AJBKARXacJWQ3jR',
-		'account_owner': None,
-		'amount': 100.5,
-		'authorized_date': datetime.date(2025, 8, 15),
-		'authorized_datetime': None,
-		'category': None,
-		'category_id': None,
-		'check_number': None,
-		'counterparties': [
-			{
-				'confidence_level': 'VERY_HIGH',
-				'entity_id': '4D5V2em9D8Z660wkgKzjBJ2mop2EwbV9VwbDB',
-				'logo_url': 'https://upload.wikimedia.org/wikipedia/sco/thumb/d/d3/Starbucks_Corporation_Logo_2011.svg/763px-Starbucks_Corporation_Logo_2011.svg.png',
-				'name': 'Starbucks',
-				'phone_number': None,
-				'type': 'merchant',
-				'website': 'starbucks.com',
-			}
-		],
-		'date': datetime.date(2025, 8, 17),
-		'datetime': None,
-		'iso_currency_code': 'USD',
-		'location': {
-			'address': '350 Newbury St',
-			'city': 'Boston',
-			'country': 'US',
-			'lat': 42.34854789822,
-			'lon': -71.087262780128,
-			'postal_code': '02115',
-			'region': 'MA',
-			'store_number': None,
-		},
-		'logo_url': 'https://plaid-merchant-logos.plaid.com/tim_hortons_1022.png',
-		'merchant_entity_id': '4D5V2em9D8Z660wkgKzjBJ2mop2EwbV9VwbDB',
-		'merchant_name': 'Starbucks',
-		'name': 'Starbucks',
-		'payment_channel': 'in store',
-		'payment_meta': {
-			'by_order_of': None,
-			'payee': None,
-			'payer': None,
-			'payment_method': None,
-			'payment_processor': None,
-			'ppd_id': None,
-			'reason': None,
-			'reference_number': None,
-		},
-		'pending': False,
-		'pending_transaction_id': None,
-		'personal_finance_category': {
-			'confidence_level': 'VERY_HIGH',
-			'detailed': 'FOOD_AND_DRINK_FAST_FOOD',
-			'primary': 'FOOD_AND_DRINK',
-		},
-		'personal_finance_category_icon_url': 'https://plaid-category-icons.plaid.com/PFC_FOOD_AND_DRINK.png',
-		'transaction_code': None,
-		'transaction_id': 'Eb5yjQw4vbHGdreVLXXjHPQgaZ5rqjf45wwE3',
-		'transaction_type': 'place',
-		'unofficial_currency_code': None,
-		'website': 'starbucks.com',
-	}
-]
+from tests.test_data.transactions import mock_transactions
 
 
 def to_obj(x):
@@ -84,12 +18,50 @@ def to_obj(x):
 
 @pytest.mark.asyncio
 async def test_process_added_transaction(monkeypatch, test_user_id):
-	async def noop_modify_user_balance(user_id, amount):
+	# Force balance modification to no-op
+	async def fake_modify_user_balance(user_id, amount):
 		return
 
-	monkeypatch.setattr(ts, 'modify_user_balance', noop_modify_user_balance)
+	# Force a partner location match
+	async def fake_location_match(
+		location_name, address, city, state, zipcode, country, latitude, longitude
+	):
+		return 1
 
-	transaction = to_obj(mock_added_transactions[0])
+	# Force check-in to always be truthy
+	async def fake_get_checkin(user_id, location_id, authorized_date):
+		return True
+
+	# Force rate fetch and today rate resolution to 10%
+	async def fake_get_rate(location_id):
+		return {'rate': []}
+
+	def fake_get_today_rate(rates):
+		return {'cashback': 10, 'total': 10}
+
+	async def fake_insert_fake_transaction(
+		user_id,
+		amount,
+		authorized_date,
+		location_name,
+		street_address,
+		city,
+		state,
+		zipcode,
+		country,
+		latitude,
+		longitude,
+	):
+		return
+
+	monkeypatch.setattr(ts, 'modify_user_balance', fake_modify_user_balance)
+	monkeypatch.setattr(ts, 'location_match', fake_location_match)
+	monkeypatch.setattr(ts, 'get_checkin', fake_get_checkin)
+	monkeypatch.setattr(ts, 'get_rate', fake_get_rate)
+	monkeypatch.setattr(ts, 'get_today_rate', fake_get_today_rate)
+	monkeypatch.setattr(ts, 'insert_fake_transaction', fake_insert_fake_transaction)
+
+	transaction = to_obj(mock_transactions[0])
 	user_id = test_user_id
 
 	# Delete the transaction if it exists
@@ -119,6 +91,10 @@ async def test_process_added_transaction(monkeypatch, test_user_id):
 		'Transaction ID does not match'
 	)
 	assert response.data['amount'] == transaction.amount, 'Amount does not match'
+	assert response.data['cashback_rate'] == 10, 'Cashback rate should be 10%'
+	assert response.data['cashback_amount'] == round(transaction.amount * 0.10, 2), (
+		'Cashback amount should be 10% of amount'
+	)
 	assert (
 		response.data['authorized_date'] == transaction.authorized_date.isoformat()
 	), 'Authorized date does not match'

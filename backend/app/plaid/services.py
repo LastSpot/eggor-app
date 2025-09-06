@@ -16,6 +16,7 @@ from plaid.model.transactions_sync_request import TransactionsSyncRequest
 
 from app.core.config import settings
 from app.core.plaid import plaid_client
+from app.core.security import decrypt_data, encrypt_data
 from app.core.supabase import supabase_client
 
 
@@ -27,6 +28,13 @@ def get_plaid_items_table():
 		return 'dev_plaid_items'
 	else:
 		return 'plaid_items'
+
+
+def print_dev_data(data: str):
+	if settings.app_environment == 'dev':
+		print('--------------------------------')
+		print(data)
+		print('--------------------------------')
 
 
 async def create_link_token(user_id: str, plaid_access_token: str = None):
@@ -52,9 +60,9 @@ async def create_link_token(user_id: str, plaid_access_token: str = None):
 			Products('transactions'),
 		]  # TODO: Add Transfer
 		if settings.app_environment == 'dev':
-			request.webhook = 'https://honest-publicly-corgi.ngrok-free.app/plaid/webhooks/log-transaction'  # TODO: update webhook
+			request.webhook = 'https://honest-publicly-corgi.ngrok-free.app/transactions/log'  # TODO: update webhook
 		else:
-			request.webhook = 'https://api.eggor.app/plaid/webhooks/log-transaction'
+			request.webhook = 'https://api.eggor.app/transactions/log'
 
 	try:
 		response = plaid_client.link_token_create(request)
@@ -66,10 +74,9 @@ async def create_link_token(user_id: str, plaid_access_token: str = None):
 
 
 async def success_link(user_id: str, institution_id: str, public_token: str):
-	plaid_items_table = get_plaid_items_table()
 	response = (
-		supabase_client.table(plaid_items_table)
-		.select('*')
+		supabase_client.table(get_plaid_items_table())
+		.select('id')
 		.eq('user_id', user_id)
 		.eq('institution_id', institution_id)
 		.execute()
@@ -99,20 +106,17 @@ async def exchange_public_token(user_id: str, public_token: str):
 		# Initiate transactions sync
 		transactions_response = await transactions_sync(exchange_response.access_token)
 
-		# Item details
-		item_data = {
-			'user_id': user_id,
-			'access_token': exchange_response.access_token,
-			'item_id': item_response.item.item_id,
-			'institution_id': item_response.item.institution_id,
-			'institution_name': institution_response.institution.name,
-			'institution_logo': institution_response.institution.logo,
-			'institution_color': institution_response.institution.primary_color,
-			'cursor': transactions_response.next_cursor,
-		}
-
 		# Store item details in Supabase
-		supabase_client.table(get_plaid_items_table()).insert(item_data).execute()
+		await insert_item(
+			user_id=user_id,
+			access_token=exchange_response.access_token,
+			item_id=item_response.item.item_id,
+			institution_id=item_response.item.institution_id,
+			institution_name=institution_response.institution.name,
+			institution_logo=institution_response.institution.logo,
+			institution_color=institution_response.institution.primary_color,
+			cursor=transactions_response.next_cursor,
+		)
 
 		return {'item_id': item_response.item.item_id}
 	except Exception as e:
@@ -164,14 +168,48 @@ async def get_accounts(user_id: str):
 		data = items_response.data
 
 		for item in data:
-			request = AccountsGetRequest(access_token=item['access_token'])
+			access_token = decrypt_data(item['access_token'])
+			request = AccountsGetRequest(access_token=access_token)
+
 			response = plaid_client.accounts_get(request)
+			print_dev_data(response)
 			item['accounts'] = [account.to_dict() for account in response.accounts]
 
 		return data
 	except Exception as e:
 		raise HTTPException(
 			status_code=400, detail=f'Error in get accounts service: {str(e)}'
+		)
+
+
+async def insert_item(
+	user_id: str,
+	access_token: str,
+	item_id: str,
+	institution_id: str,
+	institution_name: str,
+	institution_logo: str,
+	institution_color: str,
+	cursor: str,
+):
+	try:
+		print_dev_data(access_token)
+		encrypted_access_token = encrypt_data(access_token)
+		supabase_client.table(get_plaid_items_table()).insert(
+			{
+				'user_id': user_id,
+				'access_token': encrypted_access_token,
+				'item_id': item_id,
+				'institution_id': institution_id,
+				'institution_name': institution_name,
+				'institution_logo': institution_logo,
+				'institution_color': institution_color,
+				'cursor': cursor,
+			}
+		).execute()
+	except Exception as e:
+		raise HTTPException(
+			status_code=400, detail=f'Error in insert plaid item service: {str(e)}'
 		)
 
 
@@ -186,7 +224,8 @@ async def get_access_token_by_institution_id(institution_id: str, user_id: str):
 			.single()
 			.execute()
 		)
-		return response.data['access_token']
+		access_token = decrypt_data(response.data['access_token'])
+		return access_token
 	except Exception as e:
 		raise HTTPException(
 			status_code=400, detail=f'Error in get access token service: {str(e)}'
@@ -195,22 +234,12 @@ async def get_access_token_by_institution_id(institution_id: str, user_id: str):
 
 async def remove_item(user_id: str, institution_id: str):
 	try:
-		items_response = (
-			supabase_client.table(get_plaid_items_table())
-			.select('access_token')
-			.eq('user_id', user_id)
-			.eq('institution_id', institution_id)
-			.limit(1)
-			.single()
-			.execute()
-		)
+		access_token = await get_access_token_by_institution_id(institution_id, user_id)
 
-		if not items_response.data:
+		if not access_token:
 			return {
 				'message': f'Item not found for user {user_id} and institution {institution_id}',
 			}
-
-		access_token = items_response.data['access_token']
 
 		request = ItemRemoveRequest(access_token=access_token)
 		plaid_client.item_remove(request)
@@ -246,11 +275,11 @@ async def check_item_exists(item_id: str):
 	try:
 		response = (
 			supabase_client.table(get_plaid_items_table())
-			.select('*')
+			.select('id')
 			.eq('item_id', item_id)
 			.execute()
 		)
-		return response.data
+		return True if response.data else False
 	except Exception as e:
 		raise HTTPException(
 			status_code=400, detail=f'Error in check item exists service: {str(e)}'

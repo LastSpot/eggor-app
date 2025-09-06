@@ -1,4 +1,5 @@
-from datetime import date
+from datetime import date, timedelta
+import random
 
 from fastapi import HTTPException
 from plaid.model.sandbox_transactions_create_request import (
@@ -6,18 +7,38 @@ from plaid.model.sandbox_transactions_create_request import (
 )
 
 from app.core.plaid import plaid_client
+from app.core.security import decrypt_data
+from app.core.supabase import supabase_client
 
 
 async def create_sandbox_transaction():
-	access_token = 'access-sandbox-16b1f205-b888-4c09-8ad4-3c2c242da72f'
+	response = (
+		supabase_client.table('dev_plaid_items')
+		.select('access_token')
+		.eq('institution_name', 'First Platypus Bank')
+		.limit(1)
+		.maybe_single()
+		.execute()
+	)
+
+	if not response.data:
+		raise HTTPException(
+			status_code=404,
+			detail='No access token found for First Platypus Bank',
+		)
+
+	access_token = decrypt_data(response.data['access_token'])
+
+	transacted_date = date.today() - timedelta(days=random.randint(0, 6))
+	posted_date = transacted_date + timedelta(days=2)
 
 	request = SandboxTransactionsCreateRequest(
 		access_token=access_token,
 		transactions=[
 			{
 				'amount': 100.50,
-				'date_posted': date.fromisoformat('2025-08-08'),
-				'date_transacted': date.fromisoformat('2025-08-06'),
+				'date_posted': posted_date,
+				'date_transacted': transacted_date,
 				'description': 'Tim Hortons',
 			},
 			# {

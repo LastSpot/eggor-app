@@ -2,13 +2,14 @@ import asyncio
 import logging
 
 from fastapi import HTTPException
+from starlette.responses import JSONResponse
 
 from app.balances.services import modify_user_balance
 from app.checkin.services import get_checkin
-from app.core.config import settings
+from app.core.security import decrypt_data
 from app.core.supabase import supabase_client
 from app.locations.services import location_match
-from app.plaid.services import transactions_sync
+from app.plaid.services import get_plaid_items_table, transactions_sync
 from app.rates.services import get_rate, get_today_rate
 from app.transactions.schemas import TransactionInsert
 
@@ -62,18 +63,50 @@ async def insert_transaction(
 		)
 
 
+async def insert_fake_transaction(
+	user_id: str,
+	amount: float,
+	authorized_date: str,
+	location_name: str,
+	street_address: str,
+	city: str,
+	state: str,
+	zipcode: str,
+	country: str,
+	latitude: float,
+	longitude: float,
+):
+	try:
+		supabase_client.table('transactions').insert(
+			{
+				'user_id': user_id,
+				'amount': amount,
+				'authorized_date': authorized_date,
+				'location_name': location_name,
+				'street_address': street_address,
+				'city': city,
+				'state': state,
+				'zipcode': zipcode,
+				'country': country,
+				'latitude': latitude,
+				'longitude': longitude,
+			}
+		).execute()
+	except Exception as e:
+		raise HTTPException(
+			status_code=400,
+			detail=f'Error in insert fake transaction service: {str(e)}',
+		)
+
+
 async def log_transaction(item_id: str):
 	BATCH_SIZE = 25
+	plaid_items_table = get_plaid_items_table()
 
 	try:
-		if settings.app_environment == 'dev':
-			plaid_items_table = 'dev_plaid_items'
-		else:
-			plaid_items_table = 'plaid_items'
-
 		response = (
 			supabase_client.table(plaid_items_table)
-			.select('*')
+			.select('user_id, access_token, cursor')
 			.eq('item_id', item_id)
 			.maybe_single()
 			.execute()
@@ -86,6 +119,7 @@ async def log_transaction(item_id: str):
 
 		user_id = response.data['user_id']
 		cursor = response.data['cursor']
+		access_token = decrypt_data(response.data['access_token'])
 
 		added = []
 		modified = []
@@ -93,9 +127,7 @@ async def log_transaction(item_id: str):
 		has_more = True
 
 		while has_more:
-			transactions_response = await transactions_sync(
-				response.data['access_token'], cursor
-			)
+			transactions_response = await transactions_sync(access_token, cursor)
 			cursor = transactions_response.next_cursor
 			has_more = transactions_response.has_more
 
@@ -113,10 +145,6 @@ async def log_transaction(item_id: str):
 			await asyncio.gather(
 				*(process_added_transaction(txn, user_id) for txn in batch)
 			)
-
-		# TODO: Process modified transactions
-
-		# TODO: Process removed transactions
 
 		return {'added': added, 'modified': modified, 'removed': removed}
 	except Exception as e:
@@ -146,15 +174,10 @@ async def process_added_transaction(transaction: TransactionInsert, user_id: str
 		longitude = transaction.location.lon
 
 		# Insert all posted transactions
-		await insert_transaction(
+		await insert_fake_transaction(
 			user_id,
-			None,
 			amount,
-			0,
-			0,
 			authorized_date,
-			None,
-			None,
 			location_name,
 			address,
 			city,
@@ -164,6 +187,23 @@ async def process_added_transaction(transaction: TransactionInsert, user_id: str
 			latitude,
 			longitude,
 		)
+
+		if not (
+			location_name
+			and address
+			and city
+			and state
+			and zipcode
+			and country
+			and latitude
+			and longitude
+		):
+			return JSONResponse(
+				{
+					'message': 'Location name, address, city, state, zipcode, country, latitude, and longitude are required',
+				},
+				status_code=404,
+			)
 
 		location_response = await location_match(
 			location_name,
@@ -181,9 +221,12 @@ async def process_added_transaction(transaction: TransactionInsert, user_id: str
 		if location_id:
 			checkin_response = await get_checkin(user_id, location_id, authorized_date)
 			if not checkin_response:
-				return {
-					'message': f'User {user_id} has not checked in to location with id: {location_id}, on {authorized_date}.'
-				}
+				return JSONResponse(
+					{
+						'message': f'User {user_id} has not checked in to location with id: {location_id}, on {authorized_date}.'
+					},
+					status_code=402,
+				)
 
 			rate_response = await get_rate(location_id)
 			rates = rate_response['rate']

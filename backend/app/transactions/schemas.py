@@ -18,3 +18,10 @@ class TransactionInsert(BaseModel):
 	country: str
 	latitude: float
 	longitude: float
+
+
+class SyncUpdatesWebhook(BaseModel):
+	item_id: str
+	webhook_code: str
+	webhook_type: str
+	environment: str
