@@ -136,14 +136,11 @@ dependencies = [
 ]
 
 [tool.poetry]
-packages = [{ include = "app" }]
-
-# [tool.poetry]
-# name = "eggor-api"
-# version = "0.1.0"
-# description = "Eggor Backend API"
-# authors = ["Michael"]
-# readme = "README.md"
+name = "eggor-api"
+version = "0.1.0"
+description = "Eggor Backend API"
+authors = ["Michael"]
+readme = "README.md"
 
 
 # [tool.poetry.dependencies]
