@@ -14,6 +14,9 @@ async def create_account(user_id: str, email: str):
 		if existing_account_id:
 			return await generate_onboarding_link(existing_account_id)
 
+		if settings.app_environment == 'dev':
+			email = 'example@example.com'
+
 		account = stripe.Account.create(
 			country='US',
 			type='express',
