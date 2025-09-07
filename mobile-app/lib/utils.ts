@@ -82,39 +82,65 @@ export async function openLink(url: string) {
 			const isHttps = url.startsWith('https://');
 
 			const buildUrlForBrowser = (
-				browser: 'default' | 'chrome' | 'edge' | 'firefox' | 'brave',
+				browser: 'default' | 'chrome' | 'edge' | 'firefox' | 'brave' | 'ddg',
 			) => {
 				switch (browser) {
 					case 'chrome':
 						if (isHttps) return url.replace(/^https:\/\//, 'googlechromes://');
-						return url;
+						return url.replace(/^http:\/\//, 'googlechrome://');
 					case 'edge':
 						if (isHttps) return url.replace(/^https:\/\//, 'microsoft-edge-https://');
-						return url;
+						return url.replace(/^http:\/\//, 'microsoft-edge-http://');
 					case 'firefox':
 						return `firefox://open-url?url=${encodeURIComponent(url)}`;
 					case 'brave':
 						return `brave://open-url?url=${encodeURIComponent(url)}`;
+					case 'ddg':
+						return `ddgQuickLink://${encodeURIComponent(url)}`;
 					default:
 						return url;
 				}
 			};
 			const candidates: {
-				key: 'default' | 'chrome' | 'edge' | 'firefox' | 'brave';
+				key: 'default' | 'chrome' | 'edge' | 'firefox' | 'brave' | 'ddg';
 				label: string;
-				test: string;
+				testSchemes: string[];
 			}[] = [
-				{ key: 'default', label: 'Default Browser', test: url },
-				{ key: 'chrome', label: 'Chrome', test: 'googlechromes://' },
-				{ key: 'edge', label: 'Microsoft Edge', test: 'microsoft-edge-https://' },
-				{ key: 'firefox', label: 'Firefox', test: 'firefox://' },
-				{ key: 'brave', label: 'Brave', test: 'brave://' },
+				{ key: 'default', label: 'Default Browser', testSchemes: [url] },
+				{
+					key: 'chrome',
+					label: 'Chrome',
+					testSchemes: ['googlechromes://', 'googlechrome://'],
+				},
+				{
+					key: 'edge',
+					label: 'Microsoft Edge',
+					testSchemes: [
+						'microsoft-edge-https://',
+						'microsoft-edge-http://',
+						'microsoft-edge://',
+					],
+				},
+				{ key: 'firefox', label: 'Firefox', testSchemes: ['firefox://'] },
+				{ key: 'brave', label: 'Brave', testSchemes: ['brave://'] },
+				{
+					key: 'ddg',
+					label: 'DuckDuckGo',
+					testSchemes: ['ddgQuickLink://', 'ddgLaunch://'],
+				},
 			];
 			const availability = await Promise.all(
 				candidates.map(async (c) => {
 					try {
-						const can = await Linking.canOpenURL(c.test);
-						return { ...c, available: !!can };
+						for (const scheme of c.testSchemes) {
+							try {
+								const can = await Linking.canOpenURL(scheme);
+								if (can) return { ...c, available: true };
+							} catch {
+								// try next scheme
+							}
+						}
+						return { ...c, available: false };
 					} catch {
 						return { ...c, available: false };
 					}

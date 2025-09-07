@@ -32,6 +32,7 @@ const defineConfig = (_: ConfigContext): ExpoConfig => ({
 				'microsoft-edge-http',
 				'brave',
 				'ddgQuickLink',
+				'ddgLaunch',
 			],
 		},
 		associatedDomains: ['applinks:web.eggor.app', 'applinks:www.web.eggor.app'],
