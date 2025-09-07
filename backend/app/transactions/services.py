@@ -162,7 +162,7 @@ async def log_transaction(item_id: str):
 
 async def process_added_transaction(transaction: TransactionInsert, user_id: str):
 	try:
-		if transaction.pending:
+		if transaction.pending and transaction.amount > 0:
 			return
 
 		transaction_id = transaction.transaction_id
