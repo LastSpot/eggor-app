@@ -1,5 +1,6 @@
 import { Rate } from '@/types/Rate';
 import { clsx, type ClassValue } from 'clsx';
+import { ActionSheetIOS, Alert, Linking, Platform } from 'react-native';
 import { twMerge } from 'tailwind-merge';
 
 export function cn(...inputs: ClassValue[]) {
@@ -62,4 +63,83 @@ export function getCurrentWeekdayRate(rates: Rate[]) {
 		(rates as Rate[])?.find((rate) => rate.weekday === currentWeekdayName)?.cashback ?? 0;
 
 	return todaysRate;
+}
+
+export async function openLink(url: string) {
+	try {
+		const supported = await Linking.canOpenURL(url);
+		if (!supported) throw new Error('Unsupported URL');
+
+		if (Platform.OS === 'ios') {
+			const isHttps = url.startsWith('https://');
+
+			const buildUrlForBrowser = (
+				browser: 'default' | 'chrome' | 'edge' | 'firefox' | 'brave',
+			) => {
+				switch (browser) {
+					case 'chrome':
+						if (isHttps) return url.replace(/^https:\/\//, 'googlechromes://');
+						return url;
+					case 'edge':
+						if (isHttps) return url.replace(/^https:\/\//, 'microsoft-edge-https://');
+						return url;
+					case 'firefox':
+						return `firefox://open-url?url=${encodeURIComponent(url)}`;
+					case 'brave':
+						return `brave://open-url?url=${encodeURIComponent(url)}`;
+					default:
+						return url;
+				}
+			};
+			const candidates: {
+				key: 'default' | 'chrome' | 'edge' | 'firefox' | 'brave';
+				label: string;
+				test: string;
+			}[] = [
+				{ key: 'default', label: 'Default Browser', test: url },
+				{ key: 'chrome', label: 'Chrome', test: 'googlechromes://' },
+				{ key: 'edge', label: 'Microsoft Edge', test: 'microsoft-edge-https://' },
+				{ key: 'firefox', label: 'Firefox', test: 'firefox://' },
+				{ key: 'brave', label: 'Brave', test: 'brave://' },
+			];
+			const availability = await Promise.all(
+				candidates.map(async (c) => {
+					try {
+						const can = await Linking.canOpenURL(c.test);
+						return { ...c, available: !!can };
+					} catch {
+						return { ...c, available: false };
+					}
+				}),
+			);
+			const availableOptions = availability.filter((c) => c.available);
+			const options = availableOptions.map((c) => c.label);
+			const availableCount = options.length;
+			const cancelButtonIndex = options.push('Cancel') - 1;
+			if (availableCount > 1) {
+				ActionSheetIOS.showActionSheetWithOptions(
+					{
+						options,
+						cancelButtonIndex,
+						title: 'Open link with',
+					},
+					async (buttonIndex) => {
+						if (buttonIndex === cancelButtonIndex) return;
+						const chosenLabel = options[buttonIndex];
+						const chosen = availability.find((c) => c.label === chosenLabel);
+						const targetUrl = buildUrlForBrowser(chosen?.key ?? 'default');
+						try {
+							await Linking.openURL(targetUrl);
+						} catch {
+							Alert.alert('Could not open the selected browser');
+						}
+					},
+				);
+				return;
+			}
+		}
+		await Linking.openURL(url);
+	} catch {
+		Alert.alert('Error opening link');
+	}
 }

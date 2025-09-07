@@ -2,11 +2,10 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Separator } from '@/components/ui/separator';
 import { Text } from '@/components/ui/text';
-import { devEnv } from '@/lib/utils';
 import { deleteUser } from '@/services/auth';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, SafeAreaView, View } from 'react-native';
+import { Alert, Pressable, SafeAreaView, View } from 'react-native';
 
 export default function DeleteAccount() {
 	const router = useRouter();
@@ -18,10 +17,8 @@ export default function DeleteAccount() {
 		try {
 			await deleteUser();
 			router.replace('/');
-		} catch (error) {
-			if (devEnv()) {
-				console.error('Error deleting user:', error);
-			}
+		} catch {
+			Alert.alert('Error deleting user');
 		} finally {
 			setIsLoading(false);
 		}

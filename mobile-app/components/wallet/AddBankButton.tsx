@@ -1,8 +1,7 @@
 import { Button } from '@/components/ui/button';
-import { devEnv } from '@/lib/utils';
 import { getPlaidLinkToken, successLink } from '@/services/plaid';
 import { useMutation } from '@tanstack/react-query';
-import { Text } from 'react-native';
+import { Alert, Text } from 'react-native';
 import { LinkSuccess, create, open } from 'react-native-plaid-link-sdk';
 
 export default function AddBankButton({
@@ -20,10 +19,8 @@ export default function AddBankButton({
 		try {
 			await successLink(success.metadata, success.publicToken);
 			onSuccess();
-		} catch (error) {
-			if (devEnv()) {
-				console.error('Error checking link session:', error);
-			}
+		} catch {
+			Alert.alert('Error with link session');
 		}
 	};
 
@@ -33,10 +30,8 @@ export default function AddBankButton({
 			if (!token) return;
 			create({ token });
 			open({ onSuccess: handleSuccess });
-		} catch (error) {
-			if (devEnv()) {
-				console.error('Error opening link:', error);
-			}
+		} catch {
+			Alert.alert('Error creating link session');
 		}
 	};
 

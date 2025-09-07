@@ -1,5 +1,5 @@
 import { AuthFormContext } from '@/context/AuthFormProvider';
-import { capitalizeFirstLetter, devEnv } from '@/lib/utils';
+import { capitalizeFirstLetter } from '@/lib/utils';
 import { emailRegister } from '@/services/auth';
 import { useMutation } from '@tanstack/react-query';
 import { Link, useRouter } from 'expo-router';
@@ -21,9 +21,6 @@ export default function PassRegister() {
 			router.replace('/home');
 		},
 		onError: (error: Error) => {
-			if (devEnv()) {
-				console.error('Error registering:', error);
-			}
 			Alert.alert(
 				'Registration failed',
 				capitalizeFirstLetter(error.message) || 'An unexpected error occurred',

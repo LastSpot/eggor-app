@@ -1,7 +1,7 @@
 import FavoriteButton from '@/components/buttons/FavoriteButton';
 import { Button } from '@/components/ui/button';
 import useAuth from '@/hooks/useAuth';
-import { devEnv, getCurrentWeekdayRate } from '@/lib/utils';
+import { getCurrentWeekdayRate } from '@/lib/utils';
 import { insertCheckin, recentlyCheckedIn } from '@/services/check-in';
 import { getLocationImages } from '@/services/locations';
 import { getCashbackRate } from '@/services/rates';
@@ -77,12 +77,9 @@ export default function RestaurantModal({
 			queryClient.setQueryData(['checkedIn', restaurant.id], true);
 			return { previous };
 		},
-		onError: (error, _variables, context) => {
+		onError: (_error, _variables, context) => {
 			if (context?.previous !== undefined) {
 				queryClient.setQueryData(['checkedIn', restaurant.id], context.previous);
-			}
-			if (devEnv()) {
-				console.error('Check-in failed:', error);
 			}
 		},
 		onSuccess: () => {

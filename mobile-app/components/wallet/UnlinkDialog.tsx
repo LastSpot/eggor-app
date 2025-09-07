@@ -9,10 +9,9 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from '@/components/ui/dialog';
-import { devEnv } from '@/lib/utils';
 import { unlinkBank } from '@/services/plaid';
 import { Link2Off } from 'lucide-react-native';
-import { Text } from 'react-native';
+import { Alert, Text } from 'react-native';
 
 export default function UnlinkDialog({
 	institution_id,
@@ -27,10 +26,8 @@ export default function UnlinkDialog({
 		try {
 			await unlinkBank(institution_id);
 			onSuccess();
-		} catch (error) {
-			if (devEnv()) {
-				console.error('Error unlinking bank account:', error);
-			}
+		} catch {
+			Alert.alert('Error unlinking bank account');
 		}
 	};
 

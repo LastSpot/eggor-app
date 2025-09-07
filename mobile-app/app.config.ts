@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import { ExpoConfig, ConfigContext } from 'expo/config';
+import { ConfigContext, ExpoConfig } from 'expo/config';
 
 const defineConfig = (_: ConfigContext): ExpoConfig => ({
 	name: 'Eggor',
@@ -23,6 +23,16 @@ const defineConfig = (_: ConfigContext): ExpoConfig => ({
 			NSLocationWhenInUseUsageDescription:
 				'We need your location to show you on the map and find nearby places.',
 			ITSAppUsesNonExemptEncryption: false,
+			LSApplicationQueriesSchemes: [
+				'googlechrome',
+				'googlechromes',
+				'firefox',
+				'microsoft-edge',
+				'microsoft-edge-https',
+				'microsoft-edge-http',
+				'brave',
+				'ddgQuickLink',
+			],
 		},
 		associatedDomains: ['applinks:web.eggor.app', 'applinks:www.web.eggor.app'],
 	},

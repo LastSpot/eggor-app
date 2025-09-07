@@ -1,4 +1,3 @@
-import { devEnv } from '@/lib/utils';
 import { updatePassword } from '@/services/auth';
 import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
@@ -26,11 +25,8 @@ export default function ChangePassword() {
 		isSuccess,
 	} = useMutation({
 		mutationFn: () => updatePassword(password),
-		onError: (error: Error) => {
-			if (devEnv()) {
-				console.error('Error updating password:', error);
-			}
-			Alert.alert('Error', error.message);
+		onError: () => {
+			Alert.alert('Error updating password');
 		},
 	});
 
