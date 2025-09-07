@@ -1,6 +1,6 @@
 import { Skeleton } from '@/components/ui/skeleton';
 import { Text } from '@/components/ui/text';
-import { formatAddress, formatCurrency, formatDate } from '@/lib/utils';
+import { formatAddress, formatCurrency, formatDateWithoutTime } from '@/lib/utils';
 import { getTransactions } from '@/services/transactions';
 import { Transaction } from '@/types/Transaction';
 import { useQuery } from '@tanstack/react-query';
@@ -63,7 +63,7 @@ export default function Transactions() {
 												</Text>
 											)}
 											<Text className='mt-0.5 text-xs text-black opacity-60'>
-												{formatDate(transaction.created_at)}
+												{formatDateWithoutTime(transaction.authorized_date)}
 											</Text>
 										</View>
 										<View className='flex flex-col items-end'>

@@ -1,6 +1,6 @@
 import { Skeleton } from '@/components/ui/skeleton';
 import { Text } from '@/components/ui/text';
-import { formatDate } from '@/lib/utils';
+import { formatDateWithTime } from '@/lib/utils';
 import { getCheckins } from '@/services/check-in';
 import { useQuery } from '@tanstack/react-query';
 import { useFocusEffect } from 'expo-router';
@@ -44,7 +44,7 @@ export default function Checkins() {
 								className='m-2 flex flex-col rounded-lg border-0 bg-white p-4 shadow-sm'
 							>
 								<Text className='text-sm text-black'>
-									{formatDate(checkin.checked_in_at)}
+									{formatDateWithTime(checkin.checked_in_at)}
 								</Text>
 								<Text className='font-playfair-semibold text-lg text-black'>
 									{checkin.locations.name}

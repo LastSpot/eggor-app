@@ -64,9 +64,7 @@ export default function AppDrawerContent(props: DrawerContentComponentProps) {
 							)}
 						</Pressable>
 						<Pressable
-							onPress={() =>
-								WebBrowser.openBrowserAsync('https://eggor.framer.website/contact')
-							}
+							onPress={() => WebBrowser.openBrowserAsync('https://eggor.app/contact')}
 							className='px-4 py-3'
 						>
 							{({ pressed }) => (

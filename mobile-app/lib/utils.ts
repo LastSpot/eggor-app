@@ -39,7 +39,15 @@ export function isValidEmail(email: string) {
 	return emailRegex.test(email);
 }
 
-export function formatDate(date: string) {
+export function formatDateWithoutTime(date: string) {
+	return new Date(date).toLocaleDateString('en-US', {
+		month: 'long',
+		day: 'numeric',
+		year: 'numeric',
+	});
+}
+
+export function formatDateWithTime(date: string) {
 	return new Date(date).toLocaleDateString('en-US', {
 		month: 'long',
 		day: 'numeric',
