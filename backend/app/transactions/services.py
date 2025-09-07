@@ -6,6 +6,7 @@ from starlette.responses import JSONResponse
 
 from app.balances.services import modify_user_balance
 from app.checkin.services import get_checkin
+from app.core.config import settings
 from app.core.security import decrypt_data
 from app.core.supabase import supabase_client
 from app.locations.services import location_match
@@ -77,9 +78,15 @@ async def insert_fake_transaction(
 	longitude: float,
 ):
 	try:
+		if settings.app_environment == 'dev':
+			transaction_id = 'fake-transaction-id'
+		else:
+			transaction_id = None
+
 		supabase_client.table('transactions').insert(
 			{
 				'user_id': user_id,
+				'transaction_id': transaction_id,
 				'amount': amount,
 				'authorized_date': authorized_date,
 				'location_name': location_name,
