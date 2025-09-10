@@ -38,7 +38,7 @@ export function ForgotPasswordForm({ className, ...props }: React.ComponentProps
 	const { mutate, isPending, isSuccess } = useMutation({
 		mutationFn: (values: z.infer<typeof formSchema>) => forgotPassword(values.email),
 		onError: () => {
-			toast.error('Forgot password failed');
+			toast.error('Error sending reset link. Please try again later.');
 		},
 		onMutate: () => {
 			form.resetField('email');

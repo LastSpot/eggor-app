@@ -18,6 +18,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { Eye, EyeOff } from 'lucide-react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
@@ -27,22 +28,12 @@ const formSchema = z.object({
 	email: z.string().refine(isValidEmail, {
 		message: 'Invalid email address',
 	}),
-	password: z
-		.string()
-		.min(8, {
-			message: 'Password must be at least 8 characters long',
-		})
-		.regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!#%*?&])[A-Za-z\d@$!#%*?&]{8,}$/, {
-			message: `Password must contain the following:
-				- At least one uppercase letter,
-				- At least one lowercase letter,
-				- At least one number,
-				- At least one special character(@$!#%*?&).`,
-		}),
+	password: z.string(),
 });
 
 export function LoginForm({ className, ...props }: React.ComponentProps<'div'>) {
 	const [showPassword, setShowPassword] = useState(false);
+	const router = useRouter();
 
 	const form = useForm<z.infer<typeof formSchema>>({
 		resolver: zodResolver(formSchema),
@@ -55,7 +46,10 @@ export function LoginForm({ className, ...props }: React.ComponentProps<'div'>) 
 	const { mutate, isPending } = useMutation({
 		mutationFn: (values: z.infer<typeof formSchema>) => login(values.email, values.password),
 		onError: () => {
-			toast.error('Login failed');
+			toast.error('Login failed. Please try again later.');
+		},
+		onSuccess: () => {
+			router.push('/home');
 		},
 		onMutate: () => {
 			form.resetField('password');

@@ -1,8 +1,6 @@
 'use server';
 
 import { createClient } from '@/lib/supabase/server';
-import { revalidatePath } from 'next/cache';
-import { redirect } from 'next/navigation';
 
 export const login = async (email: string, password: string) => {
 	const supabase = await createClient();
@@ -13,11 +11,8 @@ export const login = async (email: string, password: string) => {
 	});
 
 	if (error) {
-		redirect('/error');
+		throw new Error('Login failed');
 	}
-
-	revalidatePath('/dashboard', 'layout');
-	redirect('/dashboard');
 };
 
 export const updatePassword = async (newPassword: string) => {

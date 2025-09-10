@@ -12,7 +12,7 @@ export default function LoginPage() {
 					href='/'
 					className='flex items-center gap-2 self-center font-medium'
 				>
-					<div className='text-primary-foreground flex size-8 items-center justify-center rounded-full bg-white'>
+					<div className='text-primary-foreground flex size-8 items-center justify-center rounded-full'>
 						<EggorIcon />
 					</div>
 					Eggor Restaurant Portal

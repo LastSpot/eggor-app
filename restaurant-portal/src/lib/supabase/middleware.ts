@@ -8,7 +8,7 @@ export async function updateSession(request: NextRequest) {
 
 	const supabase = createServerClient(
 		process.env.NEXT_PUBLIC_SUPABASE_URL!,
-		process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+		process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY!,
 		{
 			cookies: {
 				getAll() {
@@ -29,9 +29,14 @@ export async function updateSession(request: NextRequest) {
 		},
 	);
 
-	const authRoutes: (string | RegExp)[] = ['/forgot-password'];
+	const authRoutes: (string | RegExp)[] = ['/forgot-password', '/callback'];
 
-	const protectedRoutes: (string | RegExp)[] = ['/dashboard', '/reset-password'];
+	const protectedRoutes: (string | RegExp)[] = [
+		'/reset-password',
+		'/home',
+		'/rates',
+		'/settings',
+	];
 
 	const matchesRoute = (pathname: string, patterns: (string | RegExp)[]) =>
 		patterns.some((pattern) =>
@@ -44,17 +49,17 @@ export async function updateSession(request: NextRequest) {
 
 	const pathname = request.nextUrl.pathname;
 
-	// if (user && !matchesRoute(pathname, protectedRoutes)) {
-	// 	const url = request.nextUrl.clone();
-	// 	url.pathname = '/dashboard';
-	// 	return NextResponse.redirect(url);
-	// }
+	if (user && !matchesRoute(pathname, protectedRoutes)) {
+		const url = request.nextUrl.clone();
+		url.pathname = '/home';
+		return NextResponse.redirect(url);
+	}
 
-	// if (!user && !matchesRoute(pathname, authRoutes) && pathname !== '/') {
-	// 	const url = request.nextUrl.clone();
-	// 	url.pathname = '/';
-	// 	return NextResponse.redirect(url);
-	// }
+	if (!user && !matchesRoute(pathname, authRoutes) && pathname !== '/') {
+		const url = request.nextUrl.clone();
+		url.pathname = '/';
+		return NextResponse.redirect(url);
+	}
 
 	return supabaseResponse;
 }
