@@ -2,7 +2,61 @@
 
 import { createClient } from '@/lib/supabase/server';
 import { Rate } from '@/types/rates';
+import { getEmail } from './auth';
 import { getLocationId } from './locations';
+import { sendRateChangeNotification } from './mail';
+
+export const getPastRate = async (
+	locationId: number,
+	currentMonth: number,
+	currentYear: number,
+) => {
+	const supabase = await createClient();
+
+	const pastMonth = currentMonth === 1 ? 12 : currentMonth - 1;
+	const yearOfPastMonth = pastMonth === 12 ? currentYear - 1 : currentYear;
+
+	const { data, error } = await supabase
+		.from('rates')
+		.select('rate')
+		.eq('location_id', locationId)
+		.eq('month', pastMonth)
+		.eq('year', yearOfPastMonth)
+		.limit(1)
+		.single();
+
+	if (error) {
+		console.log(error);
+		throw new Error('Error getting past rate');
+	}
+	return data?.rate;
+};
+
+export const getCurrentRateFromPastRate = async (
+	month: number,
+	year: number,
+	locationId: number,
+) => {
+	const supabase = await createClient();
+	const pastRate = await getPastRate(locationId, month, year);
+
+	const { data, error } = await supabase
+		.from('rates')
+		.insert({
+			location_id: locationId,
+			month: month,
+			year: year,
+			rate: pastRate,
+		})
+		.select('rate')
+		.limit(1)
+		.single();
+
+	if (error) {
+		throw new Error('Error getting current rate from past rate');
+	}
+	return data?.rate;
+};
 
 export const getCurrentRate = async () => {
 	const supabase = await createClient();
@@ -17,11 +71,41 @@ export const getCurrentRate = async () => {
 		.eq('location_id', locationId)
 		.eq('month', currentMonth)
 		.eq('year', currentYear)
+		.maybeSingle();
+
+	if (error) {
+		throw new Error('Error getting current rate');
+	}
+
+	if (data) {
+		return data?.rate;
+	} else {
+		return await getCurrentRateFromPastRate(currentMonth, currentYear, locationId);
+	}
+};
+
+export const getFutureRateFromCurrentRate = async (
+	month: number,
+	year: number,
+	locationId: number,
+) => {
+	const supabase = await createClient();
+	const currentRate = await getCurrentRate();
+
+	const { data, error } = await supabase
+		.from('rates')
+		.insert({
+			location_id: locationId,
+			month: month,
+			year: year,
+			rate: currentRate,
+		})
+		.select('rate')
 		.limit(1)
 		.single();
 
 	if (error) {
-		throw new Error('Error getting current rate');
+		throw new Error('Error getting future rate from current rate');
 	}
 	return data?.rate;
 };
@@ -31,39 +115,25 @@ export const getFutureRate = async () => {
 	const locationId = await getLocationId();
 
 	const nextMonth = new Date().getMonth() === 11 ? 1 : new Date().getMonth() + 2;
-	const currentYear = new Date().getFullYear();
+	const yearOfNextMonth =
+		nextMonth === 1 ? new Date().getFullYear() + 1 : new Date().getFullYear();
 
-	const { data: futureRate, error: futureRateError } = await supabase
+	const { data, error } = await supabase
 		.from('rates')
 		.select('rate')
 		.eq('location_id', locationId)
 		.eq('month', nextMonth)
-		.eq('year', currentYear)
+		.eq('year', yearOfNextMonth)
 		.maybeSingle();
 
-	if (futureRateError) {
+	if (error) {
 		throw new Error('Error getting future rate');
 	}
 
-	if (futureRate) {
-		return futureRate.rate;
+	if (data) {
+		return data.rate;
 	} else {
-		const currentMonth = new Date().getMonth() + 1;
-
-		const { data: currentRate, error: currentRateError } = await supabase
-			.from('rates')
-			.select('rate')
-			.eq('location_id', locationId)
-			.eq('month', currentMonth)
-			.eq('year', currentYear)
-			.limit(1)
-			.single();
-
-		if (currentRateError) {
-			throw new Error('Error getting current rate when future rate is not found');
-		}
-
-		return currentRate?.rate;
+		return await getFutureRateFromCurrentRate(nextMonth, yearOfNextMonth, locationId);
 	}
 };
 
@@ -74,20 +144,22 @@ export const setFutureRate = async (rates: Rate[]) => {
 	const nextMonth = new Date().getMonth() === 11 ? 1 : new Date().getMonth() + 2;
 	const year = nextMonth === 1 ? new Date().getFullYear() + 1 : new Date().getFullYear();
 
-	const { error } = await supabase.from('rates').upsert(
-		{
-			location_id: locationId,
-			month: nextMonth,
-			year: year,
+	const { error } = await supabase
+		.from('rates')
+		.update({
 			rate: rates,
-		},
-		{
-			onConflict: 'location_id, month, year',
-		},
-	);
+		})
+		.eq('location_id', locationId)
+		.eq('month', nextMonth)
+		.eq('year', year);
 
 	if (error) {
 		console.log(error);
 		throw new Error('Error setting future rate');
+	}
+
+	const email = await getEmail();
+	if (email) {
+		await sendRateChangeNotification(email, rates);
 	}
 };
