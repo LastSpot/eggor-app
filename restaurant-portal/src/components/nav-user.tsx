@@ -28,14 +28,13 @@ export function NavUser() {
 	const supabase = createClient();
 	const router = useRouter();
 
-	const { data: user } = useQuery({
+	const { data } = useQuery({
 		queryKey: ['user'],
-		queryFn: async () => {
-			const { data } = await supabase.auth.getUser();
+		queryFn: () => supabase.auth.getUser(),
+		select: (data) => {
 			return {
-				id: data.user?.id,
-				email: data.user?.email,
-				display_name: data.user?.user_metadata.display_name,
+				email: data.data.user?.email,
+				display_name: data.data.user?.user_metadata.display_name,
 			};
 		},
 	});
@@ -77,9 +76,9 @@ export function NavUser() {
 							</Avatar> */}
 							<div className='grid flex-1 text-left text-sm leading-tight'>
 								<span className='truncate font-medium'>
-									{user?.display_name || user?.email?.split('@')[0]}
+									{data?.display_name || data?.email?.split('@')[0]}
 								</span>
-								<span className='truncate text-xs'>{user?.email}</span>
+								<span className='truncate text-xs'>{data?.email}</span>
 							</div>
 							<ChevronsUpDown className='ml-auto size-4' />
 						</SidebarMenuButton>
@@ -101,9 +100,9 @@ export function NavUser() {
 								</Avatar> */}
 								<div className='grid flex-1 text-left text-sm leading-tight'>
 									<span className='truncate font-medium'>
-										{user?.display_name || user?.email?.split('@')[0]}
+										{data?.display_name || data?.email?.split('@')[0]}
 									</span>
-									<span className='truncate text-xs'>{user?.email}</span>
+									<span className='truncate text-xs'>{data?.email}</span>
 								</div>
 							</div>
 						</DropdownMenuLabel>

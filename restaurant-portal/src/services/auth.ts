@@ -2,6 +2,15 @@
 
 import { createClient } from '@/lib/supabase/server';
 
+export const getEmail = async () => {
+	const supabase = await createClient();
+	const { data, error } = await supabase.auth.getUser();
+	if (error) {
+		throw new Error('Error getting email');
+	}
+	return data.user?.email;
+};
+
 export const login = async (email: string, password: string) => {
 	const supabase = await createClient();
 
@@ -12,6 +21,16 @@ export const login = async (email: string, password: string) => {
 
 	if (error) {
 		throw new Error('Login failed');
+	}
+};
+
+export const updateEmail = async (newEmail: string) => {
+	const supabase = await createClient();
+	const { error } = await supabase.auth.updateUser({
+		email: newEmail,
+	});
+	if (error) {
+		throw new Error('Error updating email');
 	}
 };
 
