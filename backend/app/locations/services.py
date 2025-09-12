@@ -2,7 +2,7 @@ import logging
 
 from fastapi import HTTPException
 
-from app.core.supabase import supabase_client
+from app.core.supabase import user_supabase_client
 
 
 logger = logging.getLogger(__name__)
@@ -19,7 +19,7 @@ async def location_match(
 	longitude: float,
 ):
 	try:
-		response = supabase_client.rpc(
+		response = user_supabase_client.rpc(
 			'is_partner_location_match',
 			{
 				'p_name': location_name,

@@ -1,17 +1,13 @@
 from fastapi import HTTPException
-import stripe
 
-from app.core.config import settings
-from app.core.supabase import supabase_client
-
-
-stripe.api_key = settings.stripe_secret_key
+from app.core.stripe import stripe
+from app.core.supabase import user_supabase_client
 
 
 async def delete_stripe_account(account_id: str):
 	try:
 		stripe.Account.delete(account_id)
-		supabase_client.table('stripe_accounts').delete().eq(
+		user_supabase_client.table('stripe_accounts').delete().eq(
 			'account_id', account_id
 		).execute()
 		return {'message': 'Stripe account deleted'}

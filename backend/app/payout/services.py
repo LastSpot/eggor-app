@@ -3,7 +3,7 @@ from datetime import date
 from fastapi import HTTPException
 
 from app.balances.services import modify_user_balance
-from app.core.supabase import supabase_client
+from app.core.supabase import user_supabase_client
 from app.stripe.services import (
 	create_account,
 	generate_login_link,
@@ -54,7 +54,7 @@ async def get_payout_account(user_id: str):
 async def insert_payout_transaction(user_id: str, amount: int):
 	try:
 		(
-			supabase_client.table('transactions')
+			user_supabase_client.table('transactions')
 			.insert(
 				{
 					'user_id': user_id,

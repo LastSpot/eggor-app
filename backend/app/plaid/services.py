@@ -17,7 +17,7 @@ from plaid.model.transactions_sync_request import TransactionsSyncRequest
 from app.core.config import settings
 from app.core.plaid import plaid_client
 from app.core.security import decrypt_data, encrypt_data
-from app.core.supabase import supabase_client
+from app.core.supabase import user_supabase_client
 
 
 logger = logging.getLogger(__name__)
@@ -75,7 +75,7 @@ async def create_link_token(user_id: str, plaid_access_token: str = None):
 
 async def success_link(user_id: str, institution_id: str, public_token: str):
 	response = (
-		supabase_client.table(get_plaid_items_table())
+		user_supabase_client.table(get_plaid_items_table())
 		.select('id')
 		.eq('user_id', user_id)
 		.eq('institution_id', institution_id)
@@ -154,7 +154,7 @@ async def get_institution(id: str):
 async def get_accounts(user_id: str):
 	try:
 		items_response = (
-			supabase_client.table(get_plaid_items_table())
+			user_supabase_client.table(get_plaid_items_table())
 			.select(
 				'institution_id, institution_name, institution_logo, institution_color, access_token'
 			)
@@ -195,7 +195,7 @@ async def insert_item(
 	try:
 		print_dev_data(access_token)
 		encrypted_access_token = encrypt_data(access_token)
-		supabase_client.table(get_plaid_items_table()).insert(
+		user_supabase_client.table(get_plaid_items_table()).insert(
 			{
 				'user_id': user_id,
 				'access_token': encrypted_access_token,
@@ -216,7 +216,7 @@ async def insert_item(
 async def get_access_token_by_institution_id(institution_id: str, user_id: str):
 	try:
 		response = (
-			supabase_client.table(get_plaid_items_table())
+			user_supabase_client.table(get_plaid_items_table())
 			.select('access_token')
 			.eq('institution_id', institution_id)
 			.eq('user_id', user_id)
@@ -244,7 +244,7 @@ async def remove_item(user_id: str, institution_id: str):
 		request = ItemRemoveRequest(access_token=access_token)
 		plaid_client.item_remove(request)
 
-		supabase_client.table(get_plaid_items_table()).delete().eq(
+		user_supabase_client.table(get_plaid_items_table()).delete().eq(
 			'user_id', user_id
 		).eq('institution_id', institution_id).execute()
 
@@ -274,7 +274,7 @@ async def transactions_sync(access_token: str, cursor: str = None):
 async def check_item_exists(item_id: str):
 	try:
 		response = (
-			supabase_client.table(get_plaid_items_table())
+			user_supabase_client.table(get_plaid_items_table())
 			.select('id')
 			.eq('item_id', item_id)
 			.execute()

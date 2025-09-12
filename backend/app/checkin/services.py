@@ -1,9 +1,9 @@
-from datetime import date, datetime, timedelta, timezone
+from datetime import date
 import logging
 
 from fastapi import HTTPException
 
-from app.core.supabase import supabase_client
+from app.core.supabase import user_supabase_client
 
 
 logger = logging.getLogger(__name__)
@@ -11,21 +11,19 @@ logger = logging.getLogger(__name__)
 
 async def get_checkin(user_id: str, location_id: int, authorized_date_str: str):
 	# authorized_date_str is like 'YYYY-MM-DD'
-	day = date.fromisoformat(authorized_date_str)
-	start = datetime.combine(day, datetime.min.time(), tzinfo=timezone.utc)
-	end = start + timedelta(days=1)
+	today = date.today()
+	formatted_date = today.strftime('%Y-%m-%d')
 
 	try:
 		response = (
-			supabase_client.table('check-in')
+			user_supabase_client.table('check-in')
 			.select('id')
 			.eq('user_id', user_id)
 			.eq('location_id', location_id)
-			.gte('checked_in_at', start.isoformat())
-			.lt('checked_in_at', end.isoformat())
+			.eq('checkin_date', formatted_date)
 			.execute()
 		)
-		return response.data
+		return True if response.data else False
 	except Exception as e:
 		raise HTTPException(
 			status_code=400,

@@ -8,7 +8,7 @@ from app.balances.services import modify_user_balance
 from app.checkin.services import get_checkin
 from app.core.config import settings
 from app.core.security import decrypt_data
-from app.core.supabase import supabase_client
+from app.core.supabase import user_supabase_client
 from app.locations.services import location_match
 from app.plaid.services import get_plaid_items_table, transactions_sync
 from app.rates.services import get_rate, get_today_rate
@@ -37,7 +37,7 @@ async def insert_transaction(
 	longitude: float,
 ):
 	try:
-		supabase_client.table('transactions').insert(
+		user_supabase_client.table('transactions').insert(
 			{
 				'user_id': user_id,
 				'transaction_id': transaction_id,
@@ -69,13 +69,6 @@ async def insert_fake_transaction(
 	amount: float,
 	authorized_date: str,
 	location_name: str,
-	street_address: str,
-	city: str,
-	state: str,
-	zipcode: str,
-	country: str,
-	latitude: float,
-	longitude: float,
 ):
 	try:
 		if settings.app_environment == 'dev':
@@ -83,20 +76,20 @@ async def insert_fake_transaction(
 		else:
 			transaction_id = None
 
-		supabase_client.table('transactions').insert(
+		user_supabase_client.table('transactions').insert(
 			{
 				'user_id': user_id,
 				'transaction_id': transaction_id,
 				'amount': amount,
 				'authorized_date': authorized_date,
 				'location_name': location_name,
-				'street_address': street_address,
-				'city': city,
-				'state': state,
-				'zipcode': zipcode,
-				'country': country,
-				'latitude': latitude,
-				'longitude': longitude,
+				'street_address': 'Fake Street',
+				'city': 'Fake City',
+				'state': 'Fake State',
+				'zipcode': 'Fake Zipcode',
+				'country': 'Fake Country',
+				'latitude': 12.34,
+				'longitude': 56.78,
 			}
 		).execute()
 	except Exception as e:
@@ -112,7 +105,7 @@ async def log_transaction(item_id: str):
 
 	try:
 		response = (
-			supabase_client.table(plaid_items_table)
+			user_supabase_client.table(plaid_items_table)
 			.select('user_id, access_token, cursor')
 			.eq('item_id', item_id)
 			.maybe_single()
@@ -142,7 +135,7 @@ async def log_transaction(item_id: str):
 			modified.extend(transactions_response.modified)
 			removed.extend(transactions_response.removed)
 
-		supabase_client.table(plaid_items_table).update({'cursor': cursor}).eq(
+		user_supabase_client.table(plaid_items_table).update({'cursor': cursor}).eq(
 			'item_id', item_id
 		).execute()
 

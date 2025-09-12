@@ -9,8 +9,11 @@ class Settings(BaseSettings):
 	app_name: str = 'Eggor API'
 	app_environment: str = 'dev'
 
-	supabase_url: str
-	supabase_service_key: str
+	user_supabase_url: str
+	user_supabase_secret_key: str
+
+	merchant_supabase_url: str
+	merchant_supabase_secret_key: str
 
 	plaid_client_id: str
 	plaid_sandbox_secret: str
@@ -18,7 +21,8 @@ class Settings(BaseSettings):
 
 	redis_url: str
 
-	stripe_secret_key: str
+	stripe_sandbox_key: str
+	stripe_production_key: str
 
 	internal_secret_key: str
 	internal_encryption_key: str

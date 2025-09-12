@@ -1,11 +1,8 @@
 from fastapi import HTTPException
-import stripe
 
 from app.core.config import settings
-from app.core.supabase import supabase_client
-
-
-stripe.api_key = settings.stripe_secret_key
+from app.core.stripe import stripe
+from app.core.supabase import user_supabase_client
 
 
 async def create_account(user_id: str, email: str):
@@ -79,7 +76,7 @@ async def update_account(user_id: str):
 
 async def insert_stripe_account(user_id: str, account_id: str):
 	try:
-		supabase_client.table('stripe_accounts').insert(
+		user_supabase_client.table('stripe_accounts').insert(
 			{'user_id': user_id, 'account_id': account_id}
 		).execute()
 	except Exception as e:
@@ -91,7 +88,7 @@ async def insert_stripe_account(user_id: str, account_id: str):
 async def get_stripe_account_id(user_id: str):
 	try:
 		response = (
-			supabase_client.table('stripe_accounts')
+			user_supabase_client.table('stripe_accounts')
 			.select('account_id')
 			.eq('user_id', user_id)
 			.limit(1)
@@ -165,7 +162,7 @@ async def delete_stripe_account(user_id: str):
 			return
 		stripe.Account.delete(account)
 
-		supabase_client.table('stripe_accounts').delete().eq(
+		user_supabase_client.table('stripe_accounts').delete().eq(
 			'user_id', user_id
 		).execute()
 	except Exception as e:

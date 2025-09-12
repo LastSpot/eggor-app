@@ -8,12 +8,12 @@ from plaid.model.sandbox_transactions_create_request import (
 
 from app.core.plaid import plaid_client
 from app.core.security import decrypt_data
-from app.core.supabase import supabase_client
+from app.core.supabase import user_supabase_client
 
 
 async def create_sandbox_transaction():
 	response = (
-		supabase_client.table('dev_plaid_items')
+		user_supabase_client.table('dev_plaid_items')
 		.select('access_token')
 		.eq('institution_name', 'First Platypus Bank')
 		.limit(1)

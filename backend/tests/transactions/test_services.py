@@ -2,7 +2,7 @@ import types
 
 import pytest
 
-from app.core.supabase import supabase_client
+from app.core.supabase import user_supabase_client
 import app.transactions.services as ts
 from app.transactions.services import process_added_transaction
 from tests.test_data.transactions import mock_transactions
@@ -65,14 +65,14 @@ async def test_process_added_transaction(monkeypatch, test_user_id):
 	user_id = test_user_id
 
 	# Delete the transaction if it exists
-	supabase_client.table('transactions').delete().eq(
+	user_supabase_client.table('transactions').delete().eq(
 		'transaction_id', transaction.transaction_id
 	).execute()
 
 	await process_added_transaction(transaction, user_id)
 
 	response = (
-		supabase_client.table('transactions')
+		user_supabase_client.table('transactions')
 		.select('*')
 		.eq('transaction_id', transaction.transaction_id)
 		.limit(1)
@@ -81,7 +81,7 @@ async def test_process_added_transaction(monkeypatch, test_user_id):
 	)
 
 	# Delete the transaction after the test
-	supabase_client.table('transactions').delete().eq(
+	user_supabase_client.table('transactions').delete().eq(
 		'transaction_id', transaction.transaction_id
 	).execute()
 

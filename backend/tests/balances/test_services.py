@@ -1,7 +1,7 @@
 import pytest
 
 from app.balances.services import modify_user_balance
-from app.core.supabase import supabase_client
+from app.core.supabase import user_supabase_client
 
 
 @pytest.mark.asyncio
@@ -10,7 +10,7 @@ async def test_modify_user_balance(test_user_id):
 	amount = 100.5
 
 	current_balance_response = (
-		supabase_client.table('balances')
+		user_supabase_client.table('balances')
 		.select('balance')
 		.eq('user_id', user_id)
 		.limit(1)
@@ -23,7 +23,7 @@ async def test_modify_user_balance(test_user_id):
 	await modify_user_balance(user_id, amount)
 
 	response = (
-		supabase_client.table('balances')
+		user_supabase_client.table('balances')
 		.select('balance')
 		.eq('user_id', user_id)
 		.limit(1)
@@ -38,7 +38,7 @@ async def test_modify_user_balance(test_user_id):
 	await modify_user_balance(user_id, amount * -1)
 
 	response = (
-		supabase_client.table('balances')
+		user_supabase_client.table('balances')
 		.select('balance')
 		.eq('user_id', user_id)
 		.limit(1)

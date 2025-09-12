@@ -7,7 +7,7 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 
 from app.core.config import settings
-from app.core.supabase import supabase_client
+from app.core.supabase import user_supabase_client
 
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl='login')
@@ -24,7 +24,7 @@ async def get_current_user(token: str = Depends(oauth2_scheme)):
 	)
 
 	try:
-		response = supabase_client.auth.get_user(token)
+		response = user_supabase_client.auth.get_user(token)
 		if not response or not response.user:
 			raise credentials_exception
 		return {'user_id': response.user.id, 'email': response.user.email}

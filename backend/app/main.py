@@ -17,6 +17,7 @@ from app.internal.stripe.routes import stripe_internal_router
 from app.payout.routes import payout_router
 from app.plaid.routes import plaid_router
 from app.plaid.sandbox.routes import plaid_sandbox_router
+from app.rates.routes import rates_router
 from app.transactions.routes import transactions_router
 from app.users.routes import user_router
 
@@ -74,6 +75,13 @@ app.include_router(
 	payout_router,
 	prefix='/payout',
 	tags=['Payout'],
+	dependencies=[Depends(get_current_user)],
+)
+
+app.include_router(
+	rates_router,
+	prefix='/rates',
+	tags=['Rates'],
 	dependencies=[Depends(get_current_user)],
 )
 
