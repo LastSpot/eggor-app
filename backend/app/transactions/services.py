@@ -11,7 +11,7 @@ from app.core.security import decrypt_data
 from app.core.supabase import user_supabase_client
 from app.locations.services import location_match
 from app.plaid.services import get_plaid_items_table, transactions_sync
-from app.rates.services import get_rate, get_today_rate
+from app.rates.services import get_rates, get_today_rate
 from app.transactions.schemas import TransactionInsert
 
 
@@ -228,7 +228,9 @@ async def process_added_transaction(transaction: TransactionInsert, user_id: str
 					status_code=402,
 				)
 
-			rate_response = await get_rate(location_id)
+			month = transaction.authorized_date.month
+			year = transaction.authorized_date.year
+			rate_response = await get_rates(location_id, month, year)
 			rates = rate_response['rate']
 
 			rate = get_today_rate(rates)
