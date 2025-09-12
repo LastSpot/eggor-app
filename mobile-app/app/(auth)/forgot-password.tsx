@@ -3,8 +3,16 @@ import { forgotPassword } from '@/services/auth';
 import { useMutation } from '@tanstack/react-query';
 import { Link, useRouter } from 'expo-router';
 import { ChevronLeft } from 'lucide-react-native';
-import { useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, Text, View } from 'react-native';
+import { useState } from 'react';
+import {
+	Alert,
+	KeyboardAvoidingView,
+	Platform,
+	SafeAreaView,
+	ScrollView,
+	Text,
+	View,
+} from 'react-native';
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
 
@@ -15,34 +23,25 @@ export default function ForgotPassword() {
 
 	const isFormValid = (email || '').trim() !== '' && isValidEmail(email);
 
-	const {
-		mutate: forgotPasswordMutation,
-		isPending,
-		isSuccess,
-		isError,
-	} = useMutation({
+	const { mutate, isPending, isSuccess, isError } = useMutation({
 		mutationFn: () => forgotPassword(email),
 		onError: () => {
-			setTimeout(() => {
+			Alert.alert('Failed to send reset link');
+		},
+		onSuccess: () => {
+			setCountdown(3);
+			const intervalId = setInterval(() => {
+				setCountdown((prev) => (prev > 0 ? prev - 1 : 0));
+			}, 1000);
+			const timeoutId = setTimeout(() => {
 				router.replace('/login');
 			}, 3000);
+			return () => {
+				clearInterval(intervalId);
+				clearTimeout(timeoutId);
+			};
 		},
 	});
-
-	useEffect(() => {
-		if (!isSuccess) return;
-		setCountdown(3);
-		const intervalId = setInterval(() => {
-			setCountdown((prev) => (prev > 0 ? prev - 1 : 0));
-		}, 1000);
-		const timeoutId = setTimeout(() => {
-			router.replace('/login');
-		}, 3000);
-		return () => {
-			clearInterval(intervalId);
-			clearTimeout(timeoutId);
-		};
-	}, [isSuccess, router]);
 
 	if (isSuccess) {
 		return (
@@ -124,7 +123,7 @@ export default function ForgotPassword() {
 						<Button
 							className='mx-4 w-[80%] rounded-xl bg-[#ff0256]'
 							size='lg'
-							onPress={() => forgotPasswordMutation()}
+							onPress={() => mutate()}
 							disabled={!isFormValid || isPending}
 						>
 							<Text className='font-poppins text-2xl font-semibold text-white'>

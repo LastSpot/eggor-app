@@ -13,20 +13,15 @@ import { SafeAreaView, TouchableOpacity, View } from 'react-native';
 export default function PayoutAccount() {
 	const router = useRouter();
 
-	const {
-		data,
-		isFetching,
-		isError,
-		refetch: payoutAccountRefetch,
-	} = useQuery({
+	const { data, isFetching, isError, refetch } = useQuery({
 		queryKey: ['payout_account'],
 		queryFn: getCurrentPayoutAccount,
 	});
 
 	useFocusEffect(
 		useCallback(() => {
-			payoutAccountRefetch();
-		}, [payoutAccountRefetch]),
+			refetch();
+		}, [refetch]),
 	);
 
 	return (

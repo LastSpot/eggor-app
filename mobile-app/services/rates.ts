@@ -1,15 +1,11 @@
-import { supabase } from '@/lib/supabase';
-import { Rate } from '@/types/Rate';
+import { api } from '@/lib/api';
 
 export const getCashbackRate = async (location_id: number) => {
-	const { data, error } = await supabase
-		.from('rates')
-		.select('rate')
-		.eq('location_id', location_id)
-		.limit(1)
-		.maybeSingle();
-	if (error) {
+	const path = `/rates/${location_id}`;
+	try {
+		const response = await api.get(path);
+		return response.data.rate;
+	} catch (error) {
 		throw error;
 	}
-	return data?.rate as Rate[];
 };

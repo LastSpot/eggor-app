@@ -1,7 +1,6 @@
 import { api } from '@/lib/api';
 
 export const createPayoutTransfer = async (amount: number) => {
-	console.log('createPayoutTransfer', amount);
 	const path = 'payout/create-transfer';
 	try {
 		const response = await api.post(path, { amount });

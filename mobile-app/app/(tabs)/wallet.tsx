@@ -4,6 +4,7 @@ import AddBankButton from '@/components/wallet/AddBankButton';
 import BankCollapse from '@/components/wallet/BankCollapse';
 import { formatCurrency } from '@/lib/utils';
 import { getBalance } from '@/services/balance';
+import { getCurrentPayoutAccount } from '@/services/payout';
 import { getPlaidAccounts } from '@/services/plaid';
 import { PlaidItem } from '@/types/Plaid';
 import { useQuery } from '@tanstack/react-query';
@@ -30,11 +31,22 @@ export default function Wallet() {
 	} = useQuery({
 		queryKey: ['bank_accounts'],
 		queryFn: getPlaidAccounts,
+		staleTime: 60000,
+	});
+
+	const {
+		data: payoutAccount,
+		isFetching: payoutAccountIsFetching,
+		refetch: payoutAccountRefetch,
+	} = useQuery({
+		queryKey: ['payout_account'],
+		queryFn: getCurrentPayoutAccount,
 	});
 
 	const onRefresh = () => {
 		balanceRefetch();
 		accountsRefetch();
+		payoutAccountRefetch();
 	};
 
 	return (
@@ -43,7 +55,9 @@ export default function Wallet() {
 				className='flex flex-1 flex-col bg-white p-2'
 				refreshControl={
 					<RefreshControl
-						refreshing={balanceIsFetching || accountsIsFetching}
+						refreshing={
+							balanceIsFetching || accountsIsFetching || payoutAccountIsFetching
+						}
 						onRefresh={onRefresh}
 						tintColor='#ff2056'
 						colors={['#ff2056', '#e01c4a']}
@@ -59,7 +73,7 @@ export default function Wallet() {
 						<Text className='text-4xl text-white'>
 							{balanceIsFetching ? '$0' : balance ? formatCurrency(balance) : '$0'}
 						</Text>
-						{(balance ?? 0) > 0 && (
+						{(balance ?? 0) > 0 && payoutAccount && (
 							<Link
 								href='/withdraw-balance'
 								asChild
@@ -89,7 +103,7 @@ export default function Wallet() {
 								later!
 							</Text>
 						</View>
-					) : balanceIsFetching || accountsIsFetching ? (
+					) : balanceIsFetching || accountsIsFetching || payoutAccountIsFetching ? (
 						<View className='flex items-center justify-center gap-4 px-8 py-10'>
 							<EggFried
 								size={48}

@@ -15,6 +15,7 @@ export default function Favorites() {
 	const { data, isFetching, refetch } = useQuery<Favorite[]>({
 		queryKey: ['favorites', user?.id],
 		queryFn: () => getFavorites(user?.id ?? ''),
+		staleTime: 5000,
 	});
 
 	useFocusEffect(
@@ -28,7 +29,7 @@ export default function Favorites() {
 	const keyExtractor = useCallback((item: Favorite['locations']) => String(item.id), []);
 
 	const renderItem = useCallback(
-		({ item }: { item: Favorite['locations'] }) => <RestaurantModal restaurant={item} />,
+		({ item }: { item: Favorite['locations'] }) => <RestaurantModal location={item} />,
 		[],
 	);
 

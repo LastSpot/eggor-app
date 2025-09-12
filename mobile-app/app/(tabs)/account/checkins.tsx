@@ -8,19 +8,11 @@ import { EggOff } from 'lucide-react-native';
 import { useCallback } from 'react';
 import { SafeAreaView, ScrollView, View } from 'react-native';
 
-type PastCheckin = {
-	id: string;
-	checked_in_at: string;
-	locations: {
-		name: string;
-		address: string;
-	};
-};
-
 export default function Checkins() {
-	const { data, isLoading, refetch } = useQuery<PastCheckin[]>({
+	const { data, isLoading, refetch } = useQuery({
 		queryKey: ['checkins'],
 		queryFn: getCheckins,
+		staleTime: 60000,
 	});
 
 	useFocusEffect(
@@ -44,7 +36,7 @@ export default function Checkins() {
 								className='m-2 flex flex-col rounded-lg border-0 bg-white p-4 shadow-sm'
 							>
 								<Text className='text-sm text-black'>
-									{formatDateWithTime(checkin.checked_in_at)}
+									{formatDateWithTime(checkin.checkin_datetime)}
 								</Text>
 								<Text className='font-playfair-semibold text-lg text-black'>
 									{checkin.locations.name}

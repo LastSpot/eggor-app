@@ -7,16 +7,16 @@ import RestaurantDisplaySkeleton from './RestaurantDisplaySkeleton';
 import RestaurantModal from './RestaurantModal';
 
 export default function RestaurantList({
-	restaurants,
+	locations,
 	isLoading,
 }: {
-	restaurants: Location[];
+	locations: Location[];
 	isLoading: boolean;
 }) {
 	const keyExtractor = useCallback((item: Location) => String(item.id), []);
 
 	const renderItem = useCallback(
-		({ item }: { item: Location }) => <RestaurantModal restaurant={item} />,
+		({ item }: { item: Location }) => <RestaurantModal location={item} />,
 		[],
 	);
 
@@ -50,7 +50,7 @@ export default function RestaurantList({
 					</View>
 				) : (
 					<FlatList
-						data={restaurants}
+						data={locations}
 						keyExtractor={keyExtractor}
 						renderItem={renderItem}
 						ItemSeparatorComponent={Separator}

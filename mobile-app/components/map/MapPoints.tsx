@@ -16,10 +16,10 @@ export default function MapPoints({
 
 	return (
 		<>
-			{/* Render the restaurant modal when a marker is selected */}
+			{/* Render the locations modal when a marker is selected */}
 			{selected && (
 				<RestaurantModal
-					restaurant={selected}
+					location={selected}
 					visible={true}
 					hideCard
 					onClose={() => setSelected(null)}

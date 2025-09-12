@@ -19,17 +19,16 @@ export default function MapMarker({
 	showNames: boolean;
 }) {
 	const { data: cashbackRate } = useQuery({
-		queryKey: ['cashbackRate', location?.id],
-		queryFn: async () => {
-			const cashbackRates = await getCashbackRate(location?.id);
-			return getCurrentWeekdayRate(cashbackRates);
+		queryKey: ['cashbackRate', location.id],
+		queryFn: () => getCashbackRate(location.id),
+		select: (data) => {
+			return getCurrentWeekdayRate(data);
 		},
 	});
 
 	const { data: isCheckedIn } = useQuery({
-		queryKey: ['checkedIn', location?.id],
-		queryFn: () => recentlyCheckedIn(location?.id),
-		staleTime: 60000,
+		queryKey: ['checkedIn', location.id],
+		queryFn: () => recentlyCheckedIn(location.id),
 	});
 
 	return (

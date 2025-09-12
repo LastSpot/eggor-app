@@ -5,11 +5,11 @@ import { useState } from 'react';
 import { Alert } from 'react-native';
 import { Button } from '../ui/button';
 
-export default function ShareButton({ restaurant }: { restaurant: Location }) {
+export default function ShareButton({ location }: { location: Location }) {
 	const [isCopied, setIsCopied] = useState(false);
 
 	const handleShare = async () => {
-		const address = encodeURIComponent(`${restaurant.name} ${restaurant.address}`.trim());
+		const address = encodeURIComponent(`${location.name} ${location.address}`.trim());
 		const url = `https://www.google.com/maps/search/?api=1&query=${address}`;
 		try {
 			await Clipboard.setStringAsync(url);

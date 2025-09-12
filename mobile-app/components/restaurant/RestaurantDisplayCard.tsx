@@ -4,18 +4,19 @@ import { capitalizeFirstLetter } from '@/lib/utils';
 import { Location } from '@/types/Location';
 import { Image } from 'expo-image';
 import { View } from 'react-native';
+import Loading from '../Loading';
 
 const eggor_icon = require('@/assets/img/EGGOR-ICON-BG-TRANSPARENT.png');
 
 export default function RestaurantDisplayCard({
-	restaurant,
+	location,
 	isCheckedIn,
 	handleCheckIn,
 	isLoading,
 	displayImage,
 	cashback_rate,
 }: {
-	restaurant: Location;
+	location: Location;
 	isCheckedIn: boolean;
 	handleCheckIn: () => void;
 	isLoading: boolean;
@@ -82,7 +83,7 @@ export default function RestaurantDisplayCard({
 					{/* Restaurant Name and Logo */}
 					<View className='flex min-w-0 flex-row items-center gap-2'>
 						<Image
-							source={{ uri: restaurant.logo_url }}
+							source={{ uri: location.logo_url }}
 							className='h-8 w-8 rounded-2xl'
 							placeholder={eggor_icon}
 							placeholderContentFit='contain'
@@ -99,14 +100,14 @@ export default function RestaurantDisplayCard({
 							numberOfLines={1}
 							ellipsizeMode='tail'
 						>
-							{restaurant.name}
+							{location.name}
 						</Text>
 					</View>
 
 					{/* Price & Cuisine Type */}
 					<Text className='mb-2 font-poppins-medium text-sm text-gray-500'>
 						{/* $$$ |{' '} */}
-						{capitalizeFirstLetter(restaurant.tags.join(', '))}
+						{capitalizeFirstLetter(location.tags.join(', '))}
 					</Text>
 
 					{/* Reviews (placeholder data since not in DB) */}
@@ -123,13 +124,21 @@ export default function RestaurantDisplayCard({
 				<Button
 					className='rounded-full bg-[#ff2056] py-3'
 					onPress={handleCheckIn}
-					disabled={isLoading || isCheckedIn}
+					disabled={isLoading || isCheckedIn || !cashback_rate}
 				>
 					<Text
 						className='text-center font-semibold text-white'
 						style={{ lineHeight: 16 }}
 					>
-						{isCheckedIn ? 'CHECKED IN' : 'CHECK IN'}
+						{isLoading ? (
+							<Loading />
+						) : !cashback_rate ? (
+							'NO CASHBACK AVAILABLE'
+						) : isCheckedIn ? (
+							'CHECKED IN'
+						) : (
+							'CHECK IN'
+						)}
 					</Text>
 				</Button>
 			</View>

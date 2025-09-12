@@ -23,12 +23,13 @@ import {
 } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import ViewMenuButton from '../buttons/ViewMenuButton';
+import Loading from '../Loading';
 import RestaurantAtmosphereSkeleton from './RestaurantAtmosphereSkeleton';
 
 const { width: screenWidth } = Dimensions.get('window');
 
 export default function RestaurantModalContent({
-	restaurant,
+	location,
 	isCheckedIn,
 	handleCheckIn,
 	isLoading,
@@ -37,7 +38,7 @@ export default function RestaurantModalContent({
 	cashback_rate,
 	cashback_rates,
 }: {
-	restaurant: Location;
+	location: Location;
 	isCheckedIn: boolean;
 	handleCheckIn: () => void;
 	isLoading: boolean;
@@ -103,7 +104,7 @@ export default function RestaurantModalContent({
 
 	// Handle open map
 	const handleOpenMap = async () => {
-		const rawAddress = (restaurant?.address ?? '').toString().trim();
+		const rawAddress = (location?.address ?? '').toString().trim();
 		if (!rawAddress) {
 			Alert.alert('Address unavailable');
 			return;
@@ -254,72 +255,81 @@ export default function RestaurantModalContent({
 						numberOfLines={2}
 						ellipsizeMode='tail'
 					>
-						{restaurant.name}
+						{location.name}
 					</Text>
 					<View className='flex flex-row items-center justify-between'>
 						<View className='flex flex-row items-center gap-2'>
-							{restaurant.tags.length > 0 && (
+							{location.tags.length > 0 && (
 								<Text className='font-poppins text-gray-500'>
 									{/* $$$ |{' '} */}
-									{capitalizeFirstLetter(restaurant.tags.join(', '))}
+									{capitalizeFirstLetter(location.tags.join(', '))}
 								</Text>
 							)}
 						</View>
-						<ViewMenuButton location_id={restaurant.id} />
+						<ViewMenuButton location_id={location.id} />
 					</View>
 				</View>
-				<Separator className='my-5 h-[3px] bg-gray-200' />
+
 				{/* Cashback rate */}
-				<View className='flex flex-col gap-2 px-4'>
-					<Text className='font-playfair-semibold text-xl text-black'>Cashback Rate</Text>
-					<Collapsible
-						open={openCashbackRates}
-						onOpenChange={setOpenCashbackRates}
-					>
-						<CollapsibleTrigger>
-							<View className='m-2 flex flex-row items-center justify-between rounded-lg border-0 bg-[#ff2056] p-4 shadow-sm'>
-								<View className='flex flex-row items-center gap-4'>
-									<Text className='text-sm font-bold text-white'>
-										{cashback_rate}%
-									</Text>
-									<Text className='text-sm font-bold text-white'>TODAY</Text>
-								</View>
-								<View className='flex flex-row items-center gap-4'>
-									<Text className='text-sm font-bold text-white'>
-										VIEW ALL WEEKDAYS
-									</Text>
-									<Animated.View style={animatedStyle}>
-										<ChevronDown
-											size={24}
-											color='white'
-										/>
-									</Animated.View>
-								</View>
-							</View>
-						</CollapsibleTrigger>
-						<CollapsibleContent>
-							{cashback_rates?.map((rate, index) => (
-								<View
-									key={index}
-									className='m-2 flex flex-row items-center justify-between rounded-lg border-0 bg-white p-4 shadow-sm'
-								>
-									<View className='flex flex-row items-center gap-4'>
-										<Text className='text-sm font-bold text-black'>
-											{rate.cashback}%
-										</Text>
-										<Text className='text-sm font-bold text-black'>
-											{rate.weekday}
-										</Text>
+				{cashback_rates && cashback_rates.length > 0 && (
+					<>
+						<Separator className='my-5 h-[3px] bg-gray-200' />
+						<View className='flex flex-col gap-2 px-4'>
+							<Text className='font-playfair-semibold text-xl text-black'>
+								Cashback Rate
+							</Text>
+							<Collapsible
+								open={openCashbackRates}
+								onOpenChange={setOpenCashbackRates}
+							>
+								<CollapsibleTrigger>
+									<View className='m-2 flex flex-row items-center justify-between rounded-lg border-0 bg-[#ff2056] p-4 shadow-sm'>
+										<View className='flex flex-row items-center gap-4'>
+											<Text className='text-sm font-bold text-white'>
+												{cashback_rate}%
+											</Text>
+											<Text className='text-sm font-bold text-white'>
+												TODAY
+											</Text>
+										</View>
+										<View className='flex flex-row items-center gap-4'>
+											<Text className='text-sm font-bold text-white'>
+												VIEW ALL WEEKDAYS
+											</Text>
+											<Animated.View style={animatedStyle}>
+												<ChevronDown
+													size={24}
+													color='white'
+												/>
+											</Animated.View>
+										</View>
 									</View>
-								</View>
-							))}
-						</CollapsibleContent>
-					</Collapsible>
-				</View>
+								</CollapsibleTrigger>
+								<CollapsibleContent>
+									{cashback_rates?.map((rate, index) => (
+										<View
+											key={index}
+											className='m-2 flex flex-row items-center justify-between rounded-lg border-0 bg-white p-4 shadow-sm'
+										>
+											<View className='flex flex-row items-center gap-4'>
+												<Text className='text-sm font-bold text-black'>
+													{rate.cashback}%
+												</Text>
+												<Text className='text-sm font-bold text-black'>
+													{rate.weekday}
+												</Text>
+											</View>
+										</View>
+									))}
+								</CollapsibleContent>
+							</Collapsible>
+						</View>
+					</>
+				)}
 				<Separator className='my-5 h-[3px] bg-gray-200' />
 				{/* Basic info */}
 				<View className='flex flex-col px-4'>
-					{restaurant.tags.length > 0 && (
+					{location.tags.length > 0 && (
 						<>
 							<View className='flex flex-row items-center gap-4'>
 								<Utensils
@@ -332,7 +342,7 @@ export default function RestaurantModalContent({
 										Cuisine
 									</Text>
 									<Text className='mb-2 font-poppins text-lg text-black'>
-										{capitalizeFirstLetter(restaurant.tags[0])}
+										{capitalizeFirstLetter(location.tags[0])}
 									</Text>
 								</View>
 							</View>
@@ -358,7 +368,7 @@ export default function RestaurantModalContent({
 								className='w-[80%] font-poppins text-[#ff2056]'
 								numberOfLines={2}
 							>
-								{restaurant.address}
+								{location.address}
 							</Text>
 							<Text className='mt-1 text-xs text-gray-500'>
 								Tap to get directions
@@ -436,80 +446,15 @@ export default function RestaurantModalContent({
 						</View>
 					</>
 				)}
-				{/* TODO: Add opening hours */}
-				{/* Opening Hours */}
-				{/* <Separator className="my-3 bg-gray-200 h-[3px]" />
-				<View className="flex flex-col px-4">
-					<Text className="text-lg text-playfair-semibold my-4">
-						Opening Hours
-					</Text>
-					<Separator className="my-2 bg-gray-200 h-[1px]" />
-					<View className="flex flex-col gap-2">
-						<View className="flex flex-row">
-							<Text className="text-black font-bold w-40">
-								Mon
-							</Text>
-							<Text className="text-black text-playfair flex-1">
-								10:00AM - 10:00PM
-							</Text>
-						</View>
-						<View className="flex flex-row">
-							<Text className="text-black font-bold w-40">
-								Tue
-							</Text>
-							<Text className="text-black text-playfair flex-1">
-								10:00AM - 10:00PM
-							</Text>
-						</View>
-						<View className="flex flex-row">
-							<Text className="text-black font-bold w-40">
-								Wed
-							</Text>
-							<Text className="text-black text-playfair flex-1">
-								10:00AM - 10:00PM
-							</Text>
-						</View>
-						<View className="flex flex-row">
-							<Text className="text-black font-bold w-40">
-								Thu
-							</Text>
-							<Text className="text-black text-playfair flex-1">
-								10:00AM - 10:00PM
-							</Text>
-						</View>
-						<View className="flex flex-row">
-							<Text className="text-black font-bold w-40">
-								Fri
-							</Text>
-							<Text className="text-black text-playfair flex-1">
-								10:00AM - 10:00PM
-							</Text>
-						</View>
-						<View className="flex flex-row">
-							<Text className="text-black font-bold w-40">
-								Sat
-							</Text>
-							<Text className="text-black text-playfair flex-1">
-								CLOSED
-							</Text>
-						</View>
-						<View className="flex flex-row">
-							<Text className="text-black font-bold w-40">
-								Sun
-							</Text>
-							<Text className="text-black text-playfair flex-1">
-								CLOSED
-							</Text>
-						</View>
-					</View>
-				</View> */}
 			</ScrollView>
 			<View className='flex w-full flex-col items-center gap-2'>
 				<Text className='font-semibold text-black'>Activate Cashback</Text>
 				<Button
 					onPress={handleCheckIn}
 					className='mb-8 flex w-[80%] flex-row gap-5 rounded-full bg-[#ff2056]'
-					disabled={isCheckedIn || isLoading}
+					disabled={
+						isCheckedIn || isLoading || (cashback_rates && cashback_rates.length === 0)
+					}
 				>
 					<EggFried
 						size={16}
@@ -519,7 +464,17 @@ export default function RestaurantModalContent({
 						className='!text-[10px] font-semibold text-white'
 						style={{ lineHeight: 16 }}
 					>
-						{isCheckedIn ? 'CHECKED IN' : `CHECK IN TO EARN ${cashback_rate}% CASHBACK`}
+						{isLoading ? (
+							<Loading />
+						) : cashback_rates && cashback_rates.length > 0 ? (
+							isCheckedIn ? (
+								'CHECKED IN'
+							) : (
+								`CHECK IN TO EARN ${cashback_rate}% CASHBACK`
+							)
+						) : (
+							'NO CASHBACK AVAILABLE'
+						)}
 					</Text>
 				</Button>
 			</View>

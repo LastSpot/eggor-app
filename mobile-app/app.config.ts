@@ -19,22 +19,6 @@ const defineConfig = (_: ConfigContext): ExpoConfig => ({
 	ios: {
 		supportsTablet: true,
 		bundleIdentifier: 'app.hongtdholding.eggor',
-		infoPlist: {
-			NSLocationWhenInUseUsageDescription:
-				'We need your location to show you on the map and find nearby places.',
-			ITSAppUsesNonExemptEncryption: false,
-			LSApplicationQueriesSchemes: [
-				'googlechrome',
-				'googlechromes',
-				'firefox',
-				'microsoft-edge',
-				'microsoft-edge-https',
-				'microsoft-edge-http',
-				'brave',
-				'ddgQuickLink',
-				'ddgLaunch',
-			],
-		},
 		associatedDomains: ['applinks:web.eggor.app', 'applinks:www.web.eggor.app'],
 	},
 	android: {
@@ -61,8 +45,10 @@ const defineConfig = (_: ConfigContext): ExpoConfig => ({
 		[
 			'expo-location',
 			{
-				locationAlwaysAndWhenInUsePermission: 'Allow $(PRODUCT_NAME) to use your location.',
-				locationWhenInUsePermission: 'Allow $(PRODUCT_NAME) to use your location.',
+				locationAlwaysAndWhenInUsePermission:
+					'Eggor needs your location to display your current position on the map and show you nearby locations with cashback offers.',
+				locationWhenInUsePermission:
+					'Eggor needs your location to display your current position on the map and show you nearby locations with cashback offers.',
 			},
 		],
 		[
@@ -74,12 +60,6 @@ const defineConfig = (_: ConfigContext): ExpoConfig => ({
 					'./assets/fonts/Playfair-VariableFont_opsz,wdth,wght.ttf',
 					'./assets/fonts/Poppins-Regular.ttf',
 				],
-				ios: {
-					fonts: [
-						'./assets/fonts/SpaceMono-Regular.ttf',
-						'./assets/fonts/Fredoka-VariableFont_wdth,wght.ttf',
-					],
-				},
 			},
 		],
 		[

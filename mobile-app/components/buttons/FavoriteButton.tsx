@@ -13,7 +13,7 @@ import Animated, {
 	withTiming,
 } from 'react-native-reanimated';
 
-export default function FavoriteButton({ restaurant }: { restaurant: Location }) {
+export default function FavoriteButton({ location }: { location: Location }) {
 	const { user } = useAuth();
 	const queryClient = useQueryClient();
 
@@ -30,17 +30,17 @@ export default function FavoriteButton({ restaurant }: { restaurant: Location })
 		transform: [{ rotate: `${rotation.value}deg` }],
 	}));
 
-	const queryKey = ['isFavorite', user?.id, restaurant.id] as const;
+	const queryKey = ['isFavorite', user?.id, location.id] as const;
 
 	const { data: isFavoriteData, isFetching } = useQuery({
 		queryKey,
-		queryFn: () => isFavorite(user!.id, restaurant.id),
-		enabled: Boolean(user?.id && restaurant?.id),
+		queryFn: () => isFavorite(user!.id, location.id),
+		enabled: Boolean(user?.id && location?.id),
 		staleTime: 1000 * 30,
 	});
 
 	const { mutate: favorite, isPending } = useMutation({
-		mutationFn: () => modifyFavorite(user!.id, restaurant.id),
+		mutationFn: () => modifyFavorite(user!.id, location.id),
 		onMutate: async () => {
 			await queryClient.cancelQueries({ queryKey });
 			const previous = queryClient.getQueryData<boolean>(queryKey);

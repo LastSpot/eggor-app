@@ -7,35 +7,35 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0E9FF55AC8EF44D88B89ECBB /* Playfair-VariableFont_opsz,wdth,wght.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 739529FC69234E1180D28D08 /* Playfair-VariableFont_opsz,wdth,wght.ttf */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		1F7FCAFD501744048F48A58A /* SpaceMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 06544BA398064CA182D58B75 /* SpaceMono-Regular.ttf */; };
 		3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */; };
-		6390DDD46F584FC984944801 /* SpaceMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2F5F1297A50A46559812A67D /* SpaceMono-Regular.ttf */; };
-		70D0A5F7CB4E6B06048A43AC /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EEB81AA837F4E917752F83CF /* PrivacyInfo.xcprivacy */; };
-		742B6BBA191B4362A47500FB /* Fredoka-VariableFont_wdth,wght.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E2EFBC4A53F546928D38A97B /* Fredoka-VariableFont_wdth,wght.ttf */; };
-		9D9955D508E94B2F9B3C0E15 /* Poppins-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5041182012E6473E82DACB1F /* Poppins-Regular.ttf */; };
+		525A243A142B50EA932FF985 /* libPods-Eggor.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 723D58F020AB6FF3482E92FD /* libPods-Eggor.a */; };
+		6DCE5C78C8590961B8FFC2B3 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 32FB74F304440AA0D8F4743E /* PrivacyInfo.xcprivacy */; };
+		7301F8766CDF403A8373209C /* Playfair-VariableFont_opsz,wdth,wght.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1C09BABB44E9411D8B8349B1 /* Playfair-VariableFont_opsz,wdth,wght.ttf */; };
 		BB2F792D24A3F905000567C9 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
-		C8D4C46B06B1B4712E27CF11 /* libPods-Eggor.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 1B1D4E80BCB55380BC240559 /* libPods-Eggor.a */; };
+		CDB920995B086815F6CBC876 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8250595052335FA2D9949CD2 /* ExpoModulesProvider.swift */; };
+		D343075316964BAE9841704A /* Poppins-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4EE65F5F580B4114A735F6AE /* Poppins-Regular.ttf */; };
 		F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748412D0307B40044C1D9 /* AppDelegate.swift */; };
-		F48E46E524EB8B6D4A4159EF /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03BB5E9B5FEE3F49B558328A /* ExpoModulesProvider.swift */; };
+		FC7F34E3FC5E4D5AAD2EE729 /* Fredoka-VariableFont_wdth,wght.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 334FDE40C6EB4CC781DE5A6B /* Fredoka-VariableFont_wdth,wght.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		03BB5E9B5FEE3F49B558328A /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-Eggor/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
+		06544BA398064CA182D58B75 /* SpaceMono-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "SpaceMono-Regular.ttf"; path = "../assets/fonts/SpaceMono-Regular.ttf"; sourceTree = "<group>"; };
+		1363C039F170B626D66D4097 /* Pods-Eggor.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Eggor.debug.xcconfig"; path = "Target Support Files/Pods-Eggor/Pods-Eggor.debug.xcconfig"; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* Eggor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Eggor.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = Eggor/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = Eggor/Info.plist; sourceTree = "<group>"; };
-		1B1D4E80BCB55380BC240559 /* libPods-Eggor.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Eggor.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		2F5F1297A50A46559812A67D /* SpaceMono-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "SpaceMono-Regular.ttf"; path = "../assets/fonts/SpaceMono-Regular.ttf"; sourceTree = "<group>"; };
-		5041182012E6473E82DACB1F /* Poppins-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Regular.ttf"; path = "../assets/fonts/Poppins-Regular.ttf"; sourceTree = "<group>"; };
-		739529FC69234E1180D28D08 /* Playfair-VariableFont_opsz,wdth,wght.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Playfair-VariableFont_opsz,wdth,wght.ttf"; path = "../assets/fonts/Playfair-VariableFont_opsz,wdth,wght.ttf"; sourceTree = "<group>"; };
-		749225B3232F010B948D60E9 /* Pods-Eggor.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Eggor.debug.xcconfig"; path = "Target Support Files/Pods-Eggor/Pods-Eggor.debug.xcconfig"; sourceTree = "<group>"; };
-		9690AE748051A5BE7795D7A3 /* Pods-Eggor.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Eggor.release.xcconfig"; path = "Target Support Files/Pods-Eggor/Pods-Eggor.release.xcconfig"; sourceTree = "<group>"; };
+		1C09BABB44E9411D8B8349B1 /* Playfair-VariableFont_opsz,wdth,wght.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Playfair-VariableFont_opsz,wdth,wght.ttf"; path = "../assets/fonts/Playfair-VariableFont_opsz,wdth,wght.ttf"; sourceTree = "<group>"; };
+		32FB74F304440AA0D8F4743E /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = Eggor/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		334FDE40C6EB4CC781DE5A6B /* Fredoka-VariableFont_wdth,wght.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Fredoka-VariableFont_wdth,wght.ttf"; path = "../assets/fonts/Fredoka-VariableFont_wdth,wght.ttf"; sourceTree = "<group>"; };
+		44D119053F5D7BAE9AD1A135 /* Pods-Eggor.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Eggor.release.xcconfig"; path = "Target Support Files/Pods-Eggor/Pods-Eggor.release.xcconfig"; sourceTree = "<group>"; };
+		4EE65F5F580B4114A735F6AE /* Poppins-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Regular.ttf"; path = "../assets/fonts/Poppins-Regular.ttf"; sourceTree = "<group>"; };
+		723D58F020AB6FF3482E92FD /* libPods-Eggor.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Eggor.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		8250595052335FA2D9949CD2 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-Eggor/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = Eggor/SplashScreen.storyboard; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
-		E2EFBC4A53F546928D38A97B /* Fredoka-VariableFont_wdth,wght.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Fredoka-VariableFont_wdth,wght.ttf"; path = "../assets/fonts/Fredoka-VariableFont_wdth,wght.ttf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		EEB81AA837F4E917752F83CF /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = Eggor/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		F11748412D0307B40044C1D9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = Eggor/AppDelegate.swift; sourceTree = "<group>"; };
 		F11748442D0722820044C1D9 /* Eggor-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "Eggor-Bridging-Header.h"; path = "Eggor/Eggor-Bridging-Header.h"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -45,7 +45,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C8D4C46B06B1B4712E27CF11 /* libPods-Eggor.a in Frameworks */,
+				525A243A142B50EA932FF985 /* libPods-Eggor.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -61,48 +61,38 @@
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */,
-				EEB81AA837F4E917752F83CF /* PrivacyInfo.xcprivacy */,
+				32FB74F304440AA0D8F4743E /* PrivacyInfo.xcprivacy */,
 			);
 			name = Eggor;
 			sourceTree = "<group>";
 		};
-		29D556535D107777AF2B97C7 /* Eggor */ = {
+		257CEA1826134F34B550085C /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				03BB5E9B5FEE3F49B558328A /* ExpoModulesProvider.swift */,
+				06544BA398064CA182D58B75 /* SpaceMono-Regular.ttf */,
+				334FDE40C6EB4CC781DE5A6B /* Fredoka-VariableFont_wdth,wght.ttf */,
+				1C09BABB44E9411D8B8349B1 /* Playfair-VariableFont_opsz,wdth,wght.ttf */,
+				4EE65F5F580B4114A735F6AE /* Poppins-Regular.ttf */,
 			);
-			name = Eggor;
+			name = Resources;
+			path = "";
 			sourceTree = "<group>";
 		};
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				1B1D4E80BCB55380BC240559 /* libPods-Eggor.a */,
+				723D58F020AB6FF3482E92FD /* libPods-Eggor.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		610149D430784C12A66F5C0C /* Resources */ = {
+		30E1536AA753E6E6CD0F103A /* Eggor */ = {
 			isa = PBXGroup;
 			children = (
-				2F5F1297A50A46559812A67D /* SpaceMono-Regular.ttf */,
-				E2EFBC4A53F546928D38A97B /* Fredoka-VariableFont_wdth,wght.ttf */,
-				739529FC69234E1180D28D08 /* Playfair-VariableFont_opsz,wdth,wght.ttf */,
-				5041182012E6473E82DACB1F /* Poppins-Regular.ttf */,
+				8250595052335FA2D9949CD2 /* ExpoModulesProvider.swift */,
 			);
-			name = Resources;
-			path = "";
-			sourceTree = "<group>";
-		};
-		7CD114C77DF03DAF84080102 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				749225B3232F010B948D60E9 /* Pods-Eggor.debug.xcconfig */,
-				9690AE748051A5BE7795D7A3 /* Pods-Eggor.release.xcconfig */,
-			);
-			name = Pods;
-			path = Pods;
+			name = Eggor;
 			sourceTree = "<group>";
 		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
@@ -119,9 +109,9 @@
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
-				610149D430784C12A66F5C0C /* Resources */,
-				7CD114C77DF03DAF84080102 /* Pods */,
-				B1D71016C8AE3AEFF3A597C4 /* ExpoModulesProviders */,
+				257CEA1826134F34B550085C /* Resources */,
+				A63D24B76BE31F25AEB031E8 /* Pods */,
+				898C1528F22F1A67AC72C097 /* ExpoModulesProviders */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -136,12 +126,22 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		B1D71016C8AE3AEFF3A597C4 /* ExpoModulesProviders */ = {
+		898C1528F22F1A67AC72C097 /* ExpoModulesProviders */ = {
 			isa = PBXGroup;
 			children = (
-				29D556535D107777AF2B97C7 /* Eggor */,
+				30E1536AA753E6E6CD0F103A /* Eggor */,
 			);
 			name = ExpoModulesProviders;
+			sourceTree = "<group>";
+		};
+		A63D24B76BE31F25AEB031E8 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				1363C039F170B626D66D4097 /* Pods-Eggor.debug.xcconfig */,
+				44D119053F5D7BAE9AD1A135 /* Pods-Eggor.release.xcconfig */,
+			);
+			name = Pods;
+			path = Pods;
 			sourceTree = "<group>";
 		};
 		BB2F792B24A3F905000567C9 /* Supporting */ = {
@@ -161,13 +161,13 @@
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "Eggor" */;
 			buildPhases = (
 				08A4A3CD28434E44B6B9DE2E /* [CP] Check Pods Manifest.lock */,
-				B1C54EF6A8D1161A03674E24 /* [Expo] Configure project */,
+				396B7003E6A3EDB3D187344D /* [Expo] Configure project */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
 				800E24972A6A228C8D4807E9 /* [CP] Copy Pods Resources */,
-				9AE01393DD957A7F218E1D68 /* [CP] Embed Pods Frameworks */,
+				3BB8BE54E11C4B0C762B90C0 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -188,6 +188,8 @@
 				TargetAttributes = {
 					13B07F861A680F5B00A75B9A = {
 						LastSwiftMigration = 1250;
+						DevelopmentTeam = "G5C3GP63KQ";
+						ProvisioningStyle = Automatic;
 					};
 				};
 			};
@@ -217,11 +219,11 @@
 				BB2F792D24A3F905000567C9 /* Expo.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */,
-				6390DDD46F584FC984944801 /* SpaceMono-Regular.ttf in Resources */,
-				742B6BBA191B4362A47500FB /* Fredoka-VariableFont_wdth,wght.ttf in Resources */,
-				0E9FF55AC8EF44D88B89ECBB /* Playfair-VariableFont_opsz,wdth,wght.ttf in Resources */,
-				9D9955D508E94B2F9B3C0E15 /* Poppins-Regular.ttf in Resources */,
-				70D0A5F7CB4E6B06048A43AC /* PrivacyInfo.xcprivacy in Resources */,
+				1F7FCAFD501744048F48A58A /* SpaceMono-Regular.ttf in Resources */,
+				FC7F34E3FC5E4D5AAD2EE729 /* Fredoka-VariableFont_wdth,wght.ttf in Resources */,
+				7301F8766CDF403A8373209C /* Playfair-VariableFont_opsz,wdth,wght.ttf in Resources */,
+				D343075316964BAE9841704A /* Poppins-Regular.ttf in Resources */,
+				6DCE5C78C8590961B8FFC2B3 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -263,6 +265,53 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		396B7003E6A3EDB3D187344D /* [Expo] Configure project */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "[Expo] Configure project";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-Eggor/expo-configure-project.sh\"\n";
+		};
+		3BB8BE54E11C4B0C762B90C0 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Eggor/Pods-Eggor-frameworks.sh",
+				"${BUILT_PRODUCTS_DIR}/MapboxMaps/MapboxMaps.framework",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/MapboxCommon/MapboxCommon.framework/MapboxCommon",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/MapboxCoreMaps/MapboxCoreMaps.framework/MapboxCoreMaps",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/Plaid/LinkKit.framework/LinkKit",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/Turf/Turf.framework/Turf",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/hermes-engine/Pre-built/hermes.framework/hermes",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MapboxMaps.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MapboxCommon.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MapboxCoreMaps.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/LinkKit.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Turf.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/hermes.framework",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Eggor/Pods-Eggor-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		800E24972A6A228C8D4807E9 /* [CP] Copy Pods Resources */ = {
@@ -309,53 +358,6 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Eggor/Pods-Eggor-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		9AE01393DD957A7F218E1D68 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Eggor/Pods-Eggor-frameworks.sh",
-				"${BUILT_PRODUCTS_DIR}/MapboxMaps/MapboxMaps.framework",
-				"${PODS_XCFRAMEWORKS_BUILD_DIR}/MapboxCommon/MapboxCommon.framework/MapboxCommon",
-				"${PODS_XCFRAMEWORKS_BUILD_DIR}/MapboxCoreMaps/MapboxCoreMaps.framework/MapboxCoreMaps",
-				"${PODS_XCFRAMEWORKS_BUILD_DIR}/Plaid/LinkKit.framework/LinkKit",
-				"${PODS_XCFRAMEWORKS_BUILD_DIR}/Turf/Turf.framework/Turf",
-				"${PODS_XCFRAMEWORKS_BUILD_DIR}/hermes-engine/Pre-built/hermes.framework/hermes",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputPaths = (
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MapboxMaps.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MapboxCommon.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MapboxCoreMaps.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/LinkKit.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Turf.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/hermes.framework",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Eggor/Pods-Eggor-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		B1C54EF6A8D1161A03674E24 /* [Expo] Configure project */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = "[Expo] Configure project";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-Eggor/expo-configure-project.sh\"\n";
-		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -364,7 +366,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */,
-				F48E46E524EB8B6D4A4159EF /* ExpoModulesProvider.swift in Sources */,
+				CDB920995B086815F6CBC876 /* ExpoModulesProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -373,7 +375,7 @@
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 749225B3232F010B948D60E9 /* Pods-Eggor.debug.xcconfig */;
+			baseConfigurationReference = 1363C039F170B626D66D4097 /* Pods-Eggor.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -404,12 +406,15 @@
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VERSIONING_SYSTEM = "apple-generic";
+				DEVELOPMENT_TEAM = "G5C3GP63KQ";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 			};
 			name = Debug;
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9690AE748051A5BE7795D7A3 /* Pods-Eggor.release.xcconfig */;
+			baseConfigurationReference = 44D119053F5D7BAE9AD1A135 /* Pods-Eggor.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -434,6 +439,9 @@
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VERSIONING_SYSTEM = "apple-generic";
+				DEVELOPMENT_TEAM = "G5C3GP63KQ";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 			};
 			name = Release;
 		};

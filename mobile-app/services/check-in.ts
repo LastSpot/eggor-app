@@ -1,48 +1,56 @@
 import { supabase } from '@/lib/supabase';
 
-export const insertCheckin = async (user_id: string, location_id: string) => {
+export const insertCheckin = async (user_id: string, location_id: number) => {
+	const datetime = new Date();
+
+	const year = datetime.getFullYear();
+	const month = datetime.getMonth() + 1;
+	const day = datetime.getDate();
+
+	const todayDate = `${year}-${month}-${day}`;
+
 	const { error } = await supabase.from('check-in').insert({
 		user_id: user_id,
 		location_id: location_id,
+		checkin_datetime: datetime,
+		checkin_date: todayDate,
 	});
 	if (error) {
-		throw error;
+		console.error(error);
+		throw new Error('Error inserting checkin');
 	}
 };
 
 export const recentlyCheckedIn = async (location_id: number) => {
+	const datetime = new Date();
+
+	const year = datetime.getFullYear();
+	const month = datetime.getMonth() + 1;
+	const day = datetime.getDate();
+
+	const todayDate = `${year}-${month}-${day}`;
+
 	const { data, error } = await supabase
 		.from('check-in')
-		.select('checked_in_at') // only fetch the timestamp
+		.select('id')
 		.eq('location_id', location_id)
-		.order('checked_in_at', { ascending: false })
+		.eq('checkin_date', todayDate)
 		.limit(1)
 		.maybeSingle();
 
 	if (error) {
+		console.error(error);
 		throw error;
 	}
 
-	// If no check-in record exists, the user hasn't checked in recently.
-	if (!data) {
-		return false;
-	}
-
-	const currentTime = new Date();
-	const checkedInTime = new Date(data.checked_in_at);
-
-	return (
-		currentTime.getFullYear() === checkedInTime.getFullYear() &&
-		currentTime.getMonth() === checkedInTime.getMonth() &&
-		currentTime.getDate() === checkedInTime.getDate()
-	);
+	return data ? true : false;
 };
 
 export const getCheckins = async () => {
 	const { data, error } = await supabase
 		.from('check-in')
 		.select('*, locations(name, address)')
-		.order('checked_in_at', { ascending: false });
+		.order('checkin_datetime', { ascending: false });
 	if (error) {
 		throw error;
 	}

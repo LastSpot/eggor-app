@@ -72,8 +72,8 @@ export async function updatePassword(password: string) {
 export async function deleteUser() {
 	const path = '/user/delete';
 	try {
-		await api.delete(path);
 		await signOut();
+		await api.delete(path);
 	} catch (error) {
 		throw error;
 	}

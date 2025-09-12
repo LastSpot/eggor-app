@@ -3,26 +3,30 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Separator } from '@/components/ui/separator';
 import { Text } from '@/components/ui/text';
 import { deleteUser } from '@/services/auth';
+import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Alert, Pressable, SafeAreaView, View } from 'react-native';
 
 export default function DeleteAccount() {
 	const router = useRouter();
-	const [isLoading, setIsLoading] = useState(false);
 	const [checked, setChecked] = useState(false);
 
-	const handleDeleteUser = async () => {
-		setIsLoading(true);
-		try {
-			await deleteUser();
+	const { mutate, isPending } = useMutation({
+		mutationFn: deleteUser,
+		onSuccess: () => {
 			router.replace('/');
-		} catch {
+		},
+		onError: () => {
 			Alert.alert('Error deleting user');
-		} finally {
-			setIsLoading(false);
-		}
-	};
+		},
+		onMutate: () => {
+			if (!checked) {
+				Alert.alert('Please check the box to delete your account');
+				return;
+			}
+		},
+	});
 
 	return (
 		<SafeAreaView className='flex flex-1 flex-col bg-white'>
@@ -75,13 +79,13 @@ export default function DeleteAccount() {
 				</View>
 				<View className='mx-5'>
 					<Button
-						onPress={handleDeleteUser}
+						onPress={() => mutate()}
 						className='mt-10 w-full items-center justify-center rounded-xl bg-[#ff2056]'
 						size='lg'
-						disabled={isLoading || !checked}
+						disabled={isPending || !checked}
 					>
 						<Text className='text-white'>
-							{isLoading ? 'DELETING...' : 'DELETE ACCOUNT'}
+							{isPending ? 'DELETING...' : 'DELETE ACCOUNT'}
 						</Text>
 					</Button>
 				</View>

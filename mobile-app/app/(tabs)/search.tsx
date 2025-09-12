@@ -15,6 +15,7 @@ export default function Search() {
 	const { data: locations, isFetching } = useQuery({
 		queryKey: ['locations', query],
 		queryFn: () => searchLocations(query ? (query as string) : ''),
+		staleTime: 60000,
 	});
 
 	return (
@@ -30,7 +31,7 @@ export default function Search() {
 				{!displayMap && (
 					<View className='absolute bottom-0 left-0 right-0 top-0'>
 						<RestaurantList
-							restaurants={locations || []}
+							locations={locations || []}
 							isLoading={isFetching}
 						/>
 					</View>

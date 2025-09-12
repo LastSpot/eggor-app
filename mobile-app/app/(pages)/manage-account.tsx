@@ -17,7 +17,7 @@ export default function ManageAccount() {
 	const [email, setEmail] = useState('');
 	const [oldEmail, setOldEmail] = useState('');
 
-	const { mutate: updateEmailMutation, isPending } = useMutation({
+	const { mutate, isPending } = useMutation({
 		mutationFn: updateEmail,
 		onSuccess: () => {
 			router.push('/(tabs)/account/transactions');
@@ -65,7 +65,7 @@ export default function ManageAccount() {
 							className='mt-10 w-full items-center justify-center rounded-xl bg-[#ff2056]'
 							size='lg'
 							onPress={() => {
-								updateEmailMutation(email);
+								mutate(email);
 							}}
 							disabled={!validCheck || isPending}
 						>

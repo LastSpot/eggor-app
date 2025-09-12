@@ -13,6 +13,7 @@ export default function Transactions() {
 	const { data, isLoading, refetch } = useQuery<Transaction[]>({
 		queryKey: ['transactions'],
 		queryFn: getTransactions,
+		staleTime: 900000,
 	});
 
 	useFocusEffect(

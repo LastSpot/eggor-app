@@ -2,7 +2,7 @@ import { updatePassword } from '@/services/auth';
 import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { ChevronLeft, Eye, EyeOff, PartyPopper } from 'lucide-react-native';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Alert, Pressable, SafeAreaView, Text, View } from 'react-native';
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
@@ -19,31 +19,25 @@ export default function ChangePassword() {
 		(confirmPassword || '').trim() !== '' &&
 		password === confirmPassword;
 
-	const {
-		mutate: update,
-		isPending,
-		isSuccess,
-	} = useMutation({
+	const { mutate, isPending, isSuccess } = useMutation({
 		mutationFn: () => updatePassword(password),
 		onError: () => {
 			Alert.alert('Error updating password');
 		},
+		onSuccess: () => {
+			setCountdown(3);
+			const intervalId = setInterval(() => {
+				setCountdown((prev) => (prev > 0 ? prev - 1 : 0));
+			}, 1000);
+			const timeoutId = setTimeout(() => {
+				router.push('/manage-account');
+			}, 3000);
+			return () => {
+				clearInterval(intervalId);
+				clearTimeout(timeoutId);
+			};
+		},
 	});
-
-	useEffect(() => {
-		if (!isSuccess) return;
-		setCountdown(3);
-		const intervalId = setInterval(() => {
-			setCountdown((prev) => (prev > 0 ? prev - 1 : 0));
-		}, 1000);
-		const timeoutId = setTimeout(() => {
-			router.push('/manage-account');
-		}, 3000);
-		return () => {
-			clearInterval(intervalId);
-			clearTimeout(timeoutId);
-		};
-	}, [isSuccess, router]);
 
 	if (isSuccess) {
 		return (
@@ -148,7 +142,7 @@ export default function ChangePassword() {
 				<Button
 					size='lg'
 					className='mb-10 w-[350px] items-center justify-center rounded-lg bg-[#ff2056]'
-					onPress={() => update()}
+					onPress={() => mutate()}
 					disabled={!isFormValid || isPending}
 				>
 					<Text className='font-poppins text-xl text-white'>
