@@ -20,6 +20,20 @@ const defineConfig = (_: ConfigContext): ExpoConfig => ({
 		supportsTablet: true,
 		bundleIdentifier: 'app.hongtdholding.eggor',
 		associatedDomains: ['applinks:web.eggor.app', 'applinks:www.web.eggor.app'],
+		infoPlist: {
+			ITSAppUsesNonExemptEncryption: false,
+			LSApplicationQueriesSchemes: [
+				'googlechrome',
+				'googlechromes',
+				'firefox',
+				'microsoft-edge',
+				'microsoft-edge-https',
+				'microsoft-edge-http',
+				'brave',
+				'ddgQuickLink',
+				'ddgLaunch',
+			],
+		},
 	},
 	android: {
 		versionCode: 1,

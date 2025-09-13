@@ -3,11 +3,11 @@ import type { PlaidItem } from '@/types/Plaid';
 import type { LinkSuccess } from 'react-native-plaid-link-sdk';
 
 export const getPlaidLinkToken = async (access_token?: string) => {
-	const path = '/plaid/create-link-token';
+	const path = access_token
+		? `/plaid/create-link-token?access_token=${access_token}`
+		: '/plaid/create-link-token';
 	try {
-		const response = await api.post(path, {
-			plaid_access_token: access_token,
-		});
+		const response = await api.get(path);
 		return response.data.link_token;
 	} catch (error) {
 		throw Error(`Failed to create link token: ${error}`);
@@ -42,7 +42,7 @@ export const getPlaidAccounts = async () => {
 };
 
 export const getAccessTokenByInstitutionId = async (institution_id: string) => {
-	const path = `/plaid/get-access-token/${institution_id}`;
+	const path = `/plaid/get-access-token?institution_id=${institution_id}`;
 
 	try {
 		const response = await api.get(path);
