@@ -5,6 +5,13 @@ from app.core.stripe import stripe
 from app.core.supabase import user_supabase_client
 
 
+def get_stripe_accounts_table():
+	if settings.app_environment == 'dev':
+		return 'dev_stripe_accounts'
+	else:
+		return 'stripe_accounts'
+
+
 async def create_account(user_id: str, email: str):
 	try:
 		existing_account_id = await get_stripe_account_id(user_id)
@@ -76,7 +83,7 @@ async def update_account(user_id: str):
 
 async def insert_stripe_account(user_id: str, account_id: str):
 	try:
-		user_supabase_client.table('stripe_accounts').insert(
+		user_supabase_client.table(get_stripe_accounts_table()).insert(
 			{'user_id': user_id, 'account_id': account_id}
 		).execute()
 	except Exception as e:
@@ -88,7 +95,7 @@ async def insert_stripe_account(user_id: str, account_id: str):
 async def get_stripe_account_id(user_id: str):
 	try:
 		response = (
-			user_supabase_client.table('stripe_accounts')
+			user_supabase_client.table(get_stripe_accounts_table())
 			.select('account_id')
 			.eq('user_id', user_id)
 			.limit(1)
@@ -162,7 +169,7 @@ async def delete_stripe_account(user_id: str):
 			return
 		stripe.Account.delete(account)
 
-		user_supabase_client.table('stripe_accounts').delete().eq(
+		user_supabase_client.table(get_stripe_accounts_table()).delete().eq(
 			'user_id', user_id
 		).execute()
 	except Exception as e:
