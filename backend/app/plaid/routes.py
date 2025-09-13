@@ -1,11 +1,10 @@
-from typing import List, Optional
+from typing import List
 
 from fastapi import APIRouter, HTTPException, Request
 
 from app.core.config import limiter
 from app.core.security import validate_user
 from app.plaid.schemas import (
-	CreateLinkToken,
 	ExchangePublicToken,
 	GetAccountsResponse,
 	RemoveItem,
@@ -22,17 +21,17 @@ from app.plaid.services import (
 plaid_router = APIRouter()
 
 
-@plaid_router.post('/create-link-token')
+@plaid_router.get('/create-link-token')
 async def create_link_token_route(
 	request: Request,
 	user_data: validate_user,
-	create_link_token_data: Optional[CreateLinkToken] = None,
+	access_token: str = None,
 ):
 	params = {'user_id': user_data['user_id']}
 
 	try:
-		if create_link_token_data and create_link_token_data.plaid_access_token:
-			params['plaid_access_token'] = create_link_token_data.plaid_access_token
+		if access_token:
+			params['plaid_access_token'] = access_token
 
 		token_data = await create_link_token(**params)
 
@@ -74,7 +73,7 @@ async def get_accounts_route(request: Request, user_data: validate_user):
 		)
 
 
-@plaid_router.get('/get-access-token/{institution_id}')
+@plaid_router.get('/get-access-token')
 async def get_access_token_route(
 	request: Request, user_data: validate_user, institution_id: str
 ):

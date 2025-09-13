@@ -6,7 +6,7 @@ from app.rates.services import get_rates
 rates_router = APIRouter()
 
 
-@rates_router.get('/{location_id}/{month}/{year}')
+@rates_router.get('/{location_id}')
 async def get_rates_route(request: Request, location_id: int, month: int, year: int):
 	try:
 		rate = await get_rates(location_id, month, year)

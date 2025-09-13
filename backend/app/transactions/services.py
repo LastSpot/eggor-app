@@ -179,13 +179,6 @@ async def process_added_transaction(transaction: TransactionInsert, user_id: str
 			amount,
 			authorized_date,
 			location_name,
-			address,
-			city,
-			state,
-			zipcode,
-			country,
-			latitude,
-			longitude,
 		)
 
 		if not (

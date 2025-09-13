@@ -3,10 +3,6 @@ from typing import List, Optional
 from pydantic import BaseModel
 
 
-class CreateLinkToken(BaseModel):
-	plaid_access_token: Optional[str] = None
-
-
 class ExchangePublicToken(BaseModel):
 	public_token: str
 	institution_id: str
