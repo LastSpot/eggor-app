@@ -59,3 +59,61 @@ export function formatPhoneNumber(phone: string) {
 	if (digits.length !== 10) return '';
 	return `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`;
 }
+
+export function formatCurrency(amount: number) {
+	return amount.toLocaleString('en-US', {
+		style: 'currency',
+		currency: 'USD',
+	});
+}
+
+export function formatTimestamp(timestamp: number): string {
+	const epochMs = timestamp < 1e12 ? timestamp * 1000 : timestamp;
+	const date = new Date(epochMs);
+
+	const timeZone = (() => {
+		try {
+			return Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/New_York';
+		} catch {
+			return 'America/New_York';
+		}
+	})();
+
+	return new Intl.DateTimeFormat('en-US', {
+		year: 'numeric',
+		month: 'long',
+		day: 'numeric',
+		hour: 'numeric',
+		minute: '2-digit',
+		hour12: true,
+		timeZone,
+		timeZoneName: 'short',
+	}).format(date);
+}
+
+export function formatDate(timestamp: number) {
+	const epochMs = timestamp < 1e12 ? timestamp * 1000 : timestamp;
+	const date = new Date(epochMs);
+
+	const timeZone = (() => {
+		try {
+			return Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/New_York';
+		} catch {
+			return 'America/New_York';
+		}
+	})();
+
+	return new Intl.DateTimeFormat('en-US', {
+		year: 'numeric',
+		month: 'short',
+		day: 'numeric',
+		timeZone,
+	}).format(date);
+}
+
+export function formatMonthYear(month: number, year: number) {
+	return new Intl.DateTimeFormat('en-US', {
+		month: 'short',
+		year: 'numeric',
+	}).format(new Date(year, month - 1, 1));
+}

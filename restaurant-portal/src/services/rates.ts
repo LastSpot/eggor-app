@@ -32,6 +32,42 @@ export const getPastRate = async (
 	return data?.rate;
 };
 
+export const getPastRates = async () => {
+	const supabase = await createClient();
+	const locationId = await getLocationId();
+
+	const now = new Date();
+	let month = now.getMonth() + 1; // 1-12
+	let year = now.getFullYear();
+
+	const targets: { month: number; year: number }[] = [];
+	for (let i = 0; i < 6; i++) {
+		month -= 1;
+		if (month === 0) {
+			month = 12;
+			year -= 1;
+		}
+		targets.push({ month, year });
+	}
+
+	const orFilter = targets.map((t) => `and(month.eq.${t.month},year.eq.${t.year})`).join(',');
+
+	const { data, error } = await supabase
+		.from('rates')
+		.select('month, year, rate')
+		.eq('location_id', locationId)
+		.or(orFilter)
+		.order('year', { ascending: false })
+		.order('month', { ascending: false });
+
+	if (error) {
+		console.log(error);
+		throw new Error('Error getting past rates');
+	}
+
+	return data ?? [];
+};
+
 export const getCurrentRateFromPastRate = async (
 	month: number,
 	year: number,

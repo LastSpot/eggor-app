@@ -2,6 +2,7 @@
 
 import { createClient } from '@/lib/supabase/server';
 import { capitalizeFirstLetter, formatTagsArray, formatTagsString } from '@/lib/utils';
+import { sendLocationInfoNotification } from './mail';
 
 export const getProfile = async () => {
 	const supabase = await createClient();
@@ -50,4 +51,6 @@ export const updateProfile = async (name: string, cuisine: string, tags: string)
 	if (error) {
 		throw new Error('Error updating profile');
 	}
+
+	await sendLocationInfoNotification(name, cuisine, tags);
 };

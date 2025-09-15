@@ -64,7 +64,7 @@ export function LoginForm({ className, ...props }: React.ComponentProps<'div'>) 
 			<Card>
 				<CardHeader className='text-center'>
 					<CardTitle className='text-xl'>Welcome</CardTitle>
-					<CardDescription>Login to your Eggor Restaurant Portal account</CardDescription>
+					<CardDescription>Login to your Eggor Merchant Portal account</CardDescription>
 				</CardHeader>
 				<CardContent>
 					<Form {...form}>
@@ -138,7 +138,7 @@ export function LoginForm({ className, ...props }: React.ComponentProps<'div'>) 
 								{isPending ? 'Logging in...' : 'Login'}
 							</Button>
 						</form>
-						<div className='mt-6 text-center text-sm'>
+						{/* <div className='mt-6 text-center text-sm'>
 							Don&apos;t have an account?{' '}
 							<Link
 								href='https://eggor.app/contact'
@@ -146,7 +146,7 @@ export function LoginForm({ className, ...props }: React.ComponentProps<'div'>) 
 							>
 								Register
 							</Link>
-						</div>
+						</div> */}
 					</Form>
 				</CardContent>
 			</Card>
