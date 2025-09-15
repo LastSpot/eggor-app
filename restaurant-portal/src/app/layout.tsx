@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-	title: 'Restaurant Portal',
-	description: 'Restaurant Portal',
+	title: 'Merchant Portal',
+	description: 'Merchant Portal',
 };
 
 export default function RootLayout({
