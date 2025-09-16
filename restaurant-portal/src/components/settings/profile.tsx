@@ -13,7 +13,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { getProfile, updateProfile } from '@/services/profiles';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { UserPen } from 'lucide-react';
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
@@ -33,6 +33,8 @@ const formSchema = z.object({
 });
 
 export default function Profile() {
+	const queryClient = useQueryClient();
+
 	const { data, isFetching, refetch } = useQuery({
 		queryKey: ['profile'],
 		queryFn: getProfile,
@@ -47,6 +49,7 @@ export default function Profile() {
 		onSuccess: () => {
 			toast.success('Profile updated successfully');
 			refetch();
+			queryClient.invalidateQueries({ queryKey: ['user'] });
 		},
 	});
 
