@@ -13,6 +13,11 @@ const stripe = new Stripe(String(stripeApiKey || ''));
 const stripeTable =
 	process.env.NEXT_PUBLIC_ENVIROMENT === 'dev' ? 'dev_stripe_customers' : 'stripe_customers';
 
+const return_url =
+	process.env.NEXT_PUBLIC_ENVIROMENT === 'dev'
+		? 'http://localhost:3000'
+		: process.env.NEXT_PUBLIC_URL;
+
 const getStripeCustomer = async (): Promise<string> => {
 	const supabase = await createClient();
 	const { data, error } = await supabase
@@ -34,7 +39,7 @@ export const createPortalSessionURL = async () => {
 
 	const session = await stripe.billingPortal.sessions.create({
 		customer: customer_id,
-		return_url: `${process.env.NEXT_PUBLIC_LANDING_URL}`,
+		return_url: return_url,
 	});
 	return session.url;
 };
