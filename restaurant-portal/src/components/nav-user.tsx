@@ -40,10 +40,8 @@ export function NavUser() {
 	});
 
 	const { mutate: signOut } = useMutation({
-		mutationFn: async () => {
-			await supabase.auth.signOut();
-		},
-		onSuccess: () => {
+		mutationFn: () => supabase.auth.signOut(),
+		onMutate: () => {
 			router.push('/');
 		},
 	});

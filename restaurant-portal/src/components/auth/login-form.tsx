@@ -47,11 +47,10 @@ export function LoginForm({ className, ...props }: React.ComponentProps<'div'>) 
 		mutationFn: (values: z.infer<typeof formSchema>) => login(values.email, values.password),
 		onError: () => {
 			toast.error('Login failed. Please try again later.');
+			form.resetField('password');
 		},
 		onSuccess: () => {
 			router.push('/home');
-		},
-		onMutate: () => {
 			form.resetField('password');
 		},
 	});
