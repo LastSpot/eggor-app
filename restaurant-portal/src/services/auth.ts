@@ -44,6 +44,16 @@ export const updatePassword = async (newPassword: string) => {
 	}
 };
 
+export const updateDisplayName = async (displayName: string) => {
+	const supabase = await createClient();
+	const { error } = await supabase.auth.updateUser({
+		data: { display_name: displayName },
+	});
+	if (error) {
+		throw new Error('Error updating display name');
+	}
+};
+
 export const forgotPassword = async (email: string) => {
 	const supabase = await createClient();
 	const redirectUrl =
