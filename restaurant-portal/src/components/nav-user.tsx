@@ -18,6 +18,7 @@ import {
 	useSidebar,
 } from '@/components/ui/sidebar';
 import { createClient } from '@/lib/supabase/client';
+import { logout } from '@/services/auth';
 import { createPortalSessionURL } from '@/services/stripe';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
@@ -40,10 +41,7 @@ export function NavUser() {
 	});
 
 	const { mutate: signOut } = useMutation({
-		mutationFn: () => supabase.auth.signOut(),
-		onMutate: () => {
-			router.push('/');
-		},
+		mutationFn: logout,
 	});
 
 	const { mutate: getStripePortalSession } = useMutation({

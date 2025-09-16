@@ -1,6 +1,8 @@
 'use server';
 
 import { createClient } from '@/lib/supabase/server';
+import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
 
 export const getEmail = async () => {
 	const supabase = await createClient();
@@ -22,6 +24,16 @@ export const login = async (email: string, password: string) => {
 	if (error) {
 		throw new Error('Login failed');
 	}
+};
+
+export const logout = async () => {
+	const supabase = await createClient();
+	const { error } = await supabase.auth.signOut();
+	if (error) {
+		throw new Error('Error signing out');
+	}
+	revalidatePath('/');
+	redirect('/');
 };
 
 export const updateEmail = async (newEmail: string) => {
