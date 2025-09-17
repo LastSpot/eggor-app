@@ -131,6 +131,7 @@ export function ResetPasswordForm({ className, ...props }: React.ComponentProps<
 												<Input
 													type={showPassword ? 'text' : 'password'}
 													placeholder='Password'
+													disabled={isPending}
 													{...field}
 												/>
 												<Button
@@ -163,6 +164,7 @@ export function ResetPasswordForm({ className, ...props }: React.ComponentProps<
 												id='confirmPassword'
 												type='password'
 												placeholder='Confirm Password'
+												disabled={isPending}
 												{...field}
 											/>
 										</FormControl>
@@ -176,7 +178,9 @@ export function ResetPasswordForm({ className, ...props }: React.ComponentProps<
 							<Button
 								type='submit'
 								className='w-full cursor-pointer'
-								disabled={isPending}
+								disabled={
+									isPending || !form.formState.isDirty || !form.formState.isValid
+								}
 							>
 								{isPending ? 'Updating password...' : 'Update password'}
 							</Button>

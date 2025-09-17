@@ -1,3 +1,4 @@
+import ChangePassword from '@/components/settings/change-password';
 import Contact from '@/components/settings/contact';
 import Profile from '@/components/settings/profile';
 
@@ -8,7 +9,10 @@ export default function SettingsPage() {
 			<h2 className='mb-5 text-lg font-semibold'>Manage your account</h2>
 			<div className='flex h-fit flex-1 flex-col justify-between gap-4 md:flex-row'>
 				<Profile />
-				<Contact />
+				<div className='flex w-full flex-col gap-4'>
+					<Contact />
+					<ChangePassword />
+				</div>
 			</div>
 		</div>
 	);
