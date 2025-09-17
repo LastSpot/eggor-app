@@ -71,7 +71,7 @@ export default function WithdrawBalance() {
 			return;
 		}
 
-		const availableCents = Math.round((balance ?? 0) * 100);
+		const availableCents = Math.floor((balance ?? 0) * 100);
 		if (cents > availableCents) {
 			Alert.alert('Insufficient balance', 'Amount exceeds your available balance.');
 			return;
