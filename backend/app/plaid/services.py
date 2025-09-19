@@ -56,7 +56,7 @@ async def create_link_token(user_id: str, plaid_access_token: str = None):
 	# If no access_token is provided, we are in "create mode".
 	else:
 		request.products = [
-			Products('auth'),
+			# Products('auth'),
 			Products('transactions'),
 		]  # TODO: Add Transfer
 		if settings.app_environment == 'dev':
