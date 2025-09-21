@@ -96,7 +96,11 @@ export default function FutureRate() {
 								onChange={(val) => {
 									setRates((prev) => {
 										const next = [...prev];
-										next[idx] = { ...next[idx], total: val };
+										next[idx] = {
+											...next[idx],
+											total: val,
+											cashback: val - 1 > 0 ? val - 1 : 0,
+										};
 										return next;
 									});
 								}}
