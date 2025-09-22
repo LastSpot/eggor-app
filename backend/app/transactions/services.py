@@ -174,12 +174,12 @@ async def process_added_transaction(transaction: TransactionInsert, user_id: str
 		longitude = transaction.location.lon
 
 		# Insert all posted transactions
-		await insert_fake_transaction(
-			user_id,
-			amount,
-			authorized_date,
-			location_name,
-		)
+		# await insert_fake_transaction(
+		# 	user_id,
+		# 	amount,
+		# 	authorized_date,
+		# 	location_name,
+		# )
 
 		if not (
 			location_name
