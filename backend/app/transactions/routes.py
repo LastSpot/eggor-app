@@ -53,11 +53,17 @@ async def log_transaction_route(
 		return response_payload
 
 	try:
-		transactions_queue.enqueue(
+		job = transactions_queue.enqueue(
 			log_transaction_job,
 			sync_updates_webhook.item_id,
 			retry=Retry(max=5, interval=[10, 30, 60, 300, 900]),
 			result_ttl=3600,
+		)
+
+		logger.info(
+			'Enqueued log_transaction_job with id=%s for item_id=%s',
+			job.id,
+			sync_updates_webhook.item_id,
 		)
 	except RedisError:
 		if settings.app_environment == 'dev':
@@ -69,6 +75,7 @@ async def log_transaction_route(
 		'message': 'Transaction logging queued',
 		'webhook_code': sync_updates_webhook.webhook_code,
 		'item_id': sync_updates_webhook.item_id,
+		'job_id': job.id,
 	}
 	logger.info('POST /transactions/log response: %s', response_payload)
 
