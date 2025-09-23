@@ -1,4 +1,5 @@
 import asyncio
+from datetime import date, timedelta
 import logging
 
 from fastapi import HTTPException
@@ -12,6 +13,7 @@ from app.core.supabase import user_supabase_client
 from app.locations.services import location_match
 from app.plaid.services import get_plaid_items_table, transactions_sync
 from app.rates.services import get_rates, get_today_rate
+from app.stripe.services import create_invoice_item
 from app.transactions.schemas import TransactionInsert
 
 
@@ -26,7 +28,7 @@ async def insert_transaction(
 	cashback_rate: int,
 	authorized_date: str,
 	posted_date: str,
-	location_id: str,
+	location_id: int,
 	location_name: str,
 	street_address: str,
 	city: str,
@@ -254,6 +256,9 @@ async def process_added_transaction(transaction: TransactionInsert, user_id: str
 				longitude,
 			)
 			await modify_user_balance(user_id, amount)
+			await create_invoice_item(
+				location_id, amount, cashback_amount, cashback_rate, authorized_date
+			)
 		else:
 			return {
 				'message': f'No matching partner location for transaction with id: {transaction_id}.'
@@ -263,3 +268,20 @@ async def process_added_transaction(transaction: TransactionInsert, user_id: str
 			status_code=400,
 			detail=f'Error in process added transaction service: {str(e)}',
 		)
+
+
+async def get_past_transactions(location_id: int, days: int):
+	today = date.today()
+	days_ago = today - timedelta(days=days)
+
+	transactions = (
+		user_supabase_client.table('transactions')
+		.select(
+			'transaction_id, authorized_date, amount, cashback_amount, cashback_rate'
+		)
+		.eq('location_id', location_id)
+		.gte('authorized_date', days_ago.isoformat())
+		.lt('authorized_date', today.isoformat())
+		.execute()
+	)
+	return transactions.data

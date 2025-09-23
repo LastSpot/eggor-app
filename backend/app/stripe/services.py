@@ -3,6 +3,7 @@ from fastapi import HTTPException
 from app.core.config import settings
 from app.core.stripe import stripe
 from app.core.supabase import user_supabase_client
+from app.invoice.services import insert_invoice_item
 
 
 def get_stripe_accounts_table():
@@ -40,6 +41,53 @@ async def create_account(user_id: str, email: str):
 	except Exception as e:
 		raise HTTPException(
 			status_code=400, detail=f'Error creating stripe connect account: {str(e)}'
+		)
+
+
+async def create_invoice_item(
+	location_id: int,
+	amount: int,
+	cashback_amount: int,
+	cashback_rate: int,
+	authorized_date: str,
+):
+	try:
+		invoice_item = stripe.InvoiceItem.create(
+			customer=location_id,
+			amount=cashback_amount,
+			currency='usd',
+			description=f'Date: {authorized_date} \n Amount: {amount} \n Cashback Amount: {cashback_amount} \n Cashback Rate: {cashback_rate}',
+		)
+		await insert_invoice_item(invoice_item.id, location_id)
+		return invoice_item
+	except Exception as e:
+		raise HTTPException(
+			status_code=400, detail=f'Error creating invoice item: {str(e)}'
+		)
+
+
+async def create_invoice(location_id: int):
+	try:
+		invoice = stripe.Invoice.create(
+			customer=location_id,
+			collection_method='send_invoice',
+			days_until_due=15,
+			description=f'Cashback Invoice for Location {location_id}',
+			automatic_tax={'enabled': True},
+			auto_advance=True,
+		)
+		await finalize_invoice(invoice.id)
+		return invoice
+	except Exception as e:
+		raise HTTPException(status_code=400, detail=f'Error creating invoice: {str(e)}')
+
+
+async def finalize_invoice(invoice_id: str):
+	try:
+		stripe.Invoice.finalize_invoice(invoice_id)
+	except Exception as e:
+		raise HTTPException(
+			status_code=400, detail=f'Error finalizing invoice: {str(e)}'
 		)
 
 
