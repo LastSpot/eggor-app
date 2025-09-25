@@ -37,6 +37,7 @@ export default function RestaurantModalContent({
 	atmosphere_images,
 	cashback_rate,
 	cashback_rates,
+	login = false,
 }: {
 	location: Location;
 	isCheckedIn: boolean;
@@ -46,6 +47,7 @@ export default function RestaurantModalContent({
 	atmosphere_images: string[];
 	cashback_rate: number;
 	cashback_rates: Rate[];
+	login?: boolean;
 }) {
 	const scrollViewRef = useRef<ScrollView>(null);
 	const [currentIndex, setCurrentIndex] = useState(0);
@@ -453,7 +455,10 @@ export default function RestaurantModalContent({
 					onPress={handleCheckIn}
 					className='mb-8 flex w-[80%] flex-row gap-5 rounded-full bg-[#ff2056]'
 					disabled={
-						isCheckedIn || isLoading || (cashback_rates && cashback_rates.length === 0)
+						isCheckedIn ||
+						isLoading ||
+						(cashback_rates && cashback_rates.length === 0) ||
+						!login
 					}
 				>
 					<EggFried
@@ -466,6 +471,8 @@ export default function RestaurantModalContent({
 					>
 						{isLoading ? (
 							<Loading />
+						) : !login ? (
+							`LOGIN TO EARN ${cashback_rate}% CASHBACK`
 						) : cashback_rates && cashback_rates.length > 0 ? (
 							isCheckedIn ? (
 								'CHECKED IN'

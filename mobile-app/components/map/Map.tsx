@@ -1,3 +1,4 @@
+import useAuth from '@/hooks/useAuth';
 import { Location as AppLocation } from '@/types/Location';
 import Mapbox, { Camera, LocationPuck, UserLocation } from '@rnmapbox/maps';
 import * as ExpoLocation from 'expo-location';
@@ -18,6 +19,7 @@ const defaultLocation = {
 };
 
 export default function Map({ locations }: { locations: AppLocation[] }) {
+	const { user } = useAuth();
 	const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
 	const [hasLocationPermission, setHasLocationPermission] = useState(false);
 	const [mapReady, setMapReady] = useState(false);
@@ -148,7 +150,9 @@ export default function Map({ locations }: { locations: AppLocation[] }) {
 					)}
 				</Mapbox.MapView>
 
-				<View className='absolute bottom-5 right-5 flex-col gap-2 bg-transparent'>
+				<View
+					className={`absolute ${user ? 'bottom-5' : 'bottom-14'} right-5 flex-col gap-2 bg-transparent`}
+				>
 					<TouchableOpacity
 						className='h-10 w-10 items-center justify-center rounded-xl border-0 bg-white shadow-sm'
 						onPress={zoomIn}

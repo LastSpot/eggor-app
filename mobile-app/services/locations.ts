@@ -44,7 +44,7 @@ export async function getNearbyLocations(categories: string[]): Promise<AppLocat
 	});
 
 	if (error) {
-		throw error;
+		throw new Error('Get nearby locations error');
 	}
 
 	if (!data || data.length === 0) {
@@ -53,6 +53,14 @@ export async function getNearbyLocations(categories: string[]): Promise<AppLocat
 
 	return data as AppLocation[];
 }
+
+export const getLocations = async (): Promise<AppLocation[]> => {
+	const { data, error } = await supabase.from('locations').select('*');
+	if (error) {
+		throw new Error('Get preview locations error');
+	}
+	return data as AppLocation[];
+};
 
 export async function searchLocations(query: string): Promise<AppLocation[]> {
 	const { data, error } = await supabase.rpc('search_locations', {

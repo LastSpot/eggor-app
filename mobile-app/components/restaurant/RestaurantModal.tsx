@@ -119,6 +119,7 @@ export default function RestaurantModal({
 					atmosphere_images={images?.atmosphere_urls ?? []}
 					cashback_rate={cashbackRate?.cashback_rate ?? 0}
 					cashback_rates={cashbackRate?.cashback_rates ?? []}
+					login={user?.id ? true : false}
 				/>
 			</Modal>
 

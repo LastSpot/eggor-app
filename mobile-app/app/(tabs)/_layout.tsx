@@ -19,8 +19,8 @@ function TabsLayout() {
 					await requestPermissions();
 				} else if (status === Location.PermissionStatus.DENIED) {
 					Alert.alert(
-						'Location Permission Recommended',
-						'Please enable location services in your settings to best use Eggor.',
+						'Location Permission Needed',
+						'Please enable location services in your settings to use Eggor.',
 						[
 							{
 								text: 'Cancel',
