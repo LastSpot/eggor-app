@@ -82,7 +82,6 @@ app.include_router(
 	rates_router,
 	prefix='/rates',
 	tags=['Rates'],
-	dependencies=[Depends(get_current_user)],
 )
 
 app.include_router(
