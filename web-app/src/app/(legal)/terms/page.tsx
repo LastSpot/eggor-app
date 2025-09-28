@@ -9,9 +9,10 @@ export default function Terms() {
 			<div className='flex flex-col gap-2'>
 				<h2 className='text-lg font-bold'>Introduction</h2>
 				<p>
-					Welcome to Eggor! These Terms of Service ("Terms") govern your use of the Eggor
-					cashback application and related services (the "App"). By using the App, you
-					agree to these Terms. If you do not agree, please do not use the App.
+					Welcome to Eggor! These Terms of Service (&quot;Terms&quot;) govern your use of
+					the Eggor cashback application and related services (the &quot;App&quot;). By
+					using the App, you agree to these Terms. If you do not agree, please do not use
+					the App.
 				</p>
 			</div>
 			{/* Eligibility */}
@@ -44,7 +45,7 @@ export default function Terms() {
 					from your linked bank accounts. This authorization allows Eggor to verify
 					qualifying purchases and award cashback. We do not receive your banking
 					credentials from Plaid and we do not share your bank account numbers or full
-					transaction history with merchants. For more information, see Plaid's legal
+					transaction history with merchants. For more information, see Plaid&apos;s legal
 					terms at{' '}
 					<Link
 						className='font-semibold underline'
