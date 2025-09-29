@@ -68,7 +68,7 @@ export function getCurrentWeekdayRate(rates: Rate[]) {
 	const currentWeekdayName = weekdays[currentWeekday];
 
 	const todaysRate =
-		(rates as Rate[])?.find((rate) => rate.weekday === currentWeekdayName)?.cashback ?? 0;
+		(rates as Rate[])?.find((rate) => rate.weekday === currentWeekdayName)?.total ?? 0;
 
 	return todaysRate;
 }
@@ -101,40 +101,61 @@ export async function openLink(url: string) {
 						return url;
 				}
 			};
+
+			// Build concrete test URLs to check actual open capability per browser
+			const buildTestUrlsForBrowser = (
+				browser: 'default' | 'chrome' | 'edge' | 'firefox' | 'brave' | 'ddg',
+			): string[] => {
+				if (browser === 'default') return [url];
+				if (browser === 'chrome') {
+					return [
+						url.replace(/^https:\/\//, 'googlechromes://'),
+						url.replace(/^http:\/\//, 'googlechrome://'),
+					];
+				}
+				if (browser === 'edge') {
+					return [
+						url.replace(/^https:\/\//, 'microsoft-edge-https://'),
+						url.replace(/^http:\/\//, 'microsoft-edge-http://'),
+					];
+				}
+				if (browser === 'firefox') {
+					return [`firefox://open-url?url=${encodeURIComponent(url)}`];
+				}
+				if (browser === 'brave') {
+					return [`brave://open-url?url=${encodeURIComponent(url)}`];
+				}
+				// DuckDuckGo supports multiple schemes; test both
+				if (browser === 'ddg') {
+					return [
+						`ddgQuickLink://${encodeURIComponent(url)}`,
+						`ddgLaunch://${encodeURIComponent(url)}`,
+					];
+				}
+				return [];
+			};
 			const candidates: {
 				key: 'default' | 'chrome' | 'edge' | 'firefox' | 'brave' | 'ddg';
 				label: string;
-				testSchemes: string[];
+				testUrls: string[];
 			}[] = [
-				{ key: 'default', label: 'Default Browser', testSchemes: [url] },
 				{
-					key: 'chrome',
-					label: 'Chrome',
-					testSchemes: ['googlechromes://', 'googlechrome://'],
+					key: 'default',
+					label: 'Default Browser',
+					testUrls: buildTestUrlsForBrowser('default'),
 				},
-				{
-					key: 'edge',
-					label: 'Microsoft Edge',
-					testSchemes: [
-						'microsoft-edge-https://',
-						'microsoft-edge-http://',
-						'microsoft-edge://',
-					],
-				},
-				{ key: 'firefox', label: 'Firefox', testSchemes: ['firefox://'] },
-				{ key: 'brave', label: 'Brave', testSchemes: ['brave://'] },
-				{
-					key: 'ddg',
-					label: 'DuckDuckGo',
-					testSchemes: ['ddgQuickLink://', 'ddgLaunch://'],
-				},
+				{ key: 'chrome', label: 'Chrome', testUrls: buildTestUrlsForBrowser('chrome') },
+				{ key: 'edge', label: 'Microsoft Edge', testUrls: buildTestUrlsForBrowser('edge') },
+				{ key: 'firefox', label: 'Firefox', testUrls: buildTestUrlsForBrowser('firefox') },
+				{ key: 'brave', label: 'Brave', testUrls: buildTestUrlsForBrowser('brave') },
+				{ key: 'ddg', label: 'DuckDuckGo', testUrls: buildTestUrlsForBrowser('ddg') },
 			];
 			const availability = await Promise.all(
 				candidates.map(async (c) => {
 					try {
-						for (const scheme of c.testSchemes) {
+						for (const testUrl of c.testUrls) {
 							try {
-								const can = await Linking.canOpenURL(scheme);
+								const can = await Linking.canOpenURL(testUrl);
 								if (can) return { ...c, available: true };
 							} catch {
 								// try next scheme
@@ -148,9 +169,9 @@ export async function openLink(url: string) {
 			);
 			const availableOptions = availability.filter((c) => c.available);
 			const options = availableOptions.map((c) => c.label);
-			const availableCount = options.length;
 			const cancelButtonIndex = options.push('Cancel') - 1;
-			if (availableCount > 1) {
+			const hasAlternate = availableOptions.some((c) => c.key !== 'default');
+			if (hasAlternate) {
 				ActionSheetIOS.showActionSheetWithOptions(
 					{
 						options,

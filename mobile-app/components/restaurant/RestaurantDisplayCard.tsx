@@ -87,7 +87,8 @@ export default function RestaurantDisplayCard({
 							className='h-8 w-8 rounded-2xl'
 							placeholder={eggor_icon}
 							placeholderContentFit='contain'
-							contentFit='cover'
+							contentFit='contain'
+							contentPosition='center'
 							cachePolicy='memory-disk'
 							style={{
 								width: 32,
@@ -106,18 +107,8 @@ export default function RestaurantDisplayCard({
 
 					{/* Price & Cuisine Type */}
 					<Text className='mb-2 font-poppins-medium text-sm text-gray-500'>
-						{/* $$$ |{' '} */}
 						{capitalizeFirstLetter(location.tags.join(', '))}
 					</Text>
-
-					{/* Reviews (placeholder data since not in DB) */}
-					{/* <View className="flex-row items-center mb-4">
-					<Text className="text-gray-500 mr-3">496 Reviews</Text>
-					<View className="flex-row items-center bg-white rounded-lg px-2 py-1 border border-gray-200">
-						<Text className="text-red-500 mr-1">G</Text>
-						<Text className="font-bold">4.4</Text>
-					</View>
-				</View> */}
 				</View>
 
 				{/* Activate Button */}

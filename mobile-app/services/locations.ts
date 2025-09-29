@@ -55,7 +55,7 @@ export async function getNearbyLocations(categories: string[]): Promise<AppLocat
 }
 
 export const getLocations = async (): Promise<AppLocation[]> => {
-	const { data, error } = await supabase.from('locations').select('*');
+	const { data, error } = await supabase.from('locations').select('*').eq('status', 'active');
 	if (error) {
 		throw new Error('Get preview locations error');
 	}

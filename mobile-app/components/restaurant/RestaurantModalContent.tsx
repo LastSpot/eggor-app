@@ -315,7 +315,7 @@ export default function RestaurantModalContent({
 										>
 											<View className='flex flex-row items-center gap-4'>
 												<Text className='text-sm font-bold text-black'>
-													{rate.cashback}%
+													{rate.total}%
 												</Text>
 												<Text className='text-sm font-bold text-black'>
 													{rate.weekday}

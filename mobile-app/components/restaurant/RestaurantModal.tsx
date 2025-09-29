@@ -61,10 +61,9 @@ export default function RestaurantModal({
 			if (!user?.id) throw new Error('User is not authenticated.');
 			return insertCheckin(user.id, location.id);
 		},
-		onMutate: async () => {
+		onSuccess: () => {
 			refetch();
 		},
-		onSuccess: () => {},
 	});
 
 	// Keep internal state in sync with external control

@@ -79,6 +79,7 @@ export default function FavoriteButton({ location }: { location: Location }) {
 				<Heart
 					size={18}
 					color={isFavoriteData ? '#ff2056' : 'black'}
+					fill={isFavoriteData ? '#ff2056' : 'none'}
 					strokeWidth={2.25}
 				/>
 			)}
