@@ -4,7 +4,7 @@ import { ConfigContext, ExpoConfig } from 'expo/config';
 const defineConfig = (_: ConfigContext): ExpoConfig => ({
 	name: 'Eggor',
 	slug: 'eggor',
-	version: '1.0.1',
+	version: '1.0.2',
 	orientation: 'portrait',
 	icon: './assets/img/EGGOR-ICON-BG-TRANSPARENT.png',
 	scheme: 'eggor',
