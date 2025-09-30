@@ -4,7 +4,7 @@ import { Separator } from '@/components/ui/separator';
 import { Text } from '@/components/ui/text';
 import useAuth from '@/hooks/useAuth';
 import { isValidEmail } from '@/lib/utils';
-import { updateEmail } from '@/services/auth';
+import { updateContact } from '@/services/auth';
 import { useMutation } from '@tanstack/react-query';
 import { Link, useRouter } from 'expo-router';
 import { ChevronRight } from 'lucide-react-native';
@@ -14,25 +14,30 @@ import { Alert, Pressable, SafeAreaView, View } from 'react-native';
 export default function ManageAccount() {
 	const router = useRouter();
 	const { user } = useAuth();
+	const [name, setName] = useState('');
+	const [oldName, setOldName] = useState('');
 	const [email, setEmail] = useState('');
 	const [oldEmail, setOldEmail] = useState('');
 
 	const { mutate, isPending } = useMutation({
-		mutationFn: updateEmail,
+		mutationFn: (values: { email: string; name: string }) =>
+			updateContact(values.email, values.name),
 		onSuccess: () => {
 			router.push('/(tabs)/account/transactions');
-			Alert.alert('Email updated successfully');
+			Alert.alert('Account updated successfully');
 		},
 	});
 
 	useEffect(() => {
-		if (user?.email) {
-			setEmail(user.email);
-			setOldEmail(user.email);
+		if (user) {
+			setName(user.user_metadata.display_name);
+			setOldName(user.user_metadata.display_name);
+			setEmail(user.email as string);
+			setOldEmail(user.email as string);
 		}
 	}, [user]);
 
-	const validCheck = isValidEmail(email as string) && email !== oldEmail;
+	const validCheck = (isValidEmail(email as string) && email !== oldEmail) || name !== oldName;
 
 	return (
 		<SafeAreaView className='flex flex-1 flex-col bg-white'>
@@ -49,6 +54,16 @@ export default function ManageAccount() {
 					</View>
 					<Separator className='my-1 bg-gray-300' />
 					<View className='mx-5 mt-6 flex flex-col gap-2'>
+						<Text className='font-playfair text-xl font-semibold text-black'>NAME</Text>
+						<Input
+							placeholder='Name'
+							value={name}
+							onChangeText={setName}
+							autoCapitalize='none'
+							autoComplete='name'
+							keyboardType='default'
+							className='min-h-[60px] justify-center border-0 border-b border-gray-300 bg-white text-black'
+						/>
 						<Text className='font-playfair text-xl font-semibold text-black'>
 							EMAIL
 						</Text>
@@ -65,7 +80,7 @@ export default function ManageAccount() {
 							className='mt-10 w-full items-center justify-center rounded-xl bg-[#ff2056]'
 							size='lg'
 							onPress={() => {
-								mutate(email);
+								mutate({ email, name });
 							}}
 							disabled={!validCheck || isPending}
 						>

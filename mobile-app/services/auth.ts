@@ -38,9 +38,12 @@ export async function signOut() {
 	}
 }
 
-export async function updateEmail(email: string) {
+export async function updateContact(email: string, name: string) {
 	const { error } = await supabase.auth.updateUser({
 		email,
+		data: {
+			display_name: capitalizeFirstLetter(name),
+		},
 	});
 	if (error) {
 		throw error;
