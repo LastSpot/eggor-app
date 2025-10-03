@@ -20,6 +20,7 @@ from app.plaid.sandbox.routes import plaid_sandbox_router
 from app.rates.routes import rates_router
 from app.transactions.routes import transactions_router
 from app.users.routes import user_router
+from app.internal.merchant.routes import merchant_router
 
 
 setup_logging()
@@ -95,6 +96,13 @@ app.include_router(
 	stripe_internal_router,
 	prefix='/internal',
 	tags=['Internal Stripe'],
+	dependencies=[Depends(validate_internal_secret_key)],
+)
+
+app.include_router(
+	merchant_router,
+	prefix='/internal',
+	tags=['Internal Merchant'],
 	dependencies=[Depends(validate_internal_secret_key)],
 )
 

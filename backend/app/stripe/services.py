@@ -44,6 +44,20 @@ async def create_account(user_id: str, email: str):
 		)
 
 
+async def create_customer(email: str, name: str):
+	try:
+		customer = stripe.Customer.create(
+			name=name,
+			email=email,
+		)
+		return customer
+	except Exception as e:
+		raise HTTPException(
+			status_code=400,
+			detail=f'Error creating stripe customer: {str(e)}',
+		)
+
+
 async def create_invoice_item(
 	location_id: int,
 	amount: int,
