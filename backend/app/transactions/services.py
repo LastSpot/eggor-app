@@ -160,6 +160,14 @@ async def process_added_transaction(transaction: TransactionInsert, user_id: str
 		if transaction.pending and transaction.amount > 0:
 			return
 
+		if not transaction.authorized_date or not transaction.date:
+			return JSONResponse(
+				{
+					'message': 'Authorized date and posted date are required',
+				},
+				status_code=404,
+			)
+
 		transaction_id = transaction.transaction_id
 		amount = transaction.amount
 		# When the transaction is authorized
