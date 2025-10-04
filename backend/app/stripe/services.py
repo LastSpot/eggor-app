@@ -80,13 +80,13 @@ async def create_invoice_item(
 		)
 
 
-async def create_invoice(location_id: int):
+async def create_invoice(customer_id: str):
 	try:
 		invoice = stripe.Invoice.create(
-			customer=location_id,
+			customer=customer_id,
 			collection_method='send_invoice',
 			days_until_due=15,
-			description=f'Cashback Invoice for Location {location_id}',
+			description=f'Cashback Invoice for Customer {customer_id}',
 			automatic_tax={'enabled': True},
 			auto_advance=True,
 		)

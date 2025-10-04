@@ -11,6 +11,7 @@ from app.core.config import limiter, settings
 from app.core.logging_config import setup_logging
 from app.core.middleware import LoggingMiddleware
 from app.core.security import get_current_user
+from app.internal.merchant.routes import merchant_router
 from app.internal.plaid.routes import plaid_internal_router
 from app.internal.security import validate_internal_secret_key
 from app.internal.stripe.routes import stripe_internal_router
@@ -20,7 +21,6 @@ from app.plaid.sandbox.routes import plaid_sandbox_router
 from app.rates.routes import rates_router
 from app.transactions.routes import transactions_router
 from app.users.routes import user_router
-from app.internal.merchant.routes import merchant_router
 
 
 setup_logging()

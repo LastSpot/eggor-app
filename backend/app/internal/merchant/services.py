@@ -3,7 +3,7 @@ from datetime import datetime
 from fastapi import HTTPException
 
 from app.core.supabase import merchant_supabase_client
-from app.stripe.services import create_customer
+from app.stripe.services import create_customer, create_invoice
 
 
 async def create_merchant(name: str, email: str, location_id: int):
@@ -85,4 +85,30 @@ async def insert_stripe_customer(user_id: str, customer_id: str):
 		raise HTTPException(
 			status_code=400,
 			detail=f'Error in insert stripe customer service: {str(e)}',
+		)
+
+
+async def get_customer_ids():
+	try:
+		response = (
+			merchant_supabase_client.table('stripe_customers')
+			.select('customer_id')
+			.execute()
+		)
+		return response.data
+	except Exception as e:
+		raise HTTPException(
+			status_code=400,
+			detail=f'Error in getting stripe customer ids: {str(e)}',
+		)
+
+
+async def send_invoices():
+	try:
+		customers = await get_customer_ids()
+		for customer in customers:
+			await create_invoice(customer.customer_id)
+	except Exception as e:
+		raise HTTPException(
+			status_code=400, detail=f'Error in send invoices service: {str(e)}'
 		)
