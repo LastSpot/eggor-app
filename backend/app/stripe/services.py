@@ -90,7 +90,8 @@ async def create_invoice(customer_id: str):
 			automatic_tax={'enabled': True},
 			auto_advance=True,
 		)
-		await finalize_invoice(invoice.id)
+		if invoice.total > 0:
+			await finalize_invoice(invoice.id)
 		return invoice
 	except Exception as e:
 		raise HTTPException(status_code=400, detail=f'Error creating invoice: {str(e)}')

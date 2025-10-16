@@ -93,6 +93,7 @@ async def get_customer_ids():
 		response = (
 			merchant_supabase_client.table('stripe_customers')
 			.select('customer_id')
+			.eq('status', 'active')
 			.execute()
 		)
 		return response.data
