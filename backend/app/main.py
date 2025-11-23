@@ -9,8 +9,10 @@ from starlette.responses import FileResponse, JSONResponse, PlainTextResponse
 
 from app.core.config import limiter, settings
 from app.core.logging_config import setup_logging
-from app.core.middleware import LoggingMiddleware
+
+# from app.core.middleware import LoggingMiddleware
 from app.core.security import get_current_user
+from app.fluz.routes import fluz_router
 from app.internal.merchant.routes import merchant_router
 from app.internal.plaid.routes import plaid_internal_router
 from app.internal.security import validate_internal_secret_key
@@ -49,8 +51,8 @@ app = FastAPI()
 app.state.limiter = limiter
 
 # Add the development logging middleware only if the app is in "development" mode
-if settings.app_environment == 'dev':
-	app.add_middleware(LoggingMiddleware)
+# if settings.app_environment == 'dev':
+# 	app.add_middleware(LoggingMiddleware)
 
 app.add_middleware(SlowAPIMiddleware)
 
@@ -67,12 +69,6 @@ app.include_router(
 app.include_router(transactions_router, prefix='/transactions', tags=['Transactions'])
 
 app.include_router(
-	plaid_sandbox_router,
-	prefix='/plaid/sandbox',
-	tags=['Plaid Sandbox'],
-)
-
-app.include_router(
 	payout_router,
 	prefix='/payout',
 	tags=['Payout'],
@@ -83,6 +79,20 @@ app.include_router(
 	rates_router,
 	prefix='/rates',
 	tags=['Rates'],
+)
+
+app.include_router(
+	fluz_router,
+	prefix='/fluz',
+	tags=['Fluz'],
+	dependencies=[Depends(get_current_user)],
+)
+
+app.include_router(
+	plaid_sandbox_router,
+	prefix='/plaid/sandbox',
+	tags=['Plaid Sandbox'],
+	dependencies=[Depends(validate_internal_secret_key)],
 )
 
 app.include_router(

@@ -24,6 +24,14 @@ class Settings(BaseSettings):
 	stripe_sandbox_key: str
 	stripe_production_key: str
 
+	fluz_api_key: str
+	fluz_business_account_id: str
+	fluz_user_id: str
+
+	test_fluz_api_key: str
+	test_fluz_business_account_id: str
+	test_fluz_user_id: str
+
 	internal_secret_key: str
 	internal_encryption_key: str
 
