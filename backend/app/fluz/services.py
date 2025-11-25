@@ -75,11 +75,11 @@ class FluzServices:
 					merchantId
 					name
 					slug
-					offers {
-						offeringMerchantId
-						offerId
-						type
-					}
+					# offers {
+					# 	offeringMerchantId
+					# 	offerId
+					# 	type
+					# }
 				}
 			}
 		"""
@@ -178,9 +178,10 @@ class FluzServices:
 				detail=f'Error in get gift card offers: {data["errors"]}',
 			)
 
-		filtered_offers = []
+		filtered_offers = None
 		for offer in data['data']['getMerchants'][0]['offers']:
 			if offer['denominationsType'] == 'VARIABLE':
-				filtered_offers.append(offer)
+				filtered_offers = offer
+				break
 
 		return filtered_offers

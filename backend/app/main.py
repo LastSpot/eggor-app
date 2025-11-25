@@ -85,7 +85,7 @@ app.include_router(
 	fluz_router,
 	prefix='/fluz',
 	tags=['Fluz'],
-	dependencies=[Depends(get_current_user)],
+	# dependencies=[Depends(get_current_user)],
 )
 
 app.include_router(
