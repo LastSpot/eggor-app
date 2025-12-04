@@ -6,7 +6,7 @@ import { Input } from '../ui/input';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 
-export default function SearchBar() {
+export default function SearchBar({ placeholder }: { placeholder?: string }) {
 	const { query } = useLocalSearchParams();
 	const router = useRouter();
 	const [searchText, setSearchText] = useState('');
@@ -70,7 +70,7 @@ export default function SearchBar() {
 				color='black'
 			/>
 			<Input
-				placeholder='Try "Chinese" or "Pizza"'
+				placeholder={placeholder || 'Try "Chinese" or "Pizza"'}
 				className='bg-white font-playfair-semibold text-lg text-black'
 				style={{ flex: 1, borderWidth: 0 }}
 				value={searchText || ''} // Ensure never undefined
